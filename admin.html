@@ -105,6 +105,7 @@
           <button type="button" class="lang-btn active" data-lang="ar" onclick="setLang('ar')">AR</button>
         </div>
         <a href="./index.html" class="muted" style="text-decoration:underline;padding:0 6px" data-i18n="openSite">فتح الموقع</a>
+        <button id="resetAllBtn" type="button" class="danger small hidden" onclick="resetAllSettings()" data-i18n="resetAll">Réinitialiser tout</button>
         <button id="logoutBtn" type="button" class="ghost small hidden" onclick="logout()" data-i18n="logout">خروج</button>
       </div>
     </div>
@@ -264,7 +265,8 @@
   <script>
     const I18N = {
       ar: {
-        title:"SAM SPA — لوحة التحكم", disconnected:"غير متصل", openSite:"فتح الموقع", logout:"خروج",
+        title:"SAM SPA — لوحة التحكم", disconnected:"غير متصل", openSite:"فتح الموقع", logout:"خروج", resetAll:"Réinitialiser tout",
+        resetConfirm:"واش متأكد بغيتي ترجع الألوان، اللوغو، الخلفية وHero ديال SAM SPA كيما كانو فاللول؟", resetDone:"تم إرجاع إعدادات الموقع إلى حالتها الأصلية",
         loginTitle:"تسجيل الدخول", emailLabel:"البريد الإلكتروني", emailPh:"admin@example.com", passwordLabel:"كلمة المرور", loginBtn:"دخول",
         tabColors:"الألوان والتواصل", tabHero:"العنوان و Hero", tabServices:"الخدمات", tabPromos:"العروض", tabMedia:"معرض الصور",
         colorsTitle:"الألوان المستقلة ومعلومات التواصل", logoColorLabel:"لون شعار/عنوان SAM SPA فقط", primaryColorLabel:"لون الأزرار والتمييز",
@@ -282,7 +284,8 @@
         emptyGallery:"لا توجد صور بعد", needName:"يرجى إدخال العنوان أولاً", needFile:"يرجى اختيار صورة أولاً"
       },
       fr: {
-        title:"SAM SPA — Tableau de bord", disconnected:"Déconnecté", openSite:"Voir le site", logout:"Déconnexion",
+        title:"SAM SPA — Tableau de bord", disconnected:"Déconnecté", openSite:"Voir le site", logout:"Déconnexion", resetAll:"Réinitialiser tout",
+        resetConfirm:"Réinitialiser les couleurs, logo, fond et Hero de SAM SPA à leur état d'origine ?", resetDone:"Paramètres réinitialisés",
         loginTitle:"Connexion administrateur", emailLabel:"Adresse e-mail", emailPh:"admin@exemple.com", passwordLabel:"Mot de passe", loginBtn:"Se connecter",
         tabColors:"Couleurs & Contact", tabHero:"Titre & Hero", tabServices:"Services", tabPromos:"Promotions", tabMedia:"Galerie photos",
         colorsTitle:"Couleurs indépendantes & Contact", logoColorLabel:"Couleur logo / titre SAM SPA", primaryColorLabel:"Couleur boutons & accents",
@@ -300,7 +303,8 @@
         emptyGallery:"Aucune photo pour le moment", needName:"Veuillez saisir le titre", needFile:"Veuillez choisir une image"
       },
       en: {
-        title:"SAM SPA — Admin Studio", disconnected:"Disconnected", openSite:"Open site", logout:"Sign out",
+        title:"SAM SPA — Admin Studio", disconnected:"Disconnected", openSite:"Open site", logout:"Sign out", resetAll:"Réinitialiser tout",
+        resetConfirm:"Reset SAM SPA colors, logo, background, and Hero back to defaults?", resetDone:"Site settings reset to defaults",
         loginTitle:"Admin Sign In", emailLabel:"Email address", emailPh:"admin@example.com", passwordLabel:"Password", loginBtn:"Sign in",
         tabColors:"Colors & Contact", tabHero:"Title & Hero", tabServices:"Services", tabPromos:"Promotions", tabMedia:"Photo Gallery",
         colorsTitle:"Independent Colors & Contact", logoColorLabel:"SAM SPA logo/title color only", primaryColorLabel:"Buttons & accent color",
@@ -317,6 +321,16 @@
         savedService:"Service saved", savedPromo:"Promotion published", deleted:"Deleted", uploaded:"Photo uploaded", copied:"Link copied",
         emptyGallery:"No photos yet", needName:"Please enter a title", needFile:"Please select an image"
       }
+    };
+
+    const DEFAULT_SETTINGS = {
+      id: 1,
+      whatsapp: "212661077667",
+      phone: "+212 6 61077667",
+      primary_color: "#C9A96E",
+      logo_color: "#C9A96E",
+      hero_bg: "linear-gradient(135deg,#FDF2F0 0%,#F8E4E1 50%,#F4D3D6 100%)",
+      hero_image: "https://i.ibb.co/35pL730t/IMG-20260731-WA0061.jpg"
     };
 
     const FALLBACK_CFG = {
@@ -407,6 +421,7 @@
       if (!session) return;
       userLabel.textContent = session.user.email;
       logoutBtn.classList.remove("hidden");
+      resetAllBtn.classList.remove("hidden");
       loginBox.classList.add("hidden");
       panel.classList.remove("hidden");
       await Promise.all([loadSettings(), loadServices(), loadPromos()]);
@@ -447,6 +462,23 @@
         set_hero_file.value = "";
         await loadSettings();
         showStatus(t("savedSettings"));
+      } catch (e) { showStatus(e.message, true); }
+    }
+
+    async function resetAllSettings() {
+      if (!confirm(t("resetConfirm"))) return;
+      try {
+        const payload = Object.assign({}, DEFAULT_SETTINGS);
+        let { error } = await sb.from("site_settings").upsert(payload);
+        if (error && /column/i.test(error.message)) {
+          delete payload.logo_color;
+          delete payload.hero_bg;
+          ({ error } = await sb.from("site_settings").upsert(payload));
+        }
+        if (error) throw error;
+        set_hero_file.value = "";
+        await loadSettings();
+        showStatus(t("resetDone"));
       } catch (e) { showStatus(e.message, true); }
     }
 
