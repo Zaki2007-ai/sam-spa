@@ -356,11 +356,16 @@ async function loadSupabase(){
     if(!setErr && set){
       if(set.hero_image) heroImg.src = set.hero_image;
       if(set.hero_bg) document.getElementById('home').style.background = set.hero_bg;
-      if(set.logo_color){
+      if(set.logo_color && set.logo_color.toUpperCase() !== '#C9A96E'){
         navLogo.classList.add('custom-color');
         navLogo.style.color = set.logo_color;
         footerLogo.classList.add('custom-color');
         footerLogo.style.color = set.logo_color;
+      } else {
+        navLogo.classList.remove('custom-color');
+        navLogo.style.color = '';
+        footerLogo.classList.remove('custom-color');
+        footerLogo.style.color = '';
       }
       if(set.primary_color){
         document.documentElement.style.setProperty('--gold', set.primary_color);
