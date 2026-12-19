@@ -244,15 +244,35 @@ let currentLang = 'fr', waNumber = '212661077667', servicesData = FALLBACK_SERVI
 const booking = {service:null, date:null, time:null};
 const now = new Date(); let calYear = now.getFullYear(), calMonth = now.getMonth();
 
-const cfg = window.SAMSPA_CONFIG || {};
-const sb = (window.supabase && cfg.SUPABASE_URL) ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
+const FALLBACK_CFG = {
+  SUPABASE_URL: "https://expkbkbddknhwxdgpnak.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_yZC7vNX_r3ud3m1oCOFrhQ_T7N-iT8x"
+};
+const cfg = Object.assign({}, FALLBACK_CFG, window.SAMSPA_CONFIG || {});
+const sb = (window.supabase && cfg.SUPABASE_URL)
+  ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY)
+  : null;
+
+function adjustHex(hex, amount){
+  const clean = (hex || '').replace('#', '');
+  if(clean.length !== 6) return hex;
+  const num = parseInt(clean, 16);
+  const r = Math.min(255, Math.max(0, (num >> 16) + amount));
+  const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + amount));
+  const b = Math.min(255, Math.max(0, (num & 0x0000FF) + amount));
+  return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
 
 function renderServices(){
   document.getElementById('servicesGrid').innerHTML = servicesData.map(s=>`
     <div class="service-card"><div class="service-body"><h3>${s.n}</h3><div class="service-img"><img src="${s.img}" alt="${s.n}" loading="lazy"></div><p>${s.d||''}</p><div class="service-meta">${s.p||''}</div></div></div>
   `).join('');
+  renderServiceChips();
+}
+
+function renderServiceChips(){
   document.getElementById('serviceChips').innerHTML = servicesData.map((s,i)=>`
-    <div class="chip ${booking.service===i?'selected':''}" onclick="booking.service=${i};renderServices()"><strong>${s.n}</strong><small>${s.p||''}</small></div>
+    <div class="chip ${booking.service===i?'selected':''}" onclick="booking.service=${i};renderServiceChips()"><strong>${s.n}</strong><small>${s.p||''}</small></div>
   `).join('');
 }
 
@@ -305,27 +325,39 @@ document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=
 
 async function loadSupabase(){
   if(!sb) return;
-  const {data:set} = await sb.from('site_settings').select('*').eq('id',1).maybeSingle();
-  if(set){
-    if(set.hero_image) heroImg.src = set.hero_image;
-    if(set.primary_color) document.documentElement.style.setProperty('--gold', set.primary_color);
-    if(set.whatsapp){ waNumber = set.whatsapp; heroWaBtn.href = `https://wa.me/${waNumber}`; }
-    if(set.phone) footerPhone.textContent = set.phone;
+  try {
+    const {data:set, error:setErr} = await sb.from('site_settings').select('*').eq('id',1).maybeSingle();
+    if(!setErr && set){
+      if(set.hero_image) heroImg.src = set.hero_image;
+      if(set.primary_color){
+        document.documentElement.style.setProperty('--gold', set.primary_color);
+        document.documentElement.style.setProperty('--gold-dark', adjustHex(set.primary_color, -28));
+        document.documentElement.style.setProperty('--gold-light', adjustHex(set.primary_color, 28));
+      }
+      if(set.whatsapp){ waNumber = set.whatsapp; heroWaBtn.href = `https://wa.me/${waNumber}`; }
+      if(set.phone) footerPhone.textContent = set.phone;
+    }
+
+    const {data:srvs, error:srvErr} = await sb.from('services').select('*').eq('is_active',true).order('sort_order');
+    if(!srvErr && srvs && srvs.length){
+      servicesData = srvs.map(r=>({
+        n: currentLang==='ar'?(r.name_ar||r.name_fr):currentLang==='en'?(r.name_en||r.name_fr):r.name_fr,
+        d: currentLang==='ar'?(r.desc_ar||r.desc_fr):currentLang==='en'?(r.desc_en||r.desc_fr):r.desc_fr,
+        p: r.price_label||'',
+        img: r.image_url||FALLBACK_SERVICES[0].img
+      }));
+    }
+    renderServices();
+
+    const {data:promos, error:promoErr} = await sb.from('promotions').select('*').eq('is_active',true).order('created_at',{ascending:false});
+    if(!promoErr){
+      promosGrid.innerHTML = (promos||[]).map(p=>`
+        <div class="service-card"><div class="service-body"><h3>${currentLang==='ar'?(p.title_ar||p.title_fr):p.title_fr}</h3>${p.image_url?`<div class="service-img"><img src="${p.image_url}" loading="lazy"></div>`:''}<p>${p.discount_text||''}</p></div></div>
+      `).join('');
+    }
+  } catch (e) {
+    console.warn('Supabase sync issue:', e);
   }
-  const {data:srvs} = await sb.from('services').select('*').eq('is_active',true).order('sort_order');
-  if(srvs && srvs.length){
-    servicesData = srvs.map(r=>({
-      n: currentLang==='ar'?(r.name_ar||r.name_fr):currentLang==='en'?(r.name_en||r.name_fr):r.name_fr,
-      d: currentLang==='ar'?(r.desc_ar||r.desc_fr):currentLang==='en'?(r.desc_en||r.desc_fr):r.desc_fr,
-      p: r.price_label||'',
-      img: r.image_url||FALLBACK_SERVICES[0].img
-    }));
-  }
-  renderServices();
-  const {data:promos} = await sb.from('promotions').select('*').eq('is_active',true).order('created_at',{ascending:false});
-  promosGrid.innerHTML = (promos||[]).map(p=>`
-    <div class="service-card"><div class="service-body"><h3>${currentLang==='ar'?(p.title_ar||p.title_fr):p.title_fr}</h3>${p.image_url?`<div class="service-img"><img src="${p.image_url}" loading="lazy"></div>`:''}<p>${p.discount_text||''}</p></div></div>
-  `).join('');
 }
 
 renderServices();
