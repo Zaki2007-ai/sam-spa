@@ -31,6 +31,7 @@
   .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(253,251,247,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,169,110,.15)}
   .nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 28px}
   .logo{font-family:'Cormorant Garamond',serif;font-size:28px;background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:4px;font-weight:600}
+  .logo.custom-color{background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:currentColor}
   .logo span{display:block;font-size:10px;letter-spacing:6px;color:var(--muted);-webkit-text-fill-color:var(--muted);margin-top:-4px;font-family:'Montserrat',sans-serif}
   .nav-links{display:flex;gap:32px;align-items:center}
   .nav-links a{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink)}
@@ -86,6 +87,7 @@
   .time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
   .time-slot{padding:12px;border:1.5px solid var(--beige);border-radius:12px;text-align:center;cursor:pointer;font-size:13px;font-weight:600;background:#fff}
   .time-slot.selected{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .time-slot.taken{opacity:.4;background:#eee;cursor:not-allowed;text-decoration:line-through;border-color:#ddd}
   .input-group{margin-bottom:14px}
   .input-group label{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:600}
   .input-group input,.input-group textarea{width:100%;padding:12px 14px;border:1.5px solid var(--beige);border-radius:12px;font-family:inherit}
@@ -102,7 +104,7 @@
 <body>
 <nav class="nav">
   <div class="nav-inner">
-    <div class="logo">SAM SPA<span>Luxe & Bien-être</span></div>
+    <div class="logo" id="navLogo">SAM SPA<span>Luxe & Bien-être</span></div>
     <div class="nav-links" id="navLinks">
       <a href="#home">Accueil</a>
       <a href="#services">Services</a>
@@ -219,7 +221,7 @@
 
 <footer>
   <div class="footer-grid">
-    <div><div class="logo">SAM SPA</div><p>123 Avenue Mohammed V</p></div>
+    <div><div class="logo" id="footerLogo">SAM SPA</div><p>123 Avenue Mohammed V</p></div>
     <div><strong>Navigation</strong><br><a href="#home">Accueil</a><br><a href="#services">Services</a></div>
     <div><strong>Contact</strong><br><span id="footerPhone">+212 6 61077667</span><br>o.bakhabbaj@gmail.com</div>
     <div><strong>Horaires</strong><br>Mar - Dim: 10h30 - 20h30<br>Lun: Fermé</div>
@@ -241,6 +243,7 @@ const FALLBACK_SERVICES = [
 ];
 const MONTHS = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
 let currentLang = 'fr', waNumber = '212661077667', servicesData = FALLBACK_SERVICES;
+let bookedSlots = [];
 const booking = {service:null, date:null, time:null};
 const now = new Date(); let calYear = now.getFullYear(), calMonth = now.getMonth();
 
@@ -301,14 +304,53 @@ function renderCalendar(){
   }
   document.getElementById('calGrid').innerHTML = html;
 }
-function renderTimeSlots(){
-  const slots = ['10:30','11:30','12:30','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
-  document.getElementById('timeGrid').innerHTML = slots.map(t=>`<div class="time-slot ${booking.time===t?'selected':''}" onclick="booking.time='${t}';renderTimeSlots()">${t}</div>`).join('');
+
+async function loadBookedSlots(dateStr){
+  bookedSlots = [];
+  if(!sb || !dateStr) return;
+  try{
+    const {data} = await sb
+      .from('bookings')
+      .select('booking_time')
+      .eq('booking_date', dateStr)
+      .eq('status', 'confirmed');
+    if(data) bookedSlots = data.map(r => r.booking_time);
+  }catch(e){
+    console.warn('Bookings slot check issue:', e);
+  }
 }
-function confirmBooking(){
+
+async function renderTimeSlots(){
+  await loadBookedSlots(booking.date);
+  const slots = ['10:30','11:30','12:30','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
+  document.getElementById('timeGrid').innerHTML = slots.map(t=>{
+    const isTaken = bookedSlots.includes(t);
+    if(isTaken){
+      return `<div class="time-slot taken">${t}</div>`;
+    }
+    return `<div class="time-slot ${booking.time===t?'selected':''}" onclick="booking.time='${t}';renderTimeSlots()">${t}</div>`;
+  }).join('');
+}
+
+async function confirmBooking(){
   const name = inpName.value.trim(), phone = inpPhone.value.trim();
   if(!name||!phone) return alert('Nom et téléphone requis');
   const s = servicesData[booking.service];
+  if(sb){
+    try{
+      await sb.from('bookings').insert({
+        service_name: s.n,
+        booking_date: booking.date,
+        booking_time: booking.time,
+        client_name: name,
+        client_phone: phone,
+        notes: inpNotes.value.trim(),
+        status: 'pending'
+      });
+    }catch(e){
+      console.warn('Booking insert issue:', e);
+    }
+  }
   const msg = `✨ *SAM SPA* ✨\nNom: ${name}\nTel: ${phone}\nService: ${s.n}\nDate: ${booking.date}\nHeure: ${booking.time}\nNotes: ${inpNotes.value.trim()}`;
   const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
   waDirectBtn.href = url;
@@ -329,6 +371,13 @@ async function loadSupabase(){
     const {data:set, error:setErr} = await sb.from('site_settings').select('*').eq('id',1).maybeSingle();
     if(!setErr && set){
       if(set.hero_image) heroImg.src = set.hero_image;
+      if(set.hero_bg) document.getElementById('home').style.background = set.hero_bg;
+      if(set.logo_color){
+        navLogo.classList.add('custom-color');
+        navLogo.style.color = set.logo_color;
+        footerLogo.classList.add('custom-color');
+        footerLogo.style.color = set.logo_color;
+      }
       if(set.primary_color){
         document.documentElement.style.setProperty('--gold', set.primary_color);
         document.documentElement.style.setProperty('--gold-dark', adjustHex(set.primary_color, -28));
