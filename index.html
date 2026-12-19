@@ -92,6 +92,7 @@
   .input-group label{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:600}
   .input-group input,.input-group textarea{width:100%;padding:12px 14px;border:1.5px solid var(--beige);border-radius:12px;font-family:inherit}
   .step-actions{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+  .step-actions button{white-space:nowrap;flex-shrink:0}
   .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--beige)}
   .summary-card{background:#FFF9EE;border-radius:16px;padding:18px;margin-bottom:14px;border:1px solid var(--gold-light)}
   .summary-row{display:flex;justify-content:space-between;padding:6px 0;font-size:13px}
@@ -178,7 +179,7 @@
           <div class="step-actions"><div></div><button class="btn btn-primary" onclick="nextStep(2)">Suivant →</button></div>
         </div>
         <div class="form-step" data-step="2">
-          <h3>2. Choisissez la date (Fermé lundi)</h3>
+          <h3>2. Choisissez la date</h3>
           <div class="cal-head">
             <button class="btn-ghost" style="padding:8px 14px;border-radius:10px" onclick="changeMonth(-1)">‹</button>
             <strong id="calMonthYear"></strong>
@@ -295,41 +296,24 @@ function nextStep(n){
 function changeMonth(d){ calMonth+=d; if(calMonth>11){calMonth=0;calYear++} if(calMonth<0){calMonth=11;calYear--} renderCalendar(); }
 function renderCalendar(){
   document.getElementById('calMonthYear').textContent = `${MONTHS[calMonth]} ${calYear}`;
-  const first = new Date(calYear,calMonth,1).getDay(), total = new Date(calYear,calMonth+1,0).getDate(), today = new Date(); today.setHours(0,0,0,0);
+  const first = new Date(calYear,calMonth,1).getDay(), total = new Date(calYear,calMonth+1,0).getDate();
   let html = Array(first).fill('<div class="cal-day past"></div>').join('');
   for(let d=1;d<=total;d++){
-    const dt = new Date(calYear,calMonth,d), ds = `${d} ${MONTHS[calMonth]} ${calYear}`;
-    const closed = dt < today || dt.getDay()===1;
-    html += `<div class="cal-day ${closed?'closed':booking.date===ds?'selected':''}" ${closed?'':`onclick="booking.date='${ds}';booking.time=null;renderCalendar()"`}>${d}</div>`;
+    const ds = `${d} ${MONTHS[calMonth]} ${calYear}`;
+    html += `<div class="cal-day ${booking.date===ds?'selected':''}" onclick="booking.date='${ds}';booking.time=null;renderCalendar()">${d}</div>`;
   }
   document.getElementById('calGrid').innerHTML = html;
 }
 
-async function loadBookedSlots(dateStr){
+async function loadBookedSlots(){
   bookedSlots = [];
-  if(!sb || !dateStr) return;
-  try{
-    const {data} = await sb
-      .from('bookings')
-      .select('booking_time')
-      .eq('booking_date', dateStr)
-      .eq('status', 'confirmed');
-    if(data) bookedSlots = data.map(r => r.booking_time);
-  }catch(e){
-    console.warn('Bookings slot check issue:', e);
-  }
+  return [];
 }
 
 async function renderTimeSlots(){
   await loadBookedSlots(booking.date);
   const slots = ['10:30','11:30','12:30','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
-  document.getElementById('timeGrid').innerHTML = slots.map(t=>{
-    const isTaken = bookedSlots.includes(t);
-    if(isTaken){
-      return `<div class="time-slot taken">${t}</div>`;
-    }
-    return `<div class="time-slot ${booking.time===t?'selected':''}" onclick="booking.time='${t}';renderTimeSlots()">${t}</div>`;
-  }).join('');
+  document.getElementById('timeGrid').innerHTML = slots.map(t=>`<div class="time-slot ${booking.time===t?'selected':''}" onclick="booking.time='${t}';renderTimeSlots()">${t}</div>`).join('');
 }
 
 async function confirmBooking(){
