@@ -1,1164 +1,567 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAM SPA — Studio Admin</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root{
-      --bg:#FAF8F5;--surface:#FFFFFF;--surface-2:#F4F1EC;--ink:#1E1B18;--ink-2:#5C544D;--muted:#766D64;
-      --line:#E5DFD6;--line-2:#D4CBC0;--accent:#9C7A3C;--accent-hover:#81642F;--accent-soft:#F5EFE4;--accent-ink:#FFFFFF;
-      --ok:#15803D;--warn:#B45309;--warn-soft:#FEF6E7;--danger:#B91C1C;--danger-soft:#FDEEEE;
-      --r-sm:8px;--r-md:12px;--r-lg:16px;--sidebar-w:252px;--topbar-h:58px;
-      --font:'Cairo','Plus Jakarta Sans',system-ui,sans-serif;--display:'Cormorant Garamond',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace;
-    }
-    html.dark{
-      --bg:#141210;--surface:#1C1917;--surface-2:#25211E;--ink:#F4F1EC;--ink-2:#CFC7BE;--muted:#A69D92;
-      --line:#2F2A25;--line-2:#413A33;--accent:#C9A96E;--accent-hover:#D6BA84;--accent-soft:#2B2419;--accent-ink:#1A1612;
-      --ok:#4ADE80;--warn:#FBBF24;--warn-soft:#2A2112;--danger:#F87171;--danger-soft:#2E1717;
-    }
-    html[dir='ltr']{--font:'Plus Jakarta Sans','Cairo',system-ui,sans-serif}
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.55;overflow-x:hidden}
-    button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
-    button{cursor:pointer}
-    button:disabled{opacity:.45;cursor:not-allowed}
-    .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
-    .hidden{display:none!important}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;border-radius:var(--r-sm);border:1px solid transparent;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:13px;white-space:nowrap}
-    .btn:hover:not(:disabled){background:var(--accent-hover)}
-    .btn-sec{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
-    .btn-sec:hover:not(:disabled){background:var(--surface-2)}
-    .btn-ghost{background:transparent;color:var(--ink-2)}
-    .btn-ghost:hover:not(:disabled){background:var(--surface-2);color:var(--ink)}
-    .btn-danger{background:var(--danger);color:#fff}
-    .btn-danger-out{background:transparent;color:var(--danger);border-color:var(--line-2)}
-    .btn-danger-out:hover:not(:disabled){background:var(--danger-soft);border-color:var(--danger)}
-    .btn-sm{min-height:30px;padding:0 10px;font-size:12px}
-    .input,.select,.textarea{width:100%;min-height:38px;padding:7px 11px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);outline:none}
-    .textarea{min-height:76px;resize:vertical}
-    .input:focus,.select:focus,.textarea:focus{border-color:var(--accent)}
-    .input:disabled,.select:disabled,.textarea:disabled{background:var(--surface-2);color:var(--muted)}
-    label.lbl{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:4px}
-    .hint{font-size:12px;color:var(--muted);margin-top:3px}
-    .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-    .between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-    .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-    .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px;align-items:start}
-    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
-    .card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-    .seg{display:inline-flex;gap:2px;padding:3px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);flex-wrap:wrap}
-    .seg button{min-height:28px;padding:0 10px;border:none;border-radius:6px;background:transparent;color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}
-    .seg button.active{background:var(--surface);color:var(--ink)}
-    .state-ok{color:var(--ok);font-weight:600;font-size:12px}
-    .state-warn{color:var(--warn);font-weight:600;font-size:12px}
-    .state-err{color:var(--danger);font-weight:600;font-size:12px}
-    .state-mut{color:var(--muted);font-weight:600;font-size:12px}
-    /* Auth */
-    .auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
-    .auth-box{width:100%;max-width:440px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px}
-    .brand{font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:.12em}
-    .role-demo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-    .role-demo button{padding:10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg);text-align:start;display:flex;flex-direction:column;gap:2px}
-    .role-demo button:hover{border-color:var(--accent);background:var(--accent-soft)}
-    /* Shell */
-    .shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh}
-    .sidebar{position:sticky;top:0;height:100vh;background:var(--surface);border-inline-end:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;z-index:40;overflow-y:auto}
-    .sidebar-brand{padding:2px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-    .nav-lbl{font-size:11px;color:var(--muted);font-weight:600;padding:10px 8px 4px}
-    .nav-btn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border:none;border-radius:var(--r-sm);background:transparent;color:var(--ink-2);font-size:13.5px;font-weight:500;text-align:start;white-space:nowrap}
-    .nav-btn:hover{background:var(--surface-2);color:var(--ink)}
-    .nav-btn.active{background:var(--accent-soft);color:var(--ink);font-weight:700}
-    .side-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
-    .side-foot-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-    .topbar{position:sticky;top:0;height:var(--topbar-h);background:var(--surface);border-bottom:1px solid var(--line);padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:30}
-    .sim-bar{background:var(--warn-soft);border-bottom:1px solid var(--line);padding:8px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--warn);font-weight:600;font-size:12.5px}
-    .content{max-width:1240px;width:100%;margin:0 auto;padding:22px;display:flex;flex-direction:column;gap:18px}
-    .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px}
-    .kpi small{display:block;font-size:12px;color:var(--muted)}
-    .kpi strong{display:block;font-size:24px;font-variant-numeric:tabular-nums;margin-top:4px}
-    .notice{padding:10px 14px;border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r-sm);font-size:12.5px;color:var(--ink-2)}
-    .mob-only{display:none}
-    /* Tables & Cards */
-    .tbl-wrap{width:100%;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md)}
-    table.tbl{width:100%;border-collapse:collapse;min-width:660px}
-    .tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
-    .tbl th{background:var(--surface-2);font-size:11.5px;color:var(--muted);white-space:nowrap}
-    .tbl tr:last-child td{border-bottom:none}
-    .tbl tr.off{opacity:.58}
-    .thumb{width:46px;height:46px;border-radius:8px;object-fit:cover;background:var(--surface-2);flex-shrink:0}
-    .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-    .ecard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;display:flex;flex-direction:column}
-    .ecard.off{opacity:.65}
-    .ecard img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--surface-2)}
-    .ecard-b{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-    /* Preview */
-    .prev-box{position:sticky;top:calc(var(--topbar-h) + 18px);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
-    .prev-hero{position:relative;min-height:220px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-    .prev-hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-    .prev-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.25),rgba(20,16,12,.68))}
-    .prev-in{position:relative;z-index:2;display:flex;flex-direction:column;gap:10px}
-    .prev-logo{font-family:var(--display);font-size:24px;font-weight:700;letter-spacing:.12em;text-shadow:0 2px 12px rgba(0,0,0,.4)}
-    .contrast-line{display:flex;justify-content:space-between;padding:9px 14px;border-top:1px solid var(--line);font-size:12px}
-    .swatch-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-    .swatch{width:34px;height:22px;border-radius:6px;border:1px solid var(--line-2)}
-    .color-inp{width:44px;height:38px;padding:2px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface)}
-    .seo{padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2)}
-    .seo .u{font-size:12px;color:var(--ok)}.seo .t{font-size:16px;font-weight:600;color:#1a0dab}
-    html.dark .seo .t{color:#8ab4f8}
-    .sched-row{display:grid;grid-template-columns:96px 76px 1fr 1fr;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
-    /* Media */
-    .media-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:start}
-    .folder-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:10px;display:flex;flex-direction:column;gap:3px}
-    .folder-btn{display:flex;justify-content:space-between;padding:7px 10px;border:none;border-radius:var(--r-sm);background:transparent;color:var(--ink-2);font-size:13px;width:100%;text-align:start}
-    .folder-btn.active{background:var(--accent-soft);color:var(--ink);font-weight:700}
-    .bar{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-top:6px}
-    .bar span{display:block;height:100%;background:var(--accent)}
-    .drop{border:1.5px dashed var(--line-2);border-radius:var(--r-md);padding:18px;text-align:center;background:var(--surface);cursor:pointer}
-    .drop.over,.drop:hover{border-color:var(--accent);background:var(--accent-soft)}
-    .bulk{padding:10px 14px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r-sm);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-    .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px}
-    .mtile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
-    .mtile.sel{border-color:var(--accent)}
-    .mtile-img{position:relative;aspect-ratio:4/3;background:var(--surface-2);cursor:pointer}
-    .mtile-img img{width:100%;height:100%;object-fit:cover;display:block}
-    .mtile-img input{position:absolute;top:8px;inset-inline-start:8px;width:20px;height:20px;accent-color:var(--accent)}
-    .mtile-b{padding:8px 10px;display:flex;flex-direction:column;gap:3px}
-    .mtile-name{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    /* RBAC */
-    .matrix td,.matrix th{text-align:center;padding:8px}
-    .matrix td:first-child,.matrix th:first-child{text-align:start;font-weight:600}
-    .matrix input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
-    .sql{background:#141210;color:#E8E2D9;padding:14px;border-radius:var(--r-sm);font-family:var(--mono);font-size:12px;line-height:1.55;overflow:auto;max-height:420px;direction:ltr;text-align:left;white-space:pre}
-    /* Modal / Drawer / Toast */
-    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
-    .modal{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);width:100%;max-width:680px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
-    .modal-sm{max-width:440px}
-    .modal-h,.modal-f{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
-    .modal-f{border-bottom:none;border-top:1px solid var(--line);justify-content:flex-end}
-    .modal-b{padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
-    .drawer-ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:88;display:flex;justify-content:flex-end}
-    .drawer{width:100%;max-width:400px;height:100%;background:var(--surface);border-inline-start:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
-    .toasts{position:fixed;bottom:18px;inset-inline-end:18px;z-index:120;display:flex;flex-direction:column;gap:8px;max-width:340px}
-    .toast{padding:10px 14px;border-radius:var(--r-sm);background:var(--ink);color:var(--bg);font-size:13px;font-weight:600}
-    .toast.ok{background:var(--ok);color:#fff}.toast.err{background:var(--danger);color:#fff}
-    .backdrop{display:none}
-    @media(max-width:1020px){.split,.media-layout{grid-template-columns:1fr}.prev-box{position:static}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:860px){
-      .shell{grid-template-columns:1fr}
-      .sidebar{position:fixed;top:0;inset-inline-start:0;transform:translateX(100%);transition:transform .2s ease}
-      html[dir='ltr'] .sidebar{transform:translateX(-100%)}
-      .sidebar.open{transform:translateX(0)}
-      .backdrop.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:35}
-      .mob-only{display:inline-flex}
-    }
-    @media(max-width:600px){
-      .grid2,.grid3,.role-demo{grid-template-columns:1fr}
-      .content{padding:14px}
-      .topbar{padding:0 12px}
-      .sched-row{grid-template-columns:78px 66px 1fr 1fr}
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SAM SPA — Studio Admin</title>
+<style>
+:root{--bg:#F7F3EC;--surface:#fff;--surface-2:#FCF9F4;--ink:#231B1B;--muted:#736161;--gold:#C9A96E;--gold-dark:#9F7E44;--line:#E9DDD0;--danger:#B42318;--ok:#166534;--shadow:0 12px 32px rgba(35,27,27,.06)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at top right,#F3E6D8 0%,var(--bg) 55%);color:var(--ink);padding:18px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 20px;box-shadow:var(--shadow);margin-bottom:16px}
+.brand-title{font-size:20px;font-weight:800;letter-spacing:1.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card-head{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.card-head h2,.card-head h3{font-size:17px;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+label{display:block;font-size:12px;color:var(--muted);margin:6px 0 4px;font-weight:700}
+input,textarea,select{width:100%;padding:11px 13px;border:1px solid #DFD1C2;border-radius:12px;font-size:14px;background:var(--surface-2);color:var(--ink);outline:none;font-family:inherit}
+input[type=color]{padding:4px;height:44px;cursor:pointer}
+input:focus,select:focus{border-color:var(--gold);background:#fff}
+button{padding:10px 16px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;font-weight:700;cursor:pointer;font-size:13px;font-family:inherit}
+button:hover{filter:brightness(.96)}
+button.ghost{background:#F3EAE0;color:var(--ink);border:1px solid var(--line)}
+button.danger{background:var(--danger)}
+button.small{padding:7px 12px;font-size:12px;border-radius:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hidden{display:none!important}
+.status{position:sticky;top:8px;z-index:60;padding:12px 16px;border-radius:14px;margin-bottom:14px;font-size:13px;font-weight:700;border:1px solid transparent;white-space:pre-wrap;word-break:break-word;user-select:text}
+.status.ok{background:#ECFDF3;color:var(--ok);border-color:#ABEFC6}
+.status.err{background:#FEF3F2;color:var(--danger);border-color:#FECDCA}
+.lang-bar{display:flex;gap:4px;background:#F3EAE0;padding:4px;border-radius:999px;border:1px solid var(--line)}
+.lang-btn{background:transparent;color:var(--muted);padding:6px 12px;border-radius:999px;font-size:12px}
+.lang-btn.active{background:var(--ink);color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab-btn{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 15px}
+.tab-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fld{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface-2);display:flex;flex-direction:column;gap:6px}
+.fld button{align-self:flex-start}
+.list-item{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);background:var(--surface-2);border-radius:14px;padding:12px;margin-top:10px;flex-wrap:wrap}
+.list-item.off{opacity:.55}
+.list-item img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#EDE3D8}
+.meta{flex:1;min-width:190px}
+.muted{color:var(--muted);font-size:12px}
+.preview-box{margin:14px 0;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.preview-logo{font-size:28px;font-weight:800;letter-spacing:3px}
+.preview-box img{width:96px;height:96px;object-fit:cover;border-radius:14px;border:2px solid rgba(255,255,255,.8)}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:14px}
+.media-card{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--surface-2);display:flex;flex-direction:column;gap:8px}
+.media-card img{width:100%;height:120px;object-fit:cover;border-radius:10px;background:#EDE3D8}
+.media-name{font-size:11px;word-break:break-all;color:var(--muted);font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:80}
+.modal>div{background:#fff;border-radius:18px;padding:16px;max-width:760px;width:100%;max-height:85vh;overflow:auto}
+.pick .media-card{cursor:pointer}
+.pick .media-card:hover{border-color:var(--gold)}
+</style>
 </head>
 <body>
-  <div id="app"></div>
-  <div id="toasts" class="toasts" aria-live="polite"></div>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <div class="brand-title" data-i="title"></div>
+      <div class="muted" id="userLabel" data-i="disc"></div>
+    </div>
+    <div class="row">
+      <div class="lang-bar">
+        <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn active" data-lang="ar" onclick="setLang('ar')">AR</button>
+      </div>
+      <a href="./index.html" class="muted" style="text-decoration:underline;padding:0 6px" data-i="open"></a>
+      <button id="resetAllBtn" type="button" class="danger small hidden" onclick="resetAll()" data-i="reset"></button>
+      <button id="logoutBtn" type="button" class="ghost small hidden" onclick="logout()" data-i="logout"></button>
+    </div>
+  </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./config.js"></script>
-  <script>
-  (function () {
-    "use strict";
+  <div id="statusBox" class="status hidden"></div>
 
-    // ---------- Security Helpers ----------
-    const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    const isSafeUrl = (raw, allowData = true) => {
-      const s = String(raw ?? "").trim();
-      if (!s || /[\u0000-\u001F\u007F]/.test(s)) return false;
-      if (s.startsWith("/") && !s.startsWith("//")) return true;
-      if (allowData && (s.startsWith("blob:") || /^data:image\/(png|jpe?g|webp|gif|avif);base64,/i.test(s))) return true;
-      try { const u = new URL(s); return u.protocol === "https:" || u.protocol === "http:"; } catch { return false; }
-    };
-    const safeUrl = raw => (isSafeUrl(raw, true) ? String(raw).trim() : "");
-    const safeCssBg = (raw, fb) => (/(url\s*\(|expression\s*\(|javascript:|;|<|>)/i.test(String(raw ?? "")) ? fb : (String(raw ?? "").trim() || fb));
-    const cleanFile = n => (String(n || "asset.jpg").split(/[\\/]/).pop().replace(/[^a-zA-Z0-9._-]/g, "-").replace(/-+/g, "-").replace(/^\.+/, "") || "asset.jpg");
-    const fmtBytes = b => b < 1024 ? b + " B" : b < 1048576 ? (b / 1024).toFixed(1) + " KB" : (b / 1048576).toFixed(2) + " MB";
-    const csvCell = v => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
-    const dlFile = (name, text, mime = "text/csv;charset=utf-8") => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob(["\uFEFF" + text], { type: mime }));
-      a.download = name; document.body.appendChild(a); a.click(); a.remove();
-    };
-    const hexRgb = h => {
-      const c = String(h || "").replace(/^#/, "");
-      const f = c.length === 3 ? c.split("").map(x => x + x).join("") : c;
-      if (!/^[0-9a-f]{6}$/i.test(f)) return null;
-      const n = parseInt(f, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-    };
-    const lum = rgb => {
-      const a = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
-      return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
-    };
-    const contrast = (a, b) => {
-      const ra = hexRgb(a), rb = hexRgb(b); if (!ra || !rb) return 1;
-      const la = lum(ra), lb = lum(rb);
-      return Number(((Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)).toFixed(2));
-    };
+  <div id="loginBox" class="card">
+    <div class="card-head"><h2 data-i="loginT"></h2></div>
+    <label data-i="email"></label>
+    <input id="email" type="email" autocomplete="username" placeholder="admin@example.com" />
+    <label data-i="pass"></label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" />
+    <div style="margin-top:16px"><button id="loginBtn" type="button" onclick="login()" data-i="login"></button></div>
+  </div>
 
-    // ---------- Constants & RBAC ----------
-    const FOLDERS = ["hero", "services", "promos", "logo", "uploads"];
-    const MODULES = {
-      overview: ["view"],
-      branding: ["view", "edit", "publish"],
-      hero: ["view", "edit", "publish"],
-      info: ["view", "edit", "publish"],
-      services: ["view", "create", "edit", "delete", "publish", "export"],
-      promos: ["view", "create", "edit", "delete", "publish", "export"],
-      media: ["view", "create", "edit", "delete", "manage"],
-      users: ["view", "create", "edit", "delete", "manage"],
-      roles: ["view", "create", "edit", "delete", "manage"],
-      audit: ["view", "export"],
-      system: ["view", "manage"]
-    };
-    const ACTIONS = ["view", "create", "edit", "delete", "publish", "export", "manage"];
-    const ALL_PERMS = Object.entries(MODULES).flatMap(([m, acts]) => acts.map(a => m + "." + a));
-    const GRADS = [
-      "linear-gradient(135deg,#FDF2F0 0%,#F8E4E1 50%,#F4D3D6 100%)",
-      "linear-gradient(135deg,#F7F3EC 0%,#ECE2D2 52%,#DECBB0 100%)",
-      "linear-gradient(135deg,#1E1A16 0%,#302820 55%,#4B3C2B 100%)",
-      "linear-gradient(135deg,#F2F5F3 0%,#DFE7E2 55%,#C7D5CC 100%)"
-    ];
-    const DEFAULT_SETTINGS = {
-      logo_color: "#C9A96E", primary_color: "#9C7A3C", hero_bg: GRADS[0],
-      text_color: "#231B1B", bg_color: "#F7F3EC", font: "'Cairo','Plus Jakarta Sans',sans-serif",
-      hero_image: "", logo_image: "", site_name: "SAM SPA",
-      hero_title_ar: "ملاذك الهادئ للرفاهية المغربية", hero_title_fr: "Votre sanctuaire de bien-être", hero_title_en: "Your sanctuary of wellness",
-      hero_sub_ar: "طقوس الحمام التقليدي والمساج العلاجي بالزيوت العضوية.", hero_sub_fr: "Hammam traditionnel et massages aux huiles bio.", hero_sub_en: "Traditional hammam and organic oil massages.",
-      banner_ar: "خصم 20% من الإثنين إلى الخميس", banner_fr: "-20% du lundi au jeudi", banner_en: "20% off Mon–Thu",
-      seo_title_ar: "SAM SPA — سبا وحمام مغربي", seo_desc_ar: "أفضل تجربة استرخاء وحمام مغربي فاخر.",
-      whatsapp: "212661077667", phone: "+212 6 61 07 76 67", email: "contact@samspa.ma",
-      address: "Casablanca, Morocco", hours: "10:00 – 21:30", maps: "", instagram: "", facebook: "", tiktok: "",
-      schedule: ["mon","tue","wed","thu","fri","sat","sun"].map(d => ({ day: d, open: true, from: "10:00", to: "21:30" }))
-    };
-    const DEFAULT_ROLES = [
-      { id: "super_admin", name: { ar: "مدير عام", fr: "Super Admin", en: "Super Admin" }, sys: true, perms: [...ALL_PERMS] },
-      { id: "content_manager", name: { ar: "مدير المحتوى", fr: "Contenu", en: "Content Manager" }, sys: true, perms: ["overview.view","hero.view","hero.edit","info.view","info.edit","services.view","services.create","services.edit","services.delete","services.publish","services.export","promos.view","promos.create","promos.edit","promos.delete","promos.publish","media.view","media.create","media.edit","audit.view"] },
-      { id: "designer", name: { ar: "مصمم الهوية", fr: "Designer", en: "Designer" }, sys: true, perms: ["overview.view","branding.view","branding.edit","branding.publish","hero.view","hero.edit","services.view","promos.view","media.view","media.create","media.edit","media.delete"] },
-      { id: "media_librarian", name: { ar: "مسؤول الملفات", fr: "Médias", en: "Media Lead" }, sys: true, perms: ["overview.view","services.view","promos.view","media.view","media.create","media.edit","media.delete","media.manage"] },
-      { id: "viewer", name: { ar: "مشاهد / استقبال", fr: "Lecteur", en: "Viewer" }, sys: true, perms: ["overview.view","hero.view","info.view","services.view","promos.view","media.view"] }
-    ];
-    const T = {
-      overview: ["لوحة المؤشرات","Aperçu","Overview"], colors: ["الألوان والهوية","Couleurs","Branding"],
-      hero: ["Hero وSEO","Hero & SEO","Hero & SEO"], info: ["التواصل والأوقات","Contact","Contact"],
-      services: ["الخدمات","Services","Services"], promos: ["العروض","Promotions","Promotions"],
-      media: ["مدير الملفات","Médiathèque","Media Manager"], perms: ["الصلاحيات والفرق","Permissions","Permissions"],
-      save: ["حفظ","Enregistrer","Save"], cancel: ["إلغاء","Annuler","Cancel"], edit: ["تعديل","Modifier","Edit"],
-      del: ["حذف","Supprimer","Delete"], add: ["إضافة","Ajouter","Add"], logout: ["خروج","Déconnexion","Sign out"],
-      search: ["بحث...","Rechercher...","Search..."], copy: ["نسخ الرابط","Copier","Copy URL"],
-      active: ["نشط","Actif","Active"], hidden: ["مخفي","Masqué","Hidden"],
-      ro: ["هذا القسم للعرض فقط حسب صلاحيات دورك الحالي.","Lecture seule selon votre rôle.","Read-only under your current role."]
-    };
-    const MOD_L = {
-      overview:["نظرة عامة","Aperçu","Overview"], branding:["الألوان والهوية","Couleurs","Branding"], hero:["Hero وSEO","Hero & SEO","Hero & SEO"],
-      info:["التواصل","Contact","Contact"], services:["الخدمات","Services","Services"], promos:["العروض","Promotions","Promotions"],
-      media:["الملفات","Médias","Media"], users:["الفريق","Équipe","Users"], roles:["الأدوار","Rôles","Roles"], audit:["سجل التدقيق","Audit","Audit"], system:["النظام وSQL","SQL","SQL"]
-    };
-    const ACT_L = { view:["عرض","Voir","View"], create:["إضافة","Créer","Create"], edit:["تعديل","Modifier","Edit"], delete:["حذف","Supprimer","Delete"], publish:["نشر","Publier","Publish"], export:["تصدير","Exporter","Export"], manage:["إدارة","Gérer","Manage"] };
-    const DAY_L = { mon:["الإثنين","Lun","Mon"], tue:["الثلاثاء","Mar","Tue"], wed:["الأربعاء","Mer","Wed"], thu:["الخميس","Jeu","Thu"], fri:["الجمعة","Ven","Fri"], sat:["السبت","Sam","Sat"], sun:["الأحد","Dim","Sun"] };
+  <div id="panel" class="hidden">
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="colors" onclick="switchTab('colors')" data-i="tc"></button>
+      <button type="button" class="tab-btn" data-tab="hero" onclick="switchTab('hero')" data-i="th"></button>
+      <button type="button" class="tab-btn" data-tab="info" onclick="switchTab('info')" data-i="ti"></button>
+      <button type="button" class="tab-btn" data-tab="services" onclick="switchTab('services')" data-i="ts"></button>
+      <button type="button" class="tab-btn" data-tab="promos" onclick="switchTab('promos')" data-i="tp"></button>
+      <button type="button" class="tab-btn" data-tab="media" onclick="switchTab('media')" data-i="tm"></button>
+    </div>
 
-    // ---------- Supabase Config ----------
-    const savedCfg = (() => { try { return JSON.parse(localStorage.getItem("samspa_cfg") || "{}"); } catch { return {}; } })();
-    const cfg = Object.assign({ SUPABASE_URL: "", SUPABASE_ANON_KEY: "", BUCKET: "samspa-images" }, window.SAMSPA_CONFIG || {}, savedCfg);
-    let sb = (cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && window.supabase) ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
-    const getBucket = () => cfg.BUCKET || "samspa-images";
+    <div class="card tab-panel" data-panel="colors">
+      <div class="card-head"><h3 data-i="tc"></h3></div>
+      <div class="preview-box" id="livePreviewBox">
+        <div><div class="preview-logo" id="previewLogo">SAM SPA</div><div class="muted" data-i="prevHint"></div></div>
+        <button type="button" id="previewBtn" data-i="sample"></button>
+      </div>
+      <div class="grid3" id="g_colors"></div>
+    </div>
 
-    // ---------- App State ----------
-    const LS_DATA = "samspa_studio_local_v1";
-    const seed = () => ({
-      settings: structuredClone(DEFAULT_SETTINGS),
-      roles: structuredClone(DEFAULT_ROLES),
-      services: [
-        { id: "s1", name_ar: "الحمام الملكي بالأوكالبتوس", name_fr: "Hammam Royal à l’Eucalyptus", name_en: "Royal Hammam", desc_ar: "صابون أسود وغاسول وشاي نعناع", desc_fr: "Savon noir, rhassoul et thé", desc_en: "Black soap, rhassoul and tea", price_label: "450 DH / 75 min", sort_order: 1, image_url: "", is_active: true },
-        { id: "s2", name_ar: "مساج الأحجار الساخنة", name_fr: "Massage Pierres Chaudes", name_en: "Hot Stone Massage", desc_ar: "جلسة استرخاء عميق بالزيوت العضوية", desc_fr: "Détente profonde aux huiles bio", desc_en: "Deep organic oil massage", price_label: "380 DH / 60 min", sort_order: 2, image_url: "", is_active: true }
-      ],
-      promos: [
-        { id: "p1", title_ar: "عرض منتصف الأسبوع", title_fr: "Offre Semaine", title_en: "Midweek Offer", discount_text: "-20%", promo_code: "MID20", starts_at: "2026-01-01", ends_at: "2027-06-30", image_url: "", is_active: true }
-      ],
-      media: [],
-      team: [
-        { id: "u1", name: "Admin", email: "admin@samspa.ma", roleId: "super_admin", status: "active", customAllow: [], customDeny: [] },
-        { id: "u2", name: "Content", email: "content@samspa.ma", roleId: "content_manager", status: "active", customAllow: [], customDeny: ["services.delete"] }
-      ],
-      audit: []
+    <div class="card tab-panel hidden" data-panel="hero">
+      <div class="card-head"><h3 data-i="th"></h3></div>
+      <div class="preview-box" id="heroPreviewBox"><div class="muted" data-i="heroPrev"></div><img id="heroPreviewImg" src="" alt="" /></div>
+      <div class="grid2" id="g_hero"></div>
+    </div>
+
+    <div class="card tab-panel hidden" data-panel="info">
+      <div class="card-head"><h3 data-i="ti"></h3></div>
+      <div class="grid2" id="g_info"></div>
+    </div>
+
+    <div class="card tab-panel hidden" data-panel="services">
+      <div class="card-head"><h3 data-i="addS"></h3></div>
+      <input type="hidden" id="s_id" />
+      <div class="grid3">
+        <div><label data-i="nm" data-s=" (FR)"></label><input id="s_fr" /></div>
+        <div><label data-i="nm" data-s=" (EN)"></label><input id="s_en" /></div>
+        <div><label data-i="nm" data-s=" (AR)"></label><input id="s_ar" /></div>
+      </div>
+      <div class="grid3">
+        <div><label data-i="ds" data-s=" (FR)"></label><input id="s_d_fr" /></div>
+        <div><label data-i="ds" data-s=" (EN)"></label><input id="s_d_en" /></div>
+        <div><label data-i="ds" data-s=" (AR)"></label><input id="s_d_ar" /></div>
+      </div>
+      <div class="grid3">
+        <div><label data-i="price"></label><input id="s_price" placeholder="300 DH / 60 min" /></div>
+        <div><label data-i="order"></label><input id="s_order" type="number" value="10" /></div>
+        <div><label data-i="simg"></label><input id="s_file" type="file" accept="image/*" /></div>
+      </div>
+      <label data-i="url"></label>
+      <div class="row"><input id="s_img" placeholder="https://..." style="flex:1" /><button type="button" class="ghost small" onclick="pick(u=>s_img.value=u)" data-i="fromG"></button></div>
+      <div class="row" style="margin-top:14px">
+        <button type="button" onclick="saveService()" data-i="saveS"></button>
+        <button type="button" class="ghost" onclick="resetS()" data-i="clear"></button>
+      </div>
+      <div id="servicesList"></div>
+    </div>
+
+    <div class="card tab-panel hidden" data-panel="promos">
+      <div class="card-head"><h3 data-i="addP"></h3></div>
+      <input type="hidden" id="p_id" />
+      <div class="grid3">
+        <div><label data-i="ttl" data-s=" (FR)"></label><input id="p_fr" /></div>
+        <div><label data-i="ttl" data-s=" (EN)"></label><input id="p_en" /></div>
+        <div><label data-i="ttl" data-s=" (AR)"></label><input id="p_ar" /></div>
+      </div>
+      <div class="grid3">
+        <div><label data-i="disc2"></label><input id="p_desc" placeholder="-20%" /></div>
+        <div><label data-i="pimg"></label><input id="p_file" type="file" accept="image/*" /></div>
+        <div><label data-i="url"></label><div class="row"><input id="p_url" placeholder="https://..." style="flex:1" /><button type="button" class="ghost small" onclick="pick(u=>p_url.value=u)" data-i="fromG"></button></div></div>
+      </div>
+      <div class="row">
+        <button type="button" onclick="savePromo()" data-i="saveP"></button>
+        <button type="button" class="ghost" onclick="resetP()" data-i="clear"></button>
+      </div>
+      <div id="promosList"></div>
+    </div>
+
+    <div class="card tab-panel hidden" data-panel="media">
+      <div class="card-head"><h3 data-i="mediaT"></h3></div>
+      <div class="row">
+        <select id="media_folder" style="max-width:170px"></select>
+        <input id="media_file" type="file" accept="image/*" style="max-width:280px" />
+        <button type="button" onclick="uploadToGallery()" data-i="addPhoto"></button>
+        <button type="button" class="ghost" onclick="loadMedia()" data-i="refresh"></button>
+      </div>
+      <div id="mediaGallery" class="media-grid"></div>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()">
+  <div class="pick">
+    <div class="row" style="justify-content:space-between"><strong data-i="fromG"></strong><button type="button" class="ghost small" onclick="closeModal()" data-i="close"></button></div>
+    <div id="modalGrid" class="media-grid"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script>
+// ---------- Config ----------
+const cfg = Object.assign({
+  SUPABASE_URL: "https://expkbkbddknhwxdgpnak.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_yZC7vNX_r3ud3m1oCOFrhQ_T7N-iT8x",
+  BUCKET: "samspa-images"
+}, window.SAMSPA_CONFIG || {});
+const bucket = cfg.BUCKET || "samspa-images";
+const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const FOLDERS = ["uploads","hero","services","promos","logo"];
+const SQL = "alter table site_settings add column if not exists logo_color text, add column if not exists hero_bg text, add column if not exists extra jsonb default '{}'::jsonb;";
+const GRAD = "linear-gradient(135deg,#FDF2F0 0%,#F8E4E1 50%,#F4D3D6 100%)";
+
+// ---------- Texts [ar, fr, en] ----------
+const D = {
+title:["SAM SPA — لوحة التحكم","SAM SPA — Tableau de bord","SAM SPA — Admin Studio"],
+disc:["غير متصل","Déconnecté","Disconnected"],open:["فتح الموقع","Voir le site","Open site"],
+logout:["خروج","Déconnexion","Sign out"],reset:["إرجاع الأصل","Réinitialiser","Reset look"],
+resetConfirm:["بغيتي ترجع الألوان، اللوغو، الخلفية وHero كيما كانو فاللول؟","Réinitialiser couleurs, logo, fond et Hero ?","Reset colors, logo, background and Hero to defaults?"],
+resetDone:["تم إرجاع الإعدادات","Paramètres réinitialisés","Settings reset"],
+loginT:["تسجيل الدخول","Connexion administrateur","Admin sign in"],email:["البريد الإلكتروني","Adresse e-mail","Email"],
+pass:["كلمة المرور","Mot de passe","Password"],login:["دخول","Se connecter","Sign in"],
+tc:["الألوان","Couleurs","Colors"],th:["Hero والعناوين","Hero & titres","Hero & titles"],
+ti:["التواصل والمعلومات","Contact & infos","Contact & info"],ts:["الخدمات","Services","Services"],
+tp:["العروض","Promotions","Promotions"],tm:["معرض الصور","Galerie photos","Photo gallery"],
+prevHint:["معاينة فورية","Aperçu en direct","Live preview"],sample:["زر تجريبي","Bouton test","Sample button"],heroPrev:["معاينة Hero","Aperçu Hero","Hero preview"],
+save:["حفظ","Enregistrer","Save"],fromG:["من المعرض","Depuis la galerie","From gallery"],close:["إغلاق","Fermer","Close"],
+l_logo_color:["لون شعار SAM SPA فقط","Couleur du logo SAM SPA seul","SAM SPA logo color only"],
+l_primary_color:["لون الأزرار والتمييز","Couleur des boutons","Buttons & accent color"],
+l_hero_bg:["خلفية قسم Hero","Fond de la section Hero","Hero background"],
+l_text_color:["لون النصوص","Couleur du texte","Text color"],l_bg_color:["لون خلفية الموقع","Fond du site","Site background"],
+l_font:["نوع الخط","Police","Font"],l_whatsapp:["واتساب (بدون +)","WhatsApp (sans +)","WhatsApp (no +)"],
+l_phone:["الهاتف","Téléphone","Phone"],l_email:["البريد","E-mail","Email"],l_address:["العنوان","Adresse","Address"],
+l_hours:["ساعات العمل","Horaires","Opening hours"],l_maps:["رابط الخريطة","Lien Google Maps","Maps link"],
+l_instagram:["إنستغرام","Instagram","Instagram"],l_facebook:["فيسبوك","Facebook","Facebook"],l_tiktok:["تيك توك","TikTok","TikTok"],
+l_hero_image:["صورة Hero","Image Hero","Hero image"],l_logo_image:["صورة الشعار (اختياري)","Image du logo (optionnel)","Logo image (optional)"],
+l_site_name:["اسم الموقع","Nom du site","Site name"],l_hero_title:["عنوان Hero","Titre Hero","Hero title"],
+l_hero_sub:["نص Hero الفرعي","Sous-titre Hero","Hero subtitle"],l_banner:["شريط الإعلان","Bandeau d'annonce","Announcement banner"],
+addS:["إضافة أو تعديل خدمة","Ajouter ou modifier un service","Add or edit service"],nm:["الاسم","Nom","Name"],
+ds:["الوصف","Description","Description"],price:["الثمن أو المدة","Prix / Durée","Price / Duration"],order:["الترتيب","Ordre","Order"],
+simg:["صورة الخدمة","Image du service","Service image"],url:["أو رابط الصورة","Ou lien de l'image","Or image URL"],
+saveS:["حفظ الخدمة","Enregistrer le service","Save service"],clear:["تفريغ","Vider","Clear"],
+addP:["إضافة أو تعديل عرض","Ajouter ou modifier une promo","Add or edit promotion"],ttl:["العنوان","Titre","Title"],
+disc2:["التخفيض أو التفاصيل","Réduction / Détails","Discount / Details"],pimg:["صورة العرض","Image promo","Promo image"],
+saveP:["حفظ العرض","Enregistrer la promo","Save promotion"],
+mediaT:["معرض الصور","Galerie photos","Photo gallery"],addPhoto:["إضافة صورة","Ajouter une photo","Add photo"],refresh:["تحديث","Actualiser","Refresh"],
+edit:["تعديل","Modifier","Edit"],del:["حذف","Supprimer","Delete"],copy:["نسخ الرابط","Copier le lien","Copy link"],
+useHero:["تعيين كـ Hero","Définir Hero","Set as Hero"],on:["إخفاء","Masquer","Hide"],off:["إظهار","Afficher","Show"],
+saved:["تم الحفظ","Enregistré","Saved"],deleted:["تم الحذف","Supprimé","Deleted"],uploaded:["تمت إضافة الصورة","Photo ajoutée","Photo uploaded"],
+copied:["تم نسخ الرابط","Lien copié","Link copied"],empty:["لا توجد صور بعد","Aucune photo","No photos yet"],
+needName:["يرجى إدخال الاسم أو العنوان (FR)","Veuillez saisir le nom/titre (FR)","Please enter the name/title (FR)"],
+needFile:["يرجى اختيار صورة","Veuillez choisir une image","Please choose an image"],
+needLogin:["أدخل البريد وكلمة المرور","Saisissez e-mail et mot de passe","Enter email and password"],
+delConfirm:["متأكد بغيتي تمسح؟","Confirmer la suppression ?","Delete this item?"],
+sqlHint:["خاص تشغل هاد الكود مرة وحدة فـ Supabase (SQL Editor) ومن بعد عاود احفظ:\n","Exécutez ce SQL une fois dans Supabase (SQL Editor) puis réessayez :\n","Run this SQL once in Supabase (SQL Editor), then save again:\n"]
+};
+let L = 0;
+const t = k => (D[k] && D[k][L]) || k;
+
+// ---------- Fields (each one saves ALONE) ----------
+// x:1 => stored inside the "extra" JSON column. s => language suffix.
+const F = [
+ {k:"logo_color",t:"color",g:"colors",d:"#C9A96E"},
+ {k:"primary_color",t:"color",g:"colors",d:"#C9A96E"},
+ {k:"hero_bg",t:"text",g:"colors",d:GRAD},
+ {k:"text_color",t:"color",g:"colors",x:1,d:"#231B1B"},
+ {k:"bg_color",t:"color",g:"colors",x:1,d:"#F7F3EC"},
+ {k:"font",t:"select",g:"colors",x:1,o:["system-ui, sans-serif","Georgia, serif","Tahoma, sans-serif","'Courier New', monospace"]},
+ {k:"hero_image",t:"img",g:"hero",f:"hero"},
+ {k:"logo_image",t:"img",g:"hero",x:1,f:"logo"},
+ {k:"site_name",t:"text",g:"hero",x:1},
+ ...["ar","fr","en"].map(s=>({k:"hero_title_"+s,b:"hero_title",s,t:"text",g:"hero",x:1})),
+ ...["ar","fr","en"].map(s=>({k:"hero_sub_"+s,b:"hero_sub",s,t:"text",g:"hero",x:1})),
+ ...["ar","fr","en"].map(s=>({k:"banner_"+s,b:"banner",s,t:"text",g:"hero",x:1})),
+ {k:"whatsapp",t:"text",g:"info",d:"212661077667"},
+ {k:"phone",t:"text",g:"info",d:"+212 6 61077667"},
+ {k:"email",t:"text",g:"info",x:1},{k:"address",t:"text",g:"info",x:1},
+ {k:"hours",t:"text",g:"info",x:1},{k:"maps",t:"text",g:"info",x:1},
+ {k:"instagram",t:"text",g:"info",x:1},{k:"facebook",t:"text",g:"info",x:1},{k:"tiktok",t:"text",g:"info",x:1}
+];
+
+function fieldHtml(f){
+  const id = "f_" + f.k;
+  const lab = `<label data-i="l_${f.b||f.k}" ${f.s?`data-s=" (${f.s.toUpperCase()})"`:""}></label>`;
+  let inp;
+  if (f.t === "select") inp = `<select id="${id}">${f.o.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select>`;
+  else inp = `<input id="${id}" type="${f.t==="color"?"color":"text"}" value="${esc(f.d||"")}" oninput="prev()" ${f.s==="ar"?'dir="rtl"':""}>`;
+  const img = f.t === "img" ? `<input id="${id}_file" type="file" accept="image/*"><button type="button" class="ghost small" onclick="pick(u=>{$('${id}').value=u;prev()})" data-i="fromG"></button>` : "";
+  return `<div class="fld">${lab}${inp}${img}<button type="button" class="small" onclick="saveField('${f.k}')" data-i="save"></button></div>`;
+}
+function buildFields(){
+  ["colors","hero","info"].forEach(g => $("g_"+g).innerHTML = F.filter(f=>f.g===g).map(fieldHtml).join(""));
+  $("media_folder").innerHTML = FOLDERS.map(f=>`<option>${f}</option>`).join("");
+}
+
+// ---------- UI helpers ----------
+function setLang(lang){
+  L = {ar:0,fr:1,en:2}[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  document.querySelectorAll("[data-i]").forEach(el => el.textContent = t(el.dataset.i) + (el.dataset.s || ""));
+  renderServices(); renderPromos();
+  if (!$("panel").classList.contains("hidden") && !$("tab_media_loaded")) {}
+}
+function switchTab(tab){
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.dataset.panel !== tab));
+  if (tab === "media") loadMedia();
+}
+function show(msg, isErr){
+  const b = $("statusBox");
+  b.textContent = msg;
+  b.className = "status " + (isErr ? "err" : "ok");
+  if (!isErr) setTimeout(() => { if (b.textContent === msg) b.classList.add("hidden"); }, 3500);
+}
+function err(e){
+  const m = (e && e.message) || String(e);
+  show(/column|schema/i.test(m) ? t("sqlHint") + SQL : m, true);
+}
+function prev(){
+  const g = k => ($("f_"+k) || {}).value || "";
+  $("previewLogo").style.color = g("logo_color");
+  $("previewBtn").style.background = g("primary_color");
+  $("livePreviewBox").style.background = g("hero_bg") || GRAD;
+  const h = g("hero_image").trim();
+  $("heroPreviewImg").src = h;
+  $("heroPreviewBox").classList.toggle("hidden", !h);
+}
+
+// ---------- Storage ----------
+async function upImg(file, folder){
+  if (!file) return null;
+  const path = `${folder}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"-")}`;
+  const { error } = await sb.storage.from(bucket).upload(path, file, { upsert: true });
+  if (error) throw error;
+  return sb.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+}
+async function listMedia(){
+  const items = [];
+  for (const folder of FOLDERS) {
+    const { data, error } = await sb.storage.from(bucket).list(folder, { limit: 100 });
+    if (error) continue;
+    (data || []).filter(f => f.name && !f.name.startsWith(".")).forEach(f => {
+      const path = `${folder}/${f.name}`;
+      items.push({ path, url: sb.storage.from(bucket).getPublicUrl(path).data.publicUrl });
     });
+  }
+  return items;
+}
+let pickCb = null, pickItems = [];
+async function pick(cb){
+  pickCb = cb;
+  $("modal").classList.remove("hidden");
+  $("modalGrid").innerHTML = "…";
+  pickItems = await listMedia();
+  $("modalGrid").innerHTML = pickItems.map((i,n) => `<div class="media-card" onclick="pickDone(${n})"><img src="${esc(i.url)}" alt="" loading="lazy"><div class="media-name">${esc(i.path)}</div></div>`).join("") || `<div class="muted">${t("empty")}</div>`;
+}
+function pickDone(n){ if (pickCb) pickCb(pickItems[n].url); closeModal(); }
+function closeModal(){ $("modal").classList.add("hidden"); pickCb = null; }
 
-    const S = {
-      auth: false, mode: "demo", lang: "ar", theme: localStorage.getItem("samspa_theme") || "light",
-      tab: "overview", pTab: "team", mob: false, simRole: "", user: null, selRole: "super_admin",
-      sQ: "", sView: "table", pQ: "", mFolder: "all", mQ: "", mUnused: false, mSel: [], inspectId: null,
-      modal: null, data: (() => { try { return JSON.parse(localStorage.getItem(LS_DATA)) || seed(); } catch { return seed(); } })()
+// ---------- Auth ----------
+async function login(){
+  const em = email.value.trim(), pw = password.value;
+  if (!em || !pw) return show(t("needLogin"), true);
+  loginBtn.disabled = true;
+  try {
+    const { error } = await sb.auth.signInWithPassword({ email: em, password: pw });
+    if (error) return show(error.message, true);
+    await checkSession();
+  } finally { loginBtn.disabled = false; }
+}
+async function logout(){ await sb.auth.signOut(); location.reload(); }
+async function checkSession(){
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return;
+  userLabel.textContent = session.user.email;
+  logoutBtn.classList.remove("hidden");
+  resetAllBtn.classList.remove("hidden");
+  loginBox.classList.add("hidden");
+  panel.classList.remove("hidden");
+  await Promise.all([loadSettings(), loadServices(), loadPromos()]);
+}
+
+// ---------- Settings: one field = one save ----------
+async function patch(p){
+  const { error } = await sb.from("site_settings").upsert({ id: 1, ...p });
+  if (error) throw error;
+}
+async function getExtra(){
+  const { data } = await sb.from("site_settings").select("extra").eq("id", 1).maybeSingle();
+  return (data && data.extra) || {};
+}
+async function loadSettings(){
+  const { data } = await sb.from("site_settings").select("*").eq("id", 1).maybeSingle();
+  const S = data || {}, X = S.extra || {};
+  F.forEach(f => {
+    const v = f.x ? X[f.k] : S[f.k];
+    if (v != null && v !== "") $("f_"+f.k).value = v;
+  });
+  prev();
+}
+async function saveField(k){
+  const f = F.find(x => x.k === k), el = $("f_"+k);
+  try {
+    if (f.t === "img") {
+      const u = await upImg($("f_"+k+"_file").files[0], f.f || "uploads");
+      if (u) { el.value = u; $("f_"+k+"_file").value = ""; }
+    }
+    const v = el.value.trim();
+    if (f.x) { const X = await getExtra(); await patch({ extra: { ...X, [k]: v } }); }
+    else await patch({ [k]: v || null });
+    prev();
+    show(t("saved"));
+  } catch (e) { err(e); }
+}
+async function resetAll(){
+  if (!confirm(t("resetConfirm"))) return;
+  try {
+    await patch({ primary_color:"#C9A96E", logo_color:"#C9A96E", hero_bg:GRAD, hero_image:"https://i.ibb.co/35pL730t/IMG-20260731-WA0061.jpg" });
+    try { const X = await getExtra(); ["text_color","bg_color","font","logo_image"].forEach(k => delete X[k]); await patch({ extra: X }); } catch (_) {}
+    await loadSettings();
+    show(t("resetDone"));
+  } catch (e) { err(e); }
+}
+
+// ---------- Services ----------
+let cS = [];
+function resetS(){
+  s_id.value = "";
+  ["s_fr","s_en","s_ar","s_d_fr","s_d_en","s_d_ar","s_price","s_img"].forEach(i => $(i).value = "");
+  s_order.value = 10; s_file.value = "";
+}
+async function saveService(){
+  try {
+    const n = s_fr.value.trim();
+    if (!n) return show(t("needName"), true);
+    const u = await upImg(s_file.files[0], "services");
+    const p = {
+      name_fr:n, name_en:s_en.value.trim()||n, name_ar:s_ar.value.trim()||n,
+      desc_fr:s_d_fr.value.trim(), desc_en:s_d_en.value.trim(), desc_ar:s_d_ar.value.trim(),
+      price_label:s_price.value.trim(), sort_order:Number(s_order.value)||0,
+      image_url:u || s_img.value.trim() || ""
     };
-    const L = () => ({ ar: 0, fr: 1, en: 2 }[S.lang]);
-    const t = k => (T[k] && T[k][L()]) || k;
-    const loc = (ar, fr, en) => [ar, fr, en][L()] || fr || ar || en || "";
+    const id = s_id.value;
+    const r = id ? await sb.from("services").update(p).eq("id", id) : await sb.from("services").insert({ ...p, is_active:true });
+    if (r.error) throw r.error;
+    resetS(); await loadServices(); show(t("saved"));
+  } catch (e) { err(e); }
+}
+function renderServices(){
+  $("servicesList").innerHTML = cS.map((s,i) => {
+    const n = [s.name_ar, s.name_fr, s.name_en][L] || s.name_fr;
+    const off = s.is_active === false;
+    return `<div class="list-item ${off?"off":""}">
+      ${s.image_url?`<img src="${esc(s.image_url)}" alt="">`:""}
+      <div class="meta"><strong>${esc(n)}</strong><div class="muted">${esc(s.price_label||"-")} — #${s.sort_order}</div></div>
+      <div class="row">
+        <button type="button" class="ghost small" onclick="editService(${i})">${t("edit")}</button>
+        <button type="button" class="ghost small" onclick="toggle('services','${s.id}',${off})">${off?t("off"):t("on")}</button>
+        <button type="button" class="danger small" onclick="delRow('services','${s.id}')">${t("del")}</button>
+      </div></div>`;
+  }).join("");
+}
+async function loadServices(){
+  const { data, error } = await sb.from("services").select("*").order("sort_order");
+  if (error) return err(error);
+  cS = data || []; renderServices();
+}
+function editService(i){
+  const s = cS[i]; if (!s) return;
+  s_id.value = s.id; s_fr.value = s.name_fr||""; s_en.value = s.name_en||""; s_ar.value = s.name_ar||"";
+  s_d_fr.value = s.desc_fr||""; s_d_en.value = s.desc_en||""; s_d_ar.value = s.desc_ar||"";
+  s_price.value = s.price_label||""; s_order.value = s.sort_order||0; s_img.value = s.image_url||"";
+  switchTab("services"); window.scrollTo({ top:0, behavior:"smooth" });
+}
 
-    function toast(msg, kind = "ok") {
-      const box = document.getElementById("toasts");
-      const el = document.createElement("div");
-      el.className = "toast " + kind; el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 3200);
-    }
-    function persistLocal() { try { localStorage.setItem(LS_DATA, JSON.stringify(S.data)); } catch {} }
-    function audit(mod, act, target, summary) {
-      const u = S.user || { name: "Admin", email: "-", roleId: "super_admin" };
-      S.data.audit.unshift({ ts: new Date().toISOString().slice(0, 19).replace("T", " "), actor: u.name, role: S.simRole || u.roleId, mod, act, target, summary });
-      if (S.data.audit.length > 150) S.data.audit.length = 150;
-      persistLocal();
-    }
-    function effPerms(member) {
-      if (!member || member.status === "suspended") return new Set();
-      const role = S.data.roles.find(r => r.id === member.roleId);
-      const set = new Set(role ? role.permissions || role.perms || [] : []);
-      (member.customAllow || []).forEach(p => set.add(p));
-      (member.customDeny || []).forEach(p => set.delete(p));
-      return set;
-    }
-    function can(perm) {
-      if (!S.user) return false;
-      const actor = S.simRole ? { roleId: S.simRole, status: "active", customAllow: [], customDeny: [] } : S.user;
-      return effPerms(actor).has(perm);
-    }
-    function countAdmins(list) {
-      return list.filter(m => m.status === "active" && effPerms(m).has("users.manage") && effPerms(m).has("roles.manage")).length;
-    }
-    function usageMap() {
-      const map = new Map();
-      const add = (u, kind, label) => { if (!u) return; const arr = map.get(u) || []; arr.push({ kind, label }); map.set(u, arr); };
-      add(S.data.settings.hero_image, "Hero", "Hero Banner");
-      add(S.data.settings.logo_image, "Logo", "Site Logo");
-      S.data.services.forEach(s => add(s.image_url, "Service", s.name_ar || s.name_fr));
-      S.data.promos.forEach(p => add(p.image_url, "Promo", p.title_ar || p.title_fr));
-      return map;
-    }
-    function promoStatus(p) {
-      if (p.is_active === false) return "hidden";
-      const now = Date.now();
-      if (p.starts_at && now < new Date(p.starts_at).getTime()) return "scheduled";
-      if (p.ends_at && now > new Date(p.ends_at + "T23:59:59Z").getTime()) return "expired";
-      return "active";
-    }
-    function rlsSql() {
-      const b = String(getBucket()).replace(/[^a-zA-Z0-9_-]/g, "") || "samspa-images";
-      return `-- SAM SPA Studio Admin — Schema & RLS Policies
-alter table public.site_settings
-  add column if not exists logo_color text default '#C9A96E',
-  add column if not exists hero_bg text,
-  add column if not exists extra jsonb default '{}'::jsonb;
+// ---------- Promotions ----------
+let cP = [];
+function resetP(){
+  p_id.value = ""; p_fr.value = p_en.value = p_ar.value = p_desc.value = p_url.value = ""; p_file.value = "";
+}
+async function savePromo(){
+  try {
+    const n = p_fr.value.trim();
+    if (!n) return show(t("needName"), true);
+    const u = await upImg(p_file.files[0], "promos");
+    const p = { title_fr:n, title_en:p_en.value.trim()||n, title_ar:p_ar.value.trim()||n,
+      discount_text:p_desc.value.trim(), image_url:u || p_url.value.trim() || "" };
+    const id = p_id.value;
+    const r = id ? await sb.from("promotions").update(p).eq("id", id) : await sb.from("promotions").insert({ ...p, is_active:true });
+    if (r.error) throw r.error;
+    resetP(); await loadPromos(); show(t("saved"));
+  } catch (e) { err(e); }
+}
+function renderPromos(){
+  $("promosList").innerHTML = cP.map((p,i) => {
+    const n = [p.title_ar, p.title_fr, p.title_en][L] || p.title_fr;
+    const off = p.is_active === false;
+    return `<div class="list-item ${off?"off":""}">
+      ${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:""}
+      <div class="meta"><strong>${esc(n)}</strong><div class="muted">${esc(p.discount_text||"")}</div></div>
+      <div class="row">
+        <button type="button" class="ghost small" onclick="editPromo(${i})">${t("edit")}</button>
+        <button type="button" class="ghost small" onclick="toggle('promotions','${p.id}',${off})">${off?t("off"):t("on")}</button>
+        <button type="button" class="danger small" onclick="delRow('promotions','${p.id}')">${t("del")}</button>
+      </div></div>`;
+  }).join("");
+}
+async function loadPromos(){
+  const { data, error } = await sb.from("promotions").select("*").order("created_at", { ascending:false });
+  if (error) return err(error);
+  cP = data || []; renderPromos();
+}
+function editPromo(i){
+  const p = cP[i]; if (!p) return;
+  p_id.value = p.id; p_fr.value = p.title_fr||""; p_en.value = p.title_en||""; p_ar.value = p.title_ar||"";
+  p_desc.value = p.discount_text||""; p_url.value = p.image_url||"";
+  switchTab("promos"); window.scrollTo({ top:0, behavior:"smooth" });
+}
 
-create table if not exists public.admin_roles (
-  id text primary key,
-  name jsonb not null,
-  perms text[] not null default '{}',
-  is_system boolean default false
-);
+// ---------- Shared row actions ----------
+async function toggle(table, id, active){
+  const { error } = await sb.from(table).update({ is_active: active }).eq("id", id);
+  if (error) return err(error);
+  table === "services" ? loadServices() : loadPromos();
+  show(t("saved"));
+}
+async function delRow(table, id){
+  if (!confirm(t("delConfirm"))) return;
+  const { error } = await sb.from(table).delete().eq("id", id);
+  if (error) return err(error);
+  table === "services" ? loadServices() : loadPromos();
+  show(t("deleted"));
+}
 
-create table if not exists public.admin_users (
-  id uuid primary key references auth.users(id) on delete cascade,
-  email text not null unique,
-  display_name text not null,
-  role_id text not null references public.admin_roles(id),
-  status text not null default 'active' check (status in ('active','invited','suspended')),
-  custom_allow text[] default '{}',
-  custom_deny text[] default '{}'
-);
+// ---------- Gallery ----------
+async function uploadToGallery(){
+  const file = media_file.files[0];
+  if (!file) return show(t("needFile"), true);
+  try {
+    await upImg(file, media_folder.value || "uploads");
+    media_file.value = ""; await loadMedia(); show(t("uploaded"));
+  } catch (e) { err(e); }
+}
+async function loadMedia(){
+  const items = await listMedia();
+  $("mediaGallery").innerHTML = items.map(i => `
+    <div class="media-card">
+      <img src="${esc(i.url)}" alt="" loading="lazy" />
+      <div class="media-name">${esc(i.path)}</div>
+      <div class="row">
+        <button type="button" class="ghost small" onclick="copyUrl('${esc(i.url)}')">${t("copy")}</button>
+        <button type="button" class="ghost small" onclick="useAsHero('${esc(i.url)}')">${t("useHero")}</button>
+        <button type="button" class="danger small" onclick="delFile('${esc(i.path)}')">${t("del")}</button>
+      </div>
+    </div>`).join("") || `<div class="muted">${t("empty")}</div>`;
+}
+function copyUrl(u){ navigator.clipboard && navigator.clipboard.writeText(u); show(t("copied")); }
+async function useAsHero(u){
+  try { await patch({ hero_image: u }); $("f_hero_image").value = u; prev(); show(t("saved")); } catch (e) { err(e); }
+}
+async function delFile(path){
+  if (!confirm(t("delConfirm"))) return;
+  const { error } = await sb.storage.from(bucket).remove([path]);
+  if (error) return err(error);
+  await loadMedia(); show(t("deleted"));
+}
 
-create table if not exists public.audit_logs (
-  id uuid primary key default gen_random_uuid(),
-  created_at timestamptz default now(),
-  actor_email text not null,
-  actor_role text not null,
-  module text not null,
-  action text not null,
-  target text not null,
-  summary text not null
-);
-
-create or replace function public.has_studio_perm(req text)
-returns boolean language sql stable security definer as $$
-  select exists (
-    select 1 from public.admin_users u
-    join public.admin_roles r on r.id = u.role_id
-    where u.id = auth.uid() and u.status = 'active'
-      and not (req = any(u.custom_deny))
-      and (req = any(r.perms) or req = any(u.custom_allow))
-  );
-$$;
-
-alter table public.site_settings enable row level security;
-alter table public.services enable row level security;
-alter table public.promotions enable row level security;
-alter table public.admin_roles enable row level security;
-alter table public.admin_users enable row level security;
-alter table public.audit_logs enable row level security;
-
-create policy "Public read settings" on public.site_settings for select using (true);
-create policy "Edit settings" on public.site_settings for all
-  using (public.has_studio_perm('branding.edit') or public.has_studio_perm('hero.edit') or public.has_studio_perm('info.edit'));
-create policy "Public read services" on public.services for select using (is_active = true or public.has_studio_perm('services.view'));
-create policy "Write services" on public.services for insert with check (public.has_studio_perm('services.create'));
-create policy "Update services" on public.services for update using (public.has_studio_perm('services.edit'));
-create policy "Delete services" on public.services for delete using (public.has_studio_perm('services.delete'));
-create policy "Public read promos" on public.promotions for select using (is_active = true or public.has_studio_perm('promos.view'));
-create policy "Write promos" on public.promotions for insert with check (public.has_studio_perm('promos.create'));
-create policy "Update promos" on public.promotions for update using (public.has_studio_perm('promos.edit'));
-create policy "Delete promos" on public.promotions for delete using (public.has_studio_perm('promos.delete'));
-create policy "Storage read" on storage.objects for select using (bucket_id = '${b}');
-create policy "Storage upload" on storage.objects for insert with check (bucket_id = '${b}' and public.has_studio_perm('media.create'));
-create policy "Storage delete" on storage.objects for delete using (bucket_id = '${b}' and public.has_studio_perm('media.delete'));`;
-    }
-
-    // ---------- Supabase Sync ----------
-    async function loadFromSupabase() {
-      if (!sb) return;
-      const [sRes, srvRes, prmRes] = await Promise.all([
-        sb.from("site_settings").select("*").eq("id", 1).maybeSingle(),
-        sb.from("services").select("*").order("sort_order"),
-        sb.from("promotions").select("*").order("created_at", { ascending: false })
-      ]);
-      if (sRes.data) {
-        const s = sRes.data, x = s.extra || {};
-        S.data.settings = Object.assign({}, DEFAULT_SETTINGS, x, {
-          logo_color: s.logo_color || DEFAULT_SETTINGS.logo_color,
-          primary_color: s.primary_color || DEFAULT_SETTINGS.primary_color,
-          hero_bg: s.hero_bg || DEFAULT_SETTINGS.hero_bg,
-          hero_image: s.hero_image || "",
-          whatsapp: s.whatsapp || DEFAULT_SETTINGS.whatsapp,
-          phone: s.phone || DEFAULT_SETTINGS.phone
-        });
-      }
-      if (Array.isArray(srvRes.data)) S.data.services = srvRes.data;
-      if (Array.isArray(prmRes.data)) S.data.promos = prmRes.data;
-      const media = [];
-      for (const f of FOLDERS) {
-        const { data } = await sb.storage.from(getBucket()).list(f, { limit: 100 });
-        (data || []).filter(i => i.name && !i.name.startsWith(".")).forEach(i => {
-          const path = f + "/" + i.name;
-          media.push({
-            id: path, name: i.name, path, folder: f,
-            url: sb.storage.from(getBucket()).getPublicUrl(path).data.publicUrl,
-            sizeBytes: Number(i.metadata?.size || 0), altText: i.name,
-            uploadedAt: i.created_at || new Date().toISOString()
-          });
-        });
-      }
-      S.data.media = media;
-    }
-    async function saveSettingsRemote() {
-      if (S.mode !== "supabase" || !sb) return;
-      const st = S.data.settings;
-      const { error } = await sb.from("site_settings").upsert({
-        id: 1, logo_color: st.logo_color, primary_color: st.primary_color, hero_bg: st.hero_bg,
-        hero_image: st.hero_image, whatsapp: st.whatsapp, phone: st.phone,
-        extra: {
-          text_color: st.text_color, bg_color: st.bg_color, font: st.font, logo_image: st.logo_image,
-          site_name: st.site_name, hero_title_ar: st.hero_title_ar, hero_title_fr: st.hero_title_fr, hero_title_en: st.hero_title_en,
-          hero_sub_ar: st.hero_sub_ar, hero_sub_fr: st.hero_sub_fr, hero_sub_en: st.hero_sub_en,
-          banner_ar: st.banner_ar, banner_fr: st.banner_fr, banner_en: st.banner_en,
-          email: st.email, address: st.address, hours: st.hours, maps: st.maps,
-          instagram: st.instagram, facebook: st.facebook, tiktok: st.tiktok, schedule: st.schedule
-        }
-      });
-      if (error) throw error;
-    }
-    async function uploadFile(file, folder) {
-      const path = folder + "/" + Date.now() + "-" + cleanFile(file.name);
-      if (S.mode === "supabase" && sb) {
-        const { error } = await sb.storage.from(getBucket()).upload(path, file, { upsert: true });
-        if (error) throw error;
-        const url = sb.storage.from(getBucket()).getPublicUrl(path).data.publicUrl;
-        return { id: path, name: file.name, path, folder, url, sizeBytes: file.size, altText: file.name, uploadedAt: new Date().toISOString() };
-      }
-      const dataUrl = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
-      return { id: "m_" + Date.now() + Math.random().toString(36).slice(2,5), name: file.name, path, folder, url: dataUrl, sizeBytes: file.size, altText: file.name, uploadedAt: new Date().toISOString() };
-    }
-
-    // ---------- Rendering ----------
-    function renderPreview() {
-      const st = S.data.settings;
-      const bg = safeCssBg(st.hero_bg, GRADS[0]);
-      const img = safeUrl(st.hero_image);
-      const logo = safeUrl(st.logo_image);
-      const cBtn = contrast(st.primary_color, "#FFFFFF");
-      const cTxt = contrast(st.text_color, st.bg_color);
-      return `<aside class="prev-box">
-        <div class="card-h" style="padding:10px 14px;margin:0;background:var(--surface-2)"><span>${loc("معاينة حية","Aperçu en direct","Live Preview")}</span></div>
-        <div style="background:${esc(st.bg_color)};color:${esc(st.text_color)};font-family:${esc(st.font)}">
-          ${st["banner_" + S.lang] ? `<div style="background:${esc(st.primary_color)};color:#fff;text-align:center;font-size:11.5px;padding:6px;font-weight:600">${esc(st["banner_" + S.lang])}</div>` : ""}
-          <div class="prev-hero" style="background:${esc(bg)}">
-            ${img ? `<img class="bg" src="${esc(img)}" alt="" referrerpolicy="no-referrer" /><div class="prev-scrim"></div>` : ""}
-            <div class="prev-in" style="color:${img ? "#fff" : esc(st.text_color)}">
-              <div class="prev-logo" style="color:${esc(st.logo_color)}">${logo ? `<img src="${esc(logo)}" style="max-height:34px" alt="" />` : esc(st.site_name)}</div>
-              <div style="font-size:20px;font-weight:700">${esc(st["hero_title_" + S.lang])}</div>
-              <div style="font-size:12.5px;opacity:.9">${esc(st["hero_sub_" + S.lang])}</div>
-              <button type="button" style="align-self:flex-start;border:none;border-radius:6px;padding:8px 16px;color:#fff;font-weight:600;background:${esc(st.primary_color)}">${loc("احجز الآن","Réserver","Book now")}</button>
-            </div>
-          </div>
-        </div>
-        <div class="contrast-line"><span>${loc("تباين الزر","Contraste bouton","Button contrast")}</span><span class="mono ${cBtn >= 4.5 ? "state-ok" : "state-warn"}">${cBtn}:1</span></div>
-        <div class="contrast-line"><span>${loc("تباين النص","Contraste texte","Text contrast")}</span><span class="mono ${cTxt >= 4.5 ? "state-ok" : "state-warn"}">${cTxt}:1</span></div>
-      </aside>`;
-    }
-
-    function renderView() {
-      const st = S.data.settings;
-      if (S.tab === "overview") {
-        const bytes = S.data.media.reduce((a, b) => a + (b.sizeBytes || 0), 0);
-        return `
-          <div class="between"><h1>${t("overview")}</h1><span class="hint">${S.mode === "supabase" ? "Supabase" : "Demo"} · ${esc(st.site_name)}</span></div>
-          <div class="grid4">
-            <div class="kpi"><small>${t("services")}</small><strong>${S.data.services.filter(x => x.is_active !== false).length} / ${S.data.services.length}</strong></div>
-            <div class="kpi"><small>${t("promos")}</small><strong>${S.data.promos.filter(x => x.is_active !== false).length} / ${S.data.promos.length}</strong></div>
-            <div class="kpi"><small>${t("media")}</small><strong>${S.data.media.length}</strong><small class="mono">${fmtBytes(bytes)}</small></div>
-            <div class="kpi"><small>${loc("أعضاء الفريق","Équipe","Team")}</small><strong>${S.data.team.filter(x => x.status === "active").length}</strong></div>
-          </div>
-          <div class="split">
-            <div class="card">
-              <div class="card-h"><h3>${loc("آخر الأنشطة","Activité récente","Recent Activity")}</h3></div>
-              ${S.data.audit.length ? S.data.audit.slice(0, 6).map(a => `<div style="padding:8px 0;border-bottom:1px solid var(--line)" class="between"><div><strong>${esc(a.summary)}</strong><div class="hint">${esc(a.actor)} · ${esc(a.mod)}.${esc(a.act)} · ${esc(a.target)}</div></div><span class="mono hint">${esc(a.ts)}</span></div>`).join("") : `<div class="hint">${loc("لا توجد أنشطة بعد.","Aucune activité.","No activity yet.")}</div>`}
-            </div>
-            ${renderPreview()}
-          </div>`;
-      }
-      if (S.tab === "colors") {
-        const ed = can("branding.edit"), dis = ed ? "" : "disabled";
-        const cFld = (k, lbl) => `<div><label class="lbl">${lbl}</label><div class="row"><input type="color" class="color-inp" data-set="${k}" value="${esc(st[k])}" ${dis}><input class="input mono" style="flex:1" data-set="${k}" value="${esc(st[k])}" ${dis}></div></div>`;
-        return `
-          <div class="between"><h1>${t("colors")}</h1>${ed ? `<button class="btn" data-act="save-settings">${t("save")}</button>` : ""}</div>
-          ${!ed ? `<div class="notice">${t("ro")}</div>` : ""}
-          <div class="split">
-            <div class="card" style="display:flex;flex-direction:column;gap:14px">
-              <div class="grid2">
-                ${cFld("logo_color", loc("لون شعار SAM SPA","Couleur logo","Logo color"))}
-                ${cFld("primary_color", loc("لون الأزرار","Couleur boutons","Accent color"))}
-                ${cFld("text_color", loc("لون النص","Couleur texte","Text color"))}
-                ${cFld("bg_color", loc("لون الخلفية","Fond du site","Background"))}
-              </div>
-              <div>
-                <label class="lbl">${loc("خلفية Hero (لون أو Gradient)","Fond Hero","Hero background")}</label>
-                <input class="input mono" dir="ltr" data-set="hero_bg" value="${esc(st.hero_bg)}" ${dis}>
-                <div class="swatch-row">${GRADS.map(g => `<button type="button" class="swatch" style="background:${esc(g)}" data-act="set-grad" data-v="${esc(g)}" ${dis}></button>`).join("")}</div>
-              </div>
-              <div>
-                <label class="lbl">${loc("نوع الخط","Police","Font")}</label>
-                <select class="select" data-set="font" ${dis}>
-                  ${["'Cairo','Plus Jakarta Sans',sans-serif","'Cormorant Garamond',Georgia,serif","Georgia,serif","system-ui,sans-serif","Tahoma,sans-serif"].map(f => `<option value="${esc(f)}" ${st.font === f ? "selected" : ""}>${esc(f)}</option>`).join("")}
-                </select>
-              </div>
-            </div>
-            ${renderPreview()}
-          </div>`;
-      }
-      if (S.tab === "hero") {
-        const ed = can("hero.edit"), dis = ed ? "" : "disabled";
-        return `
-          <div class="between"><h1>${t("hero")}</h1>${ed ? `<button class="btn" data-act="save-settings">${t("save")}</button>` : ""}</div>
-          ${!ed ? `<div class="notice">${t("ro")}</div>` : ""}
-          <div class="split">
-            <div class="card" style="display:flex;flex-direction:column;gap:12px">
-              <div><label class="lbl">${loc("اسم الموقع","Nom du site","Site name")}</label><input class="input" data-set="site_name" value="${esc(st.site_name)}" ${dis}></div>
-              <div class="grid3">
-                <div><label class="lbl">Hero Title (AR)</label><input class="input" dir="rtl" data-set="hero_title_ar" value="${esc(st.hero_title_ar)}" ${dis}></div>
-                <div><label class="lbl">Hero Title (FR)</label><input class="input" data-set="hero_title_fr" value="${esc(st.hero_title_fr)}" ${dis}></div>
-                <div><label class="lbl">Hero Title (EN)</label><input class="input" data-set="hero_title_en" value="${esc(st.hero_title_en)}" ${dis}></div>
-              </div>
-              <div><label class="lbl">Subtitle (${S.lang.toUpperCase()})</label><textarea class="textarea" data-set="hero_sub_${S.lang}" ${dis}>${esc(st["hero_sub_" + S.lang])}</textarea></div>
-              <div><label class="lbl">${loc("شريط الإعلان","Bandeau d'annonce","Banner")} (${S.lang.toUpperCase()})</label><input class="input" data-set="banner_${S.lang}" value="${esc(st["banner_" + S.lang])}" ${dis}></div>
-              <div><label class="lbl">Hero Image URL</label><div class="row"><input class="input mono" style="flex:1" data-set="hero_image" value="${esc(st.hero_image)}" ${dis}>${ed ? `<button class="btn btn-sec btn-sm" data-act="pick-media" data-target="hero_image">${loc("من المكتبة","Galerie","Gallery")}</button>` : ""}</div></div>
-              <div><label class="lbl">Logo Image URL</label><div class="row"><input class="input mono" style="flex:1" data-set="logo_image" value="${esc(st.logo_image)}" ${dis}>${ed ? `<button class="btn btn-sec btn-sm" data-act="pick-media" data-target="logo_image">${loc("من المكتبة","Galerie","Gallery")}</button>` : ""}</div></div>
-              <div class="grid2">
-                <div><label class="lbl">SEO Title (AR)</label><input class="input" data-set="seo_title_ar" value="${esc(st.seo_title_ar)}" ${dis}></div>
-                <div><label class="lbl">SEO Description (AR)</label><input class="input" data-set="seo_desc_ar" value="${esc(st.seo_desc_ar)}" ${dis}></div>
-              </div>
-              <div class="seo"><div class="u">https://samspa.ma</div><div class="t">${esc(st.seo_title_ar || st.site_name)}</div><div class="hint">${esc(st.seo_desc_ar)}</div></div>
-            </div>
-            ${renderPreview()}
-          </div>`;
-      }
-      if (S.tab === "info") {
-        const ed = can("info.edit"), dis = ed ? "" : "disabled";
-        return `
-          <div class="between"><h1>${t("info")}</h1>${ed ? `<button class="btn" data-act="save-settings">${t("save")}</button>` : ""}</div>
-          ${!ed ? `<div class="notice">${t("ro")}</div>` : ""}
-          <div class="grid2">
-            <div class="card" style="display:flex;flex-direction:column;gap:10px">
-              ${[["whatsapp","WhatsApp"],["phone",loc("الهاتف","Téléphone","Phone")],["email","Email"],["address",loc("العنوان","Adresse","Address")],["maps","Google Maps"]].map(([k, l]) => `<div><label class="lbl">${l}</label><input class="input" data-set="${k}" value="${esc(st[k] || "")}" ${dis}></div>`).join("")}
-            </div>
-            <div class="card" style="display:flex;flex-direction:column;gap:10px">
-              ${[["instagram","Instagram"],["facebook","Facebook"],["tiktok","TikTok"],["hours",loc("ملخص الأوقات","Horaires","Hours summary")]].map(([k, l]) => `<div><label class="lbl">${l}</label><input class="input" data-set="${k}" value="${esc(st[k] || "")}" ${dis}></div>`).join("")}
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-h"><h3>${loc("جدول العمل الأسبوعي","Horaires par jour","Weekly Schedule")}</h3></div>
-            ${(st.schedule || []).map((d, i) => `<div class="sched-row"><strong>${DAY_L[d.day][L()]}</strong><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" ${d.open ? "checked" : ""} data-act="sched-open" data-i="${i}" ${dis}>${d.open ? loc("مفتوح","Ouvert","Open") : loc("مغلق","Fermé","Closed")}</label><input type="time" class="input mono" value="${esc(d.from)}" data-act="sched-t" data-i="${i}" data-f="from" ${d.open && ed ? "" : "disabled"}><input type="time" class="input mono" value="${esc(d.to)}" data-act="sched-t" data-i="${i}" data-f="to" ${d.open && ed ? "" : "disabled"}></div>`).join("")}
-          </div>`;
-      }
-      if (S.tab === "services") {
-        const list = S.data.services.filter(s => !S.sQ || `${s.name_ar} ${s.name_fr} ${s.name_en} ${s.price_label}`.toLowerCase().includes(S.sQ.toLowerCase())).sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
-        return `
-          <div class="between">
-            <h1>${t("services")} (${list.length})</h1>
-            <div class="row">
-              ${can("services.export") ? `<button class="btn btn-sec" data-act="exp-srv">CSV</button>` : ""}
-              ${can("services.create") ? `<button class="btn" data-act="new-srv">+ ${t("add")}</button>` : ""}
-            </div>
-          </div>
-          ${!can("services.edit") ? `<div class="notice">${t("ro")}</div>` : ""}
-          <div class="between">
-            <input class="input" style="max-width:300px" data-fil="sQ" value="${esc(S.sQ)}" placeholder="${t("search")}">
-            <div class="seg"><button class="${S.sView === "table" ? "active" : ""}" data-act="s-view" data-v="table">Table</button><button class="${S.sView === "grid" ? "active" : ""}" data-act="s-view" data-v="grid">Grid</button></div>
-          </div>
-          ${S.sView === "table" ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t("services")}</th><th>${loc("السعر","Prix","Price")}</th><th>${loc("الحالة","Statut","Status")}</th><th>${loc("الترتيب","Ordre","Order")}</th><th></th></tr></thead><tbody>
-            ${list.map(s => `<tr class="${s.is_active === false ? "off" : ""}">
-              <td><div class="row" style="flex-wrap:nowrap">${safeUrl(s.image_url) ? `<img class="thumb" src="${esc(safeUrl(s.image_url))}" alt="">` : ""}<div><strong>${esc(loc(s.name_ar, s.name_fr, s.name_en))}</strong><div class="hint">${esc(loc(s.desc_ar, s.desc_fr, s.desc_en))}</div></div></div></td>
-              <td class="mono">${esc(s.price_label || "-")}</td>
-              <td><span class="${s.is_active === false ? "state-mut" : "state-ok"}">${s.is_active === false ? t("hidden") : t("active")}</span></td>
-              <td class="mono">#${s.sort_order || 0}</td>
-              <td><div class="row" style="flex-wrap:nowrap">
-                ${can("services.edit") ? `<button class="btn btn-sec btn-sm" data-act="ed-srv" data-id="${esc(s.id)}">${t("edit")}</button><button class="btn btn-ghost btn-sm" data-act="tog-srv" data-id="${esc(s.id)}">${s.is_active === false ? "Show" : "Hide"}</button>` : ""}
-                ${can("services.delete") ? `<button class="btn btn-danger-out btn-sm" data-act="del-srv" data-id="${esc(s.id)}">${t("del")}</button>` : ""}
-              </div></td></tr>`).join("")}
-          </tbody></table></div>` : `<div class="cards-grid">${list.map(s => `<div class="ecard ${s.is_active === false ? "off" : ""}">${safeUrl(s.image_url) ? `<img src="${esc(safeUrl(s.image_url))}" alt="">` : ""}<div class="ecard-b"><strong>${esc(loc(s.name_ar, s.name_fr, s.name_en))}</strong><span class="mono hint">${esc(s.price_label)}</span><div class="row" style="margin-top:auto">${can("services.edit") ? `<button class="btn btn-sec btn-sm" data-act="ed-srv" data-id="${esc(s.id)}">${t("edit")}</button>` : ""}${can("services.delete") ? `<button class="btn btn-danger-out btn-sm" data-act="del-srv" data-id="${esc(s.id)}">${t("del")}</button>` : ""}</div></div></div>`).join("")}</div>`}`;
-      }
-      if (S.tab === "promos") {
-        const list = S.data.promos.filter(p => !S.pQ || `${p.title_ar} ${p.title_fr} ${p.promo_code}`.toLowerCase().includes(S.pQ.toLowerCase()));
-        return `
-          <div class="between"><h1>${t("promos")} (${list.length})</h1>${can("promos.create") ? `<button class="btn" data-act="new-prm">+ ${t("add")}</button>` : ""}</div>
-          ${!can("promos.edit") ? `<div class="notice">${t("ro")}</div>` : ""}
-          <input class="input" style="max-width:300px" data-fil="pQ" value="${esc(S.pQ)}" placeholder="${t("search")}">
-          <div class="cards-grid">${list.map(p => {
-            const stt = promoStatus(p);
-            const cls = stt === "active" ? "state-ok" : stt === "scheduled" ? "state-warn" : stt === "expired" ? "state-err" : "state-mut";
-            return `<div class="ecard ${stt === "hidden" || stt === "expired" ? "off" : ""}">${safeUrl(p.image_url) ? `<img src="${esc(safeUrl(p.image_url))}" alt="">` : ""}<div class="ecard-b">
-              <div class="row"><span class="${cls}">${stt}</span><span class="mono" style="color:var(--accent);font-weight:700">${esc(p.discount_text)}</span>${p.promo_code ? `<span class="mono hint">${esc(p.promo_code)}</span>` : ""}</div>
-              <strong>${esc(loc(p.title_ar, p.title_fr, p.title_en))}</strong>
-              <span class="mono hint">${esc(p.starts_at || "—")} → ${esc(p.ends_at || "∞")}</span>
-              <div class="row" style="margin-top:auto">${can("promos.edit") ? `<button class="btn btn-sec btn-sm" data-act="ed-prm" data-id="${esc(p.id)}">${t("edit")}</button><button class="btn btn-ghost btn-sm" data-act="tog-prm" data-id="${esc(p.id)}">${p.is_active === false ? "Show" : "Hide"}</button>` : ""}${can("promos.delete") ? `<button class="btn btn-danger-out btn-sm" data-act="del-prm" data-id="${esc(p.id)}">${t("del")}</button>` : ""}</div>
-            </div></div>`;
-          }).join("")}</div>`;
-      }
-      if (S.tab === "media") {
-        const uMap = usageMap();
-        const total = S.data.media.reduce((a, b) => a + (b.sizeBytes || 0), 0);
-        const pct = Math.min(100, Math.round(total / (50 * 1048576) * 100));
-        const unused = S.data.media.filter(m => !(uMap.get(m.url) || []).length).length;
-        const list = S.data.media.filter(m => {
-          if (S.mFolder !== "all" && m.folder !== S.mFolder) return false;
-          if (S.mUnused && (uMap.get(m.url) || []).length) return false;
-          if (S.mQ && !`${m.name} ${m.folder} ${m.altText}`.toLowerCase().includes(S.mQ.toLowerCase())) return false;
-          return true;
-        });
-        return `
-          <div class="between">
-            <div><h1>${t("media")}</h1><span class="hint mono">${S.data.media.length} files · ${fmtBytes(total)} · ${unused} unused</span></div>
-            ${can("media.create") ? `<label class="btn" style="cursor:pointer">+ ${loc("رفع صور","Importer","Upload")}<input id="mFile" type="file" accept="image/*" multiple hidden></label>` : ""}
-          </div>
-          ${!can("media.create") ? `<div class="notice">${t("ro")}</div>` : ""}
-          <div class="media-layout">
-            <div class="folder-box">
-              <button class="folder-btn ${S.mFolder === "all" ? "active" : ""}" data-act="m-fold" data-f="all"><span>All</span><span class="mono">${S.data.media.length}</span></button>
-              ${FOLDERS.map(f => `<button class="folder-btn ${S.mFolder === f ? "active" : ""}" data-act="m-fold" data-f="${f}"><span>${f}</span><span class="mono">${S.data.media.filter(m => m.folder === f).length}</span></button>`).join("")}
-              <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)" class="hint"><div class="between"><span>Storage</span><span class="mono">${pct}%</span></div><div class="bar"><span style="width:${Math.max(2, pct)}%"></span></div></div>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:12px">
-              ${can("media.create") ? `<div id="dz" class="drop"><strong>${loc("اسحب الصور هنا أو اضغط للاختيار","Glissez des images ou cliquez","Drag & drop images or click")}</strong><span class="hint">PNG, JPG, WebP, GIF · max 10MB</span></div>` : ""}
-              <div class="row">
-                <input class="input" style="max-width:260px" data-fil="mQ" value="${esc(S.mQ)}" placeholder="${t("search")}">
-                <label class="row" style="font-size:12.5px"><input type="checkbox" ${S.mUnused ? "checked" : ""} data-act="m-unused">${loc("غير المستخدمة فقط","Non utilisés","Unused only")} (${unused})</label>
-              </div>
-              ${S.mSel.length ? `<div class="bulk"><span>${S.mSel.length} selected</span><div class="row">${can("media.edit") ? `<select id="bFold" class="select" style="width:auto;min-height:30px">${FOLDERS.map(f => `<option>${f}</option>`).join("")}</select><button class="btn btn-sec btn-sm" data-act="b-move">Move</button>` : ""}<button class="btn btn-sec btn-sm" data-act="b-copy">${t("copy")}</button>${can("media.delete") ? `<button class="btn btn-danger btn-sm" data-act="b-del">${t("del")}</button>` : ""}<button class="btn btn-ghost btn-sm" data-act="b-clr">${t("cancel")}</button></div></div>` : ""}
-              <div class="media-grid">
-                ${list.length ? list.map(m => {
-                  const refs = (uMap.get(m.url) || []).length;
-                  return `<div class="mtile ${S.mSel.includes(m.id) ? "sel" : ""}">
-                    <div class="mtile-img" data-act="inspect" data-id="${esc(m.id)}">
-                      <img src="${esc(safeUrl(m.url))}" alt="${esc(m.altText)}" loading="lazy" />
-                      <input type="checkbox" ${S.mSel.includes(m.id) ? "checked" : ""} data-act="m-sel" data-id="${esc(m.id)}">
-                    </div>
-                    <div class="mtile-b">
-                      <div class="mtile-name">${esc(m.name)}</div>
-                      <div class="hint mono">${esc(m.folder)} · ${fmtBytes(m.sizeBytes || 0)}</div>
-                      <span class="${refs ? "state-ok" : "state-warn"}" style="font-size:11px">${refs ? "Used: " + refs : "Unused"}</span>
-                    </div>
-                  </div>`;
-                }).join("") : `<div class="hint">${loc("لا توجد صور بعد.","Aucune image.","No images yet.")}</div>`}
-              </div>
-            </div>
-          </div>`;
-      }
-      if (S.tab === "perms") {
-        return `
-          <div class="between">
-            <h1>${t("perms")}</h1>
-            <div class="row">
-              <span class="hint">${loc("محاكاة دور:","Simuler :","Simulate:")}</span>
-              <select class="select" style="width:auto" data-act="sim-role">
-                <option value="">${loc("دوري الحالي","Mon rôle","My role")}</option>
-                ${S.data.roles.map(r => `<option value="${esc(r.id)}" ${S.simRole === r.id ? "selected" : ""}>${esc(r.name[S.lang] || r.id)}</option>`).join("")}
-              </select>
-            </div>
-          </div>
-          <div class="seg">
-            <button class="${S.pTab === "team" ? "active" : ""}" data-act="ptab" data-t="team">${loc("الفريق","Équipe","Team")}</button>
-            <button class="${S.pTab === "roles" ? "active" : ""}" data-act="ptab" data-t="roles">${loc("الأدوار والمصفوفة","Rôles & Matrice","Roles & Matrix")}</button>
-            <button class="${S.pTab === "audit" ? "active" : ""}" data-act="ptab" data-t="audit">${loc("سجل التدقيق","Audit","Audit Log")}</button>
-            <button class="${S.pTab === "sql" ? "active" : ""}" data-act="ptab" data-t="sql">SQL & RLS</button>
-          </div>
-          ${renderPermSub()}`;
-      }
-      return "";
-    }
-
-    function renderPermSub() {
-      if (S.pTab === "team") {
-        const mg = can("users.manage") || can("users.edit");
-        return `<div class="between"><span class="hint">${S.data.team.length} users</span>${can("users.create") || mg ? `<button class="btn" data-act="new-usr">+ ${t("add")}</button>` : ""}</div>
-        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Role</th><th>Effective</th><th>Status</th><th></th></tr></thead><tbody>
-          ${S.data.team.map(u => {
-            const r = S.data.roles.find(x => x.id === u.roleId);
-            return `<tr><td><strong>${esc(u.name)}</strong><div class="mono hint">${esc(u.email)}</div></td><td>${esc(r ? r.name[S.lang] : u.roleId)}</td><td class="mono">${effPerms(u).size} (+${(u.customAllow||[]).length}/−${(u.customDeny||[]).length})</td><td><span class="${u.status === "active" ? "state-ok" : "state-err"}">${esc(u.status)}</span></td><td>${mg ? `<button class="btn btn-sec btn-sm" data-act="ed-usr" data-id="${esc(u.id)}">${t("edit")}</button> <button class="btn btn-danger-out btn-sm" data-act="del-usr" data-id="${esc(u.id)}">${t("del")}</button>` : ""}</td></tr>`;
-          }).join("")}
-        </tbody></table></div>`;
-      }
-      if (S.pTab === "roles") {
-        const role = S.data.roles.find(r => r.id === S.selRole) || S.data.roles[0];
-        const rPerms = new Set(role.perms || role.permissions || []);
-        const mg = can("roles.manage");
-        return `<div class="between"><div class="row">${S.data.roles.map(r => `<button class="btn ${r.id === role.id ? "" : "btn-sec"} btn-sm" data-act="sel-role" data-id="${esc(r.id)}">${esc(r.name[S.lang] || r.id)}</button>`).join("")}</div>${mg ? `<button class="btn btn-sm" data-act="new-role">+ ${loc("دور جديد","Nouveau rôle","New Role")}</button>` : ""}</div>
-        <div class="tbl-wrap"><table class="tbl matrix"><thead><tr><th>Module</th>${ACTIONS.map(a => `<th>${ACT_L[a][L()]}</th>`).join("")}</tr></thead><tbody>
-          ${Object.entries(MODULES).map(([m, acts]) => `<tr><td>${MOD_L[m][L()]}</td>${ACTIONS.map(a => !acts.includes(a) ? `<td style="opacity:.3">—</td>` : `<td><input type="checkbox" ${rPerms.has(m+"."+a) ? "checked" : ""} ${!mg || (role.id === "super_admin" && (m === "roles" || m === "users") && a === "manage") ? "disabled" : ""} data-act="tog-perm" data-r="${esc(role.id)}" data-p="${m}.${a}"></td>`).join("")}</tr>`).join("")}
-        </tbody></table></div>`;
-      }
-      if (S.pTab === "audit") {
-        return `<div class="between"><span class="hint">${S.data.audit.length} entries</span>${can("audit.export") ? `<button class="btn btn-sec btn-sm" data-act="exp-aud">CSV</button>` : ""}</div>
-        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Summary</th></tr></thead><tbody>
-          ${S.data.audit.map(a => `<tr><td class="mono hint">${esc(a.ts)}</td><td><strong>${esc(a.actor)}</strong><div class="mono hint">${esc(a.role)}</div></td><td class="mono">${esc(a.mod)}.${esc(a.act)}</td><td>${esc(a.summary)}<div class="mono hint">${esc(a.target)}</div></td></tr>`).join("") || `<tr><td colspan="4" class="hint" style="text-align:center">—</td></tr>`}
-        </tbody></table></div>`;
-      }
-      return `<div class="card"><div class="card-h"><h3>Supabase Schema & RLS Policies</h3><button class="btn btn-sec btn-sm" data-act="copy-sql">${t("copy")}</button></div><pre class="sql">${esc(rlsSql())}</pre></div>`;
-    }
-
-    function renderModal() {
-      if (S.inspectId) {
-        const m = S.data.media.find(x => x.id === S.inspectId);
-        if (!m) return "";
-        const refs = usageMap().get(m.url) || [];
-        return `<div class="drawer-ov" data-act="bg-close"><div class="drawer">
-          <div class="modal-h"><strong>${esc(m.name)}</strong><button class="btn btn-ghost btn-sm" data-act="close-m">✕</button></div>
-          <div class="modal-b" style="flex:1">
-            <img src="${esc(safeUrl(m.url))}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px" alt="">
-            <div class="mono hint">${esc(m.folder)} · ${fmtBytes(m.sizeBytes || 0)}</div>
-            <div class="row">
-              <button class="btn btn-sec btn-sm" data-act="copy-u" data-u="${esc(m.url)}">${t("copy")}</button>
-              ${can("hero.edit") ? `<button class="btn btn-sec btn-sm" data-act="use-hero" data-u="${esc(m.url)}">Set Hero</button>` : ""}
-              ${can("hero.edit") ? `<button class="btn btn-sec btn-sm" data-act="use-logo" data-u="${esc(m.url)}">Set Logo</button>` : ""}
-            </div>
-            <div><strong>Usage (${refs.length})</strong>${refs.map(r => `<div class="hint">${esc(r.kind)} — ${esc(r.label)}</div>`).join("") || `<div class="hint">Unused</div>`}</div>
-          </div>
-          ${can("media.delete") ? `<div class="modal-f"><button class="btn btn-danger btn-sm" data-act="del-m" data-id="${esc(m.id)}">${t("del")}</button></div>` : ""}
-        </div></div>`;
-      }
-      if (!S.modal) return "";
-      const M = S.modal;
-      if (M.type === "db") {
-        return `<div class="overlay" data-act="bg-close"><div class="modal modal-sm"><div class="modal-h"><h3>Supabase Config</h3><button class="btn btn-ghost btn-sm" data-act="close-m">✕</button></div>
-          <form id="fDb" class="modal-b">
-            <div><label class="lbl">SUPABASE_URL</label><input name="url" class="input mono" dir="ltr" value="${esc(cfg.SUPABASE_URL)}" placeholder="https://xxxx.supabase.co"></div>
-            <div><label class="lbl">SUPABASE_ANON_KEY</label><input name="key" class="input mono" dir="ltr" value="${esc(cfg.SUPABASE_ANON_KEY)}" placeholder="sb_publishable_... / eyJ..."></div>
-            <div><label class="lbl">BUCKET</label><input name="bucket" class="input mono" dir="ltr" value="${esc(getBucket())}"></div>
-            <div class="modal-f" style="padding:10px 0 0"><button type="button" class="btn btn-sec" data-act="close-m">${t("cancel")}</button><button type="submit" class="btn">${t("save")}</button></div>
-          </form></div></div>`;
-      }
-      if (M.type === "srv") {
-        const s = M.item || {};
-        return `<div class="overlay" data-act="bg-close"><div class="modal"><div class="modal-h"><h3>${t("services")}</h3><button class="btn btn-ghost btn-sm" data-act="close-m">✕</button></div>
-          <form id="fSrv" class="modal-b">
-            <div class="grid3">
-              <div><label class="lbl">Name (AR)</label><input name="name_ar" class="input" dir="rtl" value="${esc(s.name_ar || "")}"></div>
-              <div><label class="lbl">Name (FR) *</label><input name="name_fr" class="input" required value="${esc(s.name_fr || "")}"></div>
-              <div><label class="lbl">Name (EN)</label><input name="name_en" class="input" value="${esc(s.name_en || "")}"></div>
-            </div>
-            <div class="grid3">
-              <div><label class="lbl">Desc (AR)</label><input name="desc_ar" class="input" dir="rtl" value="${esc(s.desc_ar || "")}"></div>
-              <div><label class="lbl">Desc (FR)</label><input name="desc_fr" class="input" value="${esc(s.desc_fr || "")}"></div>
-              <div><label class="lbl">Desc (EN)</label><input name="desc_en" class="input" value="${esc(s.desc_en || "")}"></div>
-            </div>
-            <div class="grid2">
-              <div><label class="lbl">Price / Duration</label><input name="price_label" class="input" value="${esc(s.price_label || "")}" placeholder="300 DH / 60 min"></div>
-              <div><label class="lbl">Sort Order</label><input name="sort_order" type="number" class="input mono" value="${esc(s.sort_order ?? 10)}"></div>
-            </div>
-            <div><label class="lbl">Image URL</label><input name="image_url" class="input mono" dir="ltr" value="${esc(s.image_url || "")}"></div>
-            <div class="modal-f" style="padding:10px 0 0"><button type="button" class="btn btn-sec" data-act="close-m">${t("cancel")}</button><button type="submit" class="btn">${t("save")}</button></div>
-          </form></div></div>`;
-      }
-      if (M.type === "prm") {
-        const p = M.item || {};
-        return `<div class="overlay" data-act="bg-close"><div class="modal"><div class="modal-h"><h3>${t("promos")}</h3><button class="btn btn-ghost btn-sm" data-act="close-m">✕</button></div>
-          <form id="fPrm" class="modal-b">
-            <div class="grid3">
-              <div><label class="lbl">Title (AR)</label><input name="title_ar" class="input" dir="rtl" value="${esc(p.title_ar || "")}"></div>
-              <div><label class="lbl">Title (FR) *</label><input name="title_fr" class="input" required value="${esc(p.title_fr || "")}"></div>
-              <div><label class="lbl">Title (EN)</label><input name="title_en" class="input" value="${esc(p.title_en || "")}"></div>
-            </div>
-            <div class="grid2">
-              <div><label class="lbl">Discount</label><input name="discount_text" class="input mono" value="${esc(p.discount_text || "-20%")}"></div>
-              <div><label class="lbl">Promo Code</label><input name="promo_code" class="input mono" value="${esc(p.promo_code || "")}"></div>
-            </div>
-            <div class="grid2">
-              <div><label class="lbl">Starts</label><input name="starts_at" type="date" class="input mono" value="${esc(p.starts_at || "")}"></div>
-              <div><label class="lbl">Ends</label><input name="ends_at" type="date" class="input mono" value="${esc(p.ends_at || "")}"></div>
-            </div>
-            <div><label class="lbl">Image URL</label><input name="image_url" class="input mono" dir="ltr" value="${esc(p.image_url || "")}"></div>
-            <div class="modal-f" style="padding:10px 0 0"><button type="button" class="btn btn-sec" data-act="close-m">${t("cancel")}</button><button type="submit" class="btn">${t("save")}</button></div>
-          </form></div></div>`;
-      }
-      if (M.type === "usr") {
-        const u = M.item || { roleId: "viewer", status: "active", customAllow: [], customDeny: [] };
-        return `<div class="overlay" data-act="bg-close"><div class="modal"><div class="modal-h"><h3>${loc("عضو الفريق","Membre","Member")}</h3><button class="btn btn-ghost btn-sm" data-act="close-m">✕</button></div>
-          <form id="fUsr" class="modal-b">
-            <div class="grid2">
-              <div><label class="lbl">Name *</label><input name="name" class="input" required value="${esc(u.name || "")}"></div>
-              <div><label class="lbl">Email *</label><input name="email" type="email" class="input mono" required value="${esc(u.email || "")}"></div>
-            </div>
-            <div class="grid2">
-              <div><label class="lbl">Role</label><select name="roleId" class="select">${S.data.roles.map(r => `<option value="${esc(r.id)}" ${u.roleId === r.id ? "selected" : ""}>${esc(r.name[S.lang] || r.id)}</option>`).join("")}</select></div>
-              <div><label class="lbl">Status</label><select name="status" class="select"><option value="active" ${u.status === "active" ? "selected" : ""}>active</option><option value="invited" ${u.status === "invited" ? "selected" : ""}>invited</option><option value="suspended" ${u.status === "suspended" ? "selected" : ""}>suspended</option></select></div>
-            </div>
-            <div class="hint">${loc("استثناءات الصلاحيات (+ سماح / − منع يتفوق على الدور)","Exceptions (+ / −)","Overrides (+ Allow / − Deny)")}</div>
-            <div class="grid2" style="max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px">
-              ${ALL_PERMS.map(p => {
-                const v = (u.customDeny || []).includes(p) ? "d" : (u.customAllow || []).includes(p) ? "a" : "";
-                return `<div class="between" style="font-size:11.5px"><span class="mono">${p}</span><select name="ov_${p}" class="select" style="width:auto;min-height:26px;padding:2px 6px"><option value="" ${v===""?"selected":""}>—</option><option value="a" ${v==="a"?"selected":""}>+</option><option value="d" ${v==="d"?"selected":""}>−</option></select></div>`;
-              }).join("")}
-            </div>
-            <div class="modal-f" style="padding:10px 0 0"><button type="button" class="btn btn-sec" data-act="close-m">${t("cancel")}</button><button type="submit" class="btn">${t("save")}</button></div>
-          </form></div></div>`;
-      }
-      if (M.type === "picker") {
-        return `<div class="overlay" data-act="bg-close"><div class="modal"><div class="modal-h"><h3>${t("media")}</h3><button class="btn btn-ghost btn-sm" data-act="close-m">✕</button></div>
-          <div class="modal-b"><div class="media-grid">${S.data.media.map(m => `<button type="button" class="mtile" style="padding:0;text-align:start" data-act="pick-ok" data-u="${esc(m.url)}"><div class="mtile-img"><img src="${esc(safeUrl(m.url))}" alt=""></div><div class="mtile-b"><div class="mtile-name">${esc(m.name)}</div></div></button>`).join("") || `<div class="hint">—</div>`}</div></div>
-        </div></div>`;
-      }
-      return "";
-    }
-
-    function render() {
-      document.documentElement.lang = S.lang;
-      document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr";
-      document.documentElement.classList.toggle("dark", S.theme === "dark");
-      const root = document.getElementById("app");
-      if (!S.auth) {
-        root.innerHTML = `<div class="auth"><div class="auth-box">
-          <div class="between" style="margin-bottom:18px"><span class="brand">SAM SPA</span>
-            <div class="row">
-              <div class="seg">${["ar","fr","en"].map(l => `<button class="${S.lang === l ? "active" : ""}" data-act="lang" data-l="${l}">${l.toUpperCase()}</button>`).join("")}</div>
-              <button class="btn btn-ghost btn-sm" data-act="theme">${S.theme === "dark" ? "☀" : "☾"}</button>
-            </div>
-          </div>
-          <h2 style="margin-bottom:6px">${loc("تسجيل الدخول","Connexion Admin","Admin Sign In")}</h2>
-          <p class="hint" style="margin-bottom:16px">${sb ? loc("متصل بـ Supabase. أدخل بياناتك أو جرّب بأي دور.","Supabase prêt.","Supabase ready.") : loc("اربط Supabase من زر DB أو جرّب الوضع التجريبي.","Configurez Supabase (DB) ou testez en Démo.","Configure Supabase (DB) or try Demo Mode.")}</p>
-          <form id="fLogin" style="display:flex;flex-direction:column;gap:10px">
-            <div><label class="lbl">Email</label><input name="email" type="email" class="input mono" dir="ltr" placeholder="admin@samspa.ma"></div>
-            <div><label class="lbl">Password</label><input name="password" type="password" class="input" dir="ltr" placeholder="••••••••"></div>
-            <div class="row"><button type="submit" class="btn" style="flex:1">Supabase Login</button><button type="button" class="btn btn-sec" data-act="open-db">DB</button></div>
-          </form>
-          <div class="hint" style="text-align:center;margin:16px 0 8px">${loc("أو تجربة فورية لنظام الصلاحيات:","Ou tester selon un rôle :","Or preview by role:")}</div>
-          <div class="role-demo">${S.data.roles.map(r => `<button type="button" data-act="demo" data-r="${esc(r.id)}"><strong>${esc(r.name[S.lang] || r.id)}</strong><span class="mono hint">${(r.perms || r.permissions || []).length} perms</span></button>`).join("")}</div>
-        </div></div>${renderModal()}`;
-        return;
-      }
-      const nav = (k, p) => (!p || can(p)) ? `<button class="nav-btn ${S.tab === k ? "active" : ""}" data-act="tab" data-t="${k}"><span>${t(k)}</span></button>` : "";
-      root.innerHTML = `<div class="shell">
-        <div class="backdrop ${S.mob ? "open" : ""}" data-act="mob-x"></div>
-        <aside class="sidebar ${S.mob ? "open" : ""}">
-          <div class="sidebar-brand"><span class="brand">SAM SPA</span><button class="btn btn-ghost btn-sm mob-only" data-act="mob-x">✕</button></div>
-          <div class="nav-lbl">${loc("مساحة العمل","Workspace","Workspace")}</div>
-          ${nav("overview")}${nav("colors","branding.view")}${nav("hero","hero.view")}${nav("info","info.view")}${nav("services","services.view")}${nav("promos","promos.view")}${nav("media","media.view")}
-          <div class="nav-lbl">${loc("الأمان","Sécurité","Security")}</div>
-          ${nav("perms")}
-          <div class="side-foot">
-            <div class="hint"><strong>${esc(S.user?.name)}</strong><br>${esc(S.simRole || S.user?.roleId)} · ${S.mode}</div>
-            <div class="side-foot-btns">
-              <button class="btn btn-sec btn-sm" data-act="open-db">DB</button>
-              <button class="btn btn-ghost btn-sm" data-act="logout">${t("logout")}</button>
-            </div>
-          </div>
-        </aside>
-        <div>
-          <header class="topbar">
-            <div class="row"><button class="btn btn-ghost btn-sm mob-only" data-act="mob-o">☰</button><strong>${t(S.tab)}</strong></div>
-            <div class="row">
-              <div class="seg">${["ar","fr","en"].map(l => `<button class="${S.lang === l ? "active" : ""}" data-act="lang" data-l="${l}">${l.toUpperCase()}</button>`).join("")}</div>
-              <button class="btn btn-ghost btn-sm" data-act="theme">${S.theme === "dark" ? "☀" : "☾"}</button>
-            </div>
-          </header>
-          ${S.simRole ? `<div class="sim-bar"><span>${loc("محاكاة الدور:","Simulation :","Simulating:")} ${esc(S.simRole)}</span><button class="btn btn-sec btn-sm" data-act="exit-sim">${loc("إنهاء","Quitter","Exit")}</button></div>` : ""}
-          <main class="content">${renderView()}</main>
-        </div>
-      </div>${renderModal()}`;
-
-      const dz = document.getElementById("dz"), mf = document.getElementById("mFile");
-      if (dz && mf) {
-        dz.onclick = () => mf.click();
-        dz.ondragover = e => { e.preventDefault(); dz.classList.add("over"); };
-        dz.ondragleave = () => dz.classList.remove("over");
-        dz.ondrop = e => { e.preventDefault(); dz.classList.remove("over"); handleFiles(e.dataTransfer.files); };
-      }
-    }
-
-    async function handleFiles(files) {
-      if (!can("media.create")) return toast("No permission", "err");
-      const folder = S.mFolder === "all" ? "uploads" : S.mFolder;
-      for (const f of Array.from(files || [])) {
-        if (!/^image\//i.test(f.type) || f.size > 10 * 1048576) { toast(f.name + " skipped", "err"); continue; }
-        try { const item = await uploadFile(f, folder); S.data.media.unshift(item); audit("media", "create", item.path, "Uploaded " + f.name); }
-        catch (err) { toast(err.message, "err"); }
-      }
-      persistLocal(); toast("Uploaded"); render();
-    }
-
-    // ---------- Delegated Events ----------
-    document.addEventListener("click", async e => {
-      if (e.target.dataset.act === "bg-close") { S.modal = null; S.inspectId = null; render(); return; }
-      const el = e.target.closest("[data-act]"); if (!el || el.tagName === "INPUT" || el.tagName === "SELECT") return;
-      const a = el.dataset.act;
-      if (a === "lang") { S.lang = el.dataset.l; render(); }
-      else if (a === "theme") { S.theme = S.theme === "dark" ? "light" : "dark"; localStorage.setItem("samspa_theme", S.theme); render(); }
-      else if (a === "mob-o") { S.mob = true; render(); }
-      else if (a === "mob-x") { S.mob = false; render(); }
-      else if (a === "tab") { S.tab = el.dataset.t; S.mob = false; render(); }
-      else if (a === "ptab") { S.pTab = el.dataset.t; render(); }
-      else if (a === "sel-role") { S.selRole = el.dataset.id; render(); }
-      else if (a === "exit-sim") { S.simRole = ""; render(); }
-      else if (a === "demo") {
-        S.user = S.data.team.find(u => u.roleId === el.dataset.r) || { id: "d", name: "Demo", email: "demo@samspa.ma", roleId: el.dataset.r, status: "active", customAllow: [], customDeny: [] };
-        S.mode = "demo"; S.auth = true; render();
-      }
-      else if (a === "logout") { if (S.mode === "supabase" && sb) await sb.auth.signOut(); S.auth = false; S.simRole = ""; render(); }
-      else if (a === "open-db") { S.modal = { type: "db" }; render(); }
-      else if (a === "close-m") { S.modal = null; S.inspectId = null; render(); }
-      else if (a === "set-grad") { S.data.settings.hero_bg = el.dataset.v; render(); }
-      else if (a === "save-settings") {
-        try { await saveSettingsRemote(); audit(S.tab, "publish", "site_settings", "Saved " + S.tab); toast("Saved"); render(); }
-        catch (err) { toast(err.message, "err"); }
-      }
-      else if (a === "s-view") { S.sView = el.dataset.v; render(); }
-      else if (a === "new-srv") { S.modal = { type: "srv", item: null }; render(); }
-      else if (a === "ed-srv") { S.modal = { type: "srv", item: S.data.services.find(x => String(x.id) === el.dataset.id) }; render(); }
-      else if (a === "tog-srv") {
-        const s = S.data.services.find(x => String(x.id) === el.dataset.id); if (!s) return;
-        s.is_active = s.is_active === false;
-        if (S.mode === "supabase" && sb) await sb.from("services").update({ is_active: s.is_active }).eq("id", s.id);
-        persistLocal(); toast("Saved"); render();
-      }
-      else if (a === "del-srv") {
-        if (!confirm("Delete?")) return;
-        const id = el.dataset.id;
-        if (S.mode === "supabase" && sb) await sb.from("services").delete().eq("id", id);
-        S.data.services = S.data.services.filter(x => String(x.id) !== id);
-        audit("services", "delete", id, "Deleted service"); toast("Deleted"); render();
-      }
-      else if (a === "exp-srv") {
-        const csv = [["ID","AR","FR","EN","Price","Active"].map(csvCell).join(",")].concat(S.data.services.map(s => [s.id,s.name_ar,s.name_fr,s.name_en,s.price_label,s.is_active].map(csvCell).join(","))).join("\r\n");
-        dlFile("samspa-services.csv", csv);
-      }
-      else if (a === "new-prm") { S.modal = { type: "prm", item: null }; render(); }
-      else if (a === "ed-prm") { S.modal = { type: "prm", item: S.data.promos.find(x => String(x.id) === el.dataset.id) }; render(); }
-      else if (a === "tog-prm") {
-        const p = S.data.promos.find(x => String(x.id) === el.dataset.id); if (!p) return;
-        p.is_active = p.is_active === false;
-        if (S.mode === "supabase" && sb) await sb.from("promotions").update({ is_active: p.is_active }).eq("id", p.id);
-        persistLocal(); toast("Saved"); render();
-      }
-      else if (a === "del-prm") {
-        if (!confirm("Delete?")) return;
-        const id = el.dataset.id;
-        if (S.mode === "supabase" && sb) await sb.from("promotions").delete().eq("id", id);
-        S.data.promos = S.data.promos.filter(x => String(x.id) !== id);
-        audit("promos", "delete", id, "Deleted promo"); toast("Deleted"); render();
-      }
-      else if (a === "m-fold") { S.mFolder = el.dataset.f; render(); }
-      else if (a === "inspect") { S.inspectId = el.dataset.id; render(); }
-      else if (a === "copy-u") { navigator.clipboard?.writeText(el.dataset.u); toast("Copied"); }
-      else if (a === "use-hero") { S.data.settings.hero_image = safeUrl(el.dataset.u); await saveSettingsRemote(); persistLocal(); toast("Updated Hero"); render(); }
-      else if (a === "use-logo") { S.data.settings.logo_image = safeUrl(el.dataset.u); await saveSettingsRemote(); persistLocal(); toast("Updated Logo"); render(); }
-      else if (a === "del-m") {
-        if (!confirm("Delete file?")) return;
-        const m = S.data.media.find(x => x.id === el.dataset.id);
-        if (m && S.mode === "supabase" && sb) await sb.storage.from(getBucket()).remove([m.path]);
-        S.data.media = S.data.media.filter(x => x.id !== el.dataset.id); S.inspectId = null; persistLocal(); toast("Deleted"); render();
-      }
-      else if (a === "b-clr") { S.mSel = []; render(); }
-      else if (a === "b-copy") { navigator.clipboard?.writeText(S.data.media.filter(m => S.mSel.includes(m.id)).map(m => m.url).join("\n")); toast("Copied"); }
-      else if (a === "b-move") {
-        const f = document.getElementById("bFold").value;
-        S.data.media = S.data.media.map(m => S.mSel.includes(m.id) ? Object.assign({}, m, { folder: f, path: f + "/" + m.name }) : m);
-        S.mSel = []; persistLocal(); toast("Moved"); render();
-      }
-      else if (a === "b-del") {
-        if (!confirm("Delete selected?")) return;
-        const paths = S.data.media.filter(m => S.mSel.includes(m.id)).map(m => m.path);
-        if (S.mode === "supabase" && sb && paths.length) await sb.storage.from(getBucket()).remove(paths);
-        S.data.media = S.data.media.filter(m => !S.mSel.includes(m.id)); S.mSel = []; persistLocal(); toast("Deleted"); render();
-      }
-      else if (a === "pick-media") { S.modal = { type: "picker", target: el.dataset.target }; render(); }
-      else if (a === "pick-ok") { if (S.modal?.target) S.data.settings[S.modal.target] = safeUrl(el.dataset.u); S.modal = null; render(); }
-      else if (a === "new-usr") { S.modal = { type: "usr", item: null }; render(); }
-      else if (a === "ed-usr") { S.modal = { type: "usr", item: S.data.team.find(u => u.id === el.dataset.id) }; render(); }
-      else if (a === "del-usr") {
-        const id = el.dataset.id;
-        if (countAdmins(S.data.team.filter(u => u.id !== id)) < 1) return toast("Cannot delete last Super Admin", "err");
-        if (!confirm("Delete user?")) return;
-        S.data.team = S.data.team.filter(u => u.id !== id); persistLocal(); toast("Deleted"); render();
-      }
-      else if (a === "new-role") {
-        const name = prompt("Role name:"); if (!name) return;
-        const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "_") || ("role_" + Date.now());
-        S.data.roles.push({ id, name: { ar: name, fr: name, en: name }, sys: false, perms: ["overview.view"] });
-        S.selRole = id; persistLocal(); toast("Created"); render();
-      }
-      else if (a === "copy-sql") { navigator.clipboard?.writeText(rlsSql()); toast("SQL Copied"); }
-      else if (a === "exp-aud") {
-        const csv = [["Time","Actor","Role","Module","Action","Target","Summary"].map(csvCell).join(",")].concat(S.data.audit.map(x => [x.ts,x.actor,x.role,x.mod,x.act,x.target,x.summary].map(csvCell).join(","))).join("\r\n");
-        dlFile("samspa-audit.csv", csv);
-      }
-    });
-
-    document.addEventListener("change", e => {
-      const el = e.target;
-      if (el.id === "mFile") { handleFiles(el.files); el.value = ""; }
-      else if (el.dataset.act === "sim-role") { S.simRole = el.value; render(); }
-      else if (el.dataset.act === "m-unused") { S.mUnused = el.checked; render(); }
-      else if (el.dataset.act === "m-sel") {
-        if (el.checked) { if (!S.mSel.includes(el.dataset.id)) S.mSel.push(el.dataset.id); }
-        else S.mSel = S.mSel.filter(x => x !== el.dataset.id);
-        render();
-      }
-      else if (el.dataset.act === "tog-perm") {
-        const r = S.data.roles.find(x => x.id === el.dataset.r); if (!r) return;
-        r.perms = r.perms || r.permissions || [];
-        if (el.checked && !r.perms.includes(el.dataset.p)) r.perms.push(el.dataset.p);
-        else if (!el.checked) r.perms = r.perms.filter(p => p !== el.dataset.p);
-        r.permissions = r.perms;
-        audit("roles", "edit", r.id, (el.checked ? "Granted " : "Revoked ") + el.dataset.p); toast("Saved"); render();
-      }
-      else if (el.dataset.act === "sched-open") { S.data.settings.schedule[Number(el.dataset.i)].open = el.checked; render(); }
-      else if (el.dataset.act === "sched-t") { S.data.settings.schedule[Number(el.dataset.i)][el.dataset.f] = el.value; }
-      else if (el.dataset.set) { S.data.settings[el.dataset.set] = el.value; render(); }
-    });
-
-    document.addEventListener("input", e => {
-      const el = e.target;
-      if (el.dataset.set) { S.data.settings[el.dataset.set] = el.value; }
-      if (el.dataset.fil) {
-        const k = el.dataset.fil, pos = el.selectionStart; S[k] = el.value; render();
-        const nx = document.querySelector(`[data-fil="${k}"]`); if (nx) { nx.focus(); nx.setSelectionRange(pos, pos); }
-      }
-    });
-
-    document.addEventListener("submit", async e => {
-      e.preventDefault();
-      const f = e.target, fd = new FormData(f);
-      try {
-        if (f.id === "fDb") {
-          cfg.SUPABASE_URL = String(fd.get("url")).trim();
-          cfg.SUPABASE_ANON_KEY = String(fd.get("key")).trim();
-          cfg.BUCKET = String(fd.get("bucket")).trim() || "samspa-images";
-          localStorage.setItem("samspa_cfg", JSON.stringify(cfg));
-          sb = (cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && window.supabase) ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
-          S.modal = null; toast("Config saved"); render();
-        }
-        else if (f.id === "fLogin") {
-          if (!sb) return toast("Configure Supabase first (DB)", "err");
-          const email = String(fd.get("email")).trim(), password = String(fd.get("password"));
-          const { data, error } = await sb.auth.signInWithPassword({ email, password });
-          if (error) return toast(error.message, "err");
-          S.mode = "supabase"; S.auth = true;
-          S.user = { id: data.user.id, name: email.split("@")[0], email, roleId: "super_admin", status: "active", customAllow: [], customDeny: [] };
-          await loadFromSupabase(); render();
-        }
-        else if (f.id === "fSrv") {
-          const old = S.modal.item;
-          const p = {
-            name_fr: String(fd.get("name_fr")).trim(), name_ar: String(fd.get("name_ar")).trim() || String(fd.get("name_fr")).trim(),
-            name_en: String(fd.get("name_en")).trim() || String(fd.get("name_fr")).trim(),
-            desc_ar: String(fd.get("desc_ar")).trim(), desc_fr: String(fd.get("desc_fr")).trim(), desc_en: String(fd.get("desc_en")).trim(),
-            price_label: String(fd.get("price_label")).trim(), sort_order: Number(fd.get("sort_order") || 10),
-            image_url: safeUrl(fd.get("image_url")), is_active: old ? old.is_active !== false : true
-          };
-          if (S.mode === "supabase" && sb) {
-            const r = old ? await sb.from("services").update(p).eq("id", old.id) : await sb.from("services").insert(p);
-            if (r.error) throw r.error;
-            await loadFromSupabase();
-          } else {
-            if (old) Object.assign(old, p); else S.data.services.push(Object.assign({ id: "s_" + Date.now() }, p));
-            persistLocal();
-          }
-          audit("services", old ? "edit" : "create", p.name_fr, "Saved service");
-          S.modal = null; toast("Saved"); render();
-        }
-        else if (f.id === "fPrm") {
-          const old = S.modal.item;
-          const p = {
-            title_fr: String(fd.get("title_fr")).trim(), title_ar: String(fd.get("title_ar")).trim() || String(fd.get("title_fr")).trim(),
-            title_en: String(fd.get("title_en")).trim() || String(fd.get("title_fr")).trim(),
-            discount_text: String(fd.get("discount_text")).trim(), promo_code: String(fd.get("promo_code")).trim().toUpperCase(),
-            starts_at: String(fd.get("starts_at") || ""), ends_at: String(fd.get("ends_at") || ""),
-            image_url: safeUrl(fd.get("image_url")), is_active: old ? old.is_active !== false : true
-          };
-          if (S.mode === "supabase" && sb) {
-            const r = old ? await sb.from("promotions").update({ title_fr: p.title_fr, title_ar: p.title_ar, title_en: p.title_en, discount_text: p.discount_text, image_url: p.image_url, is_active: p.is_active }).eq("id", old.id) : await sb.from("promotions").insert({ title_fr: p.title_fr, title_ar: p.title_ar, title_en: p.title_en, discount_text: p.discount_text, image_url: p.image_url, is_active: p.is_active });
-            if (r.error) throw r.error;
-            await loadFromSupabase();
-          } else {
-            if (old) Object.assign(old, p); else S.data.promos.unshift(Object.assign({ id: "p_" + Date.now() }, p));
-            persistLocal();
-          }
-          audit("promos", old ? "edit" : "create", p.title_fr, "Saved promo");
-          S.modal = null; toast("Saved"); render();
-        }
-        else if (f.id === "fUsr") {
-          const old = S.modal.item;
-          const allow = [], deny = [];
-          ALL_PERMS.forEach(p => { const v = fd.get("ov_" + p); if (v === "a") allow.push(p); if (v === "d") deny.push(p); });
-          const next = { id: old ? old.id : "u_" + Date.now(), name: String(fd.get("name")).trim(), email: String(fd.get("email")).trim(), roleId: String(fd.get("roleId")), status: String(fd.get("status")), customAllow: allow, customDeny: deny };
-          const simTeam = old ? S.data.team.map(u => u.id === old.id ? next : u) : S.data.team.concat([next]);
-          if (countAdmins(simTeam) < 1) return toast("Must keep at least one active Super Admin", "err");
-          S.data.team = simTeam;
-          audit("users", old ? "edit" : "create", next.email, "Updated member");
-          S.modal = null; toast("Saved"); render();
-        }
-      } catch (err) { toast(err.message || String(err), "err"); }
-    });
-
-    // Init
-    (async () => {
-      if (sb) {
-        const { data } = await sb.auth.getSession().catch(() => ({ data: {} }));
-        if (data?.session?.user) {
-          S.mode = "supabase"; S.auth = true;
-          S.user = { id: data.session.user.id, name: data.session.user.email.split("@")[0], email: data.session.user.email, roleId: "super_admin", status: "active", customAllow: [], customDeny: [] };
-          await loadFromSupabase();
-        }
-      }
-      render();
-    })();
-  })();
-  </script>
+// ---------- Init ----------
+buildFields();
+setLang("ar");
+prev();
+checkSession();
+</script>
 </body>
 </html>
