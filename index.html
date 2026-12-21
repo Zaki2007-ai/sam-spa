@@ -28,10 +28,13 @@
   h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:.5px}
   a{text-decoration:none;color:inherit}
   img{max-width:100%;display:block}
+  .top-banner{background:var(--ink);color:var(--ivory);text-align:center;font-size:12px;padding:8px 16px;letter-spacing:.5px;display:none}
+  .top-banner.show{display:block}
   .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(253,251,247,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,169,110,.15)}
   .nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 28px}
-  .logo{font-family:'Cormorant Garamond',serif;font-size:28px;background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:4px;font-weight:600}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:28px;background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:4px;font-weight:600;display:inline-flex;align-items:center;gap:10px}
   .logo.custom-color{background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:currentColor}
+  .logo img{height:36px;width:auto;object-fit:contain;border-radius:6px}
   .logo span{display:block;font-size:10px;letter-spacing:6px;color:var(--muted);-webkit-text-fill-color:var(--muted);margin-top:-4px;font-family:'Montserrat',sans-serif}
   .nav-links{display:flex;gap:32px;align-items:center}
   .nav-links a{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink)}
@@ -87,7 +90,7 @@
   .time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
   .time-slot{padding:12px;border:1.5px solid var(--beige);border-radius:12px;text-align:center;cursor:pointer;font-size:13px;font-weight:600;background:#fff}
   .time-slot.selected{background:var(--gold);color:#fff;border-color:var(--gold)}
-  .time-slot.taken{opacity:.4;background:#eee;cursor:not-allowed;text-decoration:line-through;border-color:#ddd}
+  .time-slot.taken{opacity:.45;background:#eee;cursor:not-allowed;text-decoration:line-through;border-color:#ddd;pointer-events:none}
   .input-group{margin-bottom:14px}
   .input-group label{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:600}
   .input-group input,.input-group textarea{width:100%;padding:12px 14px;border:1.5px solid var(--beige);border-radius:12px;font-family:inherit}
@@ -103,6 +106,7 @@
 </style>
 </head>
 <body>
+<div class="top-banner" id="topBanner"></div>
 <nav class="nav">
   <div class="nav-inner">
     <div class="logo" id="navLogo">SAM SPA<span>Luxe & Bien-être</span></div>
@@ -124,8 +128,8 @@
 <section class="hero" id="home">
   <div class="hero-grid">
     <div class="hero-text">
-      <h1>Un instant de <em>douceur</em> qui vous ressemble</h1>
-      <p>Bienvenue chez SAM SPA, votre havre de paix dédié à la beauté, au bien-être et à l'élégance féminine.</p>
+      <h1 id="heroTitle">Un instant de <em>douceur</em> qui vous ressemble</h1>
+      <p id="heroSub">Bienvenue chez SAM SPA, votre havre de paix dédié à la beauté, au bien-être et à l'élégance féminine.</p>
       <div class="hero-cta">
         <a href="#booking" class="btn btn-primary">Réserver maintenant</a>
         <a id="heroWaBtn" href="https://wa.me/212661077667" target="_blank" class="btn btn-whatsapp">WhatsApp</a>
@@ -170,7 +174,7 @@
     <div class="booking-grid">
       <div class="booking-info">
         <h2>Votre <em>bien-être</em> commence ici</h2>
-        <p>Confirmation rapide via WhatsApp et créneaux du mardi au dimanche (10h30 - 20h30).</p>
+        <p id="bookingHours">Confirmation rapide via WhatsApp et créneaux du mardi au dimanche (10h30 - 20h30).</p>
       </div>
       <div class="booking-form">
         <div class="form-step active" data-step="1">
@@ -207,7 +211,7 @@
           <div class="input-group"><label>Notes</label><textarea id="inpNotes" rows="2"></textarea></div>
           <div class="step-actions">
             <button class="btn btn-ghost" onclick="nextStep(3)">← Retour</button>
-            <button class="btn btn-whatsapp" onclick="confirmBooking()">Confirmer WhatsApp</button>
+            <button class="btn btn-whatsapp" id="confirmBtn" onclick="confirmBooking()">Confirmer WhatsApp</button>
           </div>
         </div>
         <div class="form-step" data-step="5">
@@ -222,10 +226,10 @@
 
 <footer>
   <div class="footer-grid">
-    <div><div class="logo" id="footerLogo">SAM SPA</div><p>123 Avenue Mohammed V</p></div>
+    <div><div class="logo" id="footerLogo">SAM SPA</div><p id="footerAddress">123 Avenue Mohammed V</p></div>
     <div><strong>Navigation</strong><br><a href="#home">Accueil</a><br><a href="#services">Services</a></div>
-    <div><strong>Contact</strong><br><span id="footerPhone">+212 6 61077667</span><br>o.bakhabbaj@gmail.com</div>
-    <div><strong>Horaires</strong><br>Mar - Dim: 10h30 - 20h30<br>Lun: Fermé</div>
+    <div><strong>Contact</strong><br><span id="footerPhone">+212 6 61077667</span><br><span id="footerEmail">o.bakhabbaj@gmail.com</span></div>
+    <div><strong>Horaires</strong><br><span id="footerHours">Mar - Dim: 10h30 - 20h30</span><br>Lun: Fermé</div>
   </div>
   <div class="footer-bottom">© 2026 SAM SPA</div>
 </footer>
@@ -305,15 +309,32 @@ function renderCalendar(){
   document.getElementById('calGrid').innerHTML = html;
 }
 
-async function loadBookedSlots(){
+async function loadBookedSlots(dateStr){
   bookedSlots = [];
-  return [];
+  if(!sb || !dateStr) return [];
+  try{
+    const {data} = await sb
+      .from('bookings')
+      .select('booking_time')
+      .eq('booking_date', dateStr)
+      .eq('status', 'confirmed');
+    if(data) bookedSlots = data.map(r => r.booking_time);
+  }catch(e){
+    console.warn('Bookings slot check issue:', e);
+  }
+  return bookedSlots;
 }
 
 async function renderTimeSlots(){
   await loadBookedSlots(booking.date);
   const slots = ['10:30','11:30','12:30','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
-  document.getElementById('timeGrid').innerHTML = slots.map(t=>`<div class="time-slot ${booking.time===t?'selected':''}" onclick="booking.time='${t}';renderTimeSlots()">${t}</div>`).join('');
+  document.getElementById('timeGrid').innerHTML = slots.map(t=>{
+    const isTaken = bookedSlots.includes(t);
+    if(isTaken){
+      return `<div class="time-slot taken">${t} (محجوز)</div>`;
+    }
+    return `<div class="time-slot ${booking.time===t?'selected':''}" onclick="booking.time='${t}';renderTimeSlots()">${t}</div>`;
+  }).join('');
 }
 
 async function confirmBooking(){
@@ -322,17 +343,28 @@ async function confirmBooking(){
   const s = servicesData[booking.service];
   if(sb){
     try{
-      await sb.from('bookings').insert({
+      // تحقق أخير قبل التسجيل باش ما يتسجلوش جوج كليان فنفس الوقت
+      await loadBookedSlots(booking.date);
+      if(bookedSlots.includes(booking.time)){
+        renderTimeSlots();
+        return alert('هاد الوقت راه يالاه تحجز! اختار ساعة أخرى.');
+      }
+      const { error } = await sb.from('bookings').insert({
         service_name: s.n,
         booking_date: booking.date,
         booking_time: booking.time,
         client_name: name,
         client_phone: phone,
         notes: inpNotes.value.trim(),
-        status: 'pending'
+        status: 'confirmed'
       });
+      if(error){
+        renderTimeSlots();
+        return alert('هاد الوقت راه يالاه تحجز! اختار ساعة أخرى.');
+      }
     }catch(e){
       console.warn('Booking insert issue:', e);
+      return alert('وقع خطأ أثناء تسجيل الحجز، عاود جرّب.');
     }
   }
   const msg = `✨ *SAM SPA* ✨\nNom: ${name}\nTel: ${phone}\nService: ${s.n}\nDate: ${booking.date}\nHeure: ${booking.time}\nNotes: ${inpNotes.value.trim()}`;
@@ -349,13 +381,25 @@ document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=
   loadSupabase();
 }));
 
+function applyLogo(logoImg, siteName){
+  const label = siteName || 'SAM SPA';
+  const imgHtml = logoImg ? `<img src="${logoImg}" alt="${label}">` : '';
+  navLogo.innerHTML = `${imgHtml}<span>${label}</span>`;
+  footerLogo.innerHTML = `${imgHtml}${label}`;
+}
+
 async function loadSupabase(){
   if(!sb) return;
   try {
     const {data:set, error:setErr} = await sb.from('site_settings').select('*').eq('id',1).maybeSingle();
     if(!setErr && set){
+      const X = set.extra || {};
       if(set.hero_image) heroImg.src = set.hero_image;
       if(set.hero_bg) document.getElementById('home').style.background = set.hero_bg;
+      if(X.text_color) document.body.style.color = X.text_color;
+      if(X.bg_color) document.body.style.background = X.bg_color;
+      if(X.font) document.body.style.fontFamily = X.font;
+      if(X.logo_image || X.site_name) applyLogo(X.logo_image, X.site_name);
       if(set.logo_color && set.logo_color.toUpperCase() !== '#C9A96E'){
         navLogo.classList.add('custom-color');
         navLogo.style.color = set.logo_color;
@@ -374,6 +418,16 @@ async function loadSupabase(){
       }
       if(set.whatsapp){ waNumber = set.whatsapp; heroWaBtn.href = `https://wa.me/${waNumber}`; }
       if(set.phone) footerPhone.textContent = set.phone;
+      if(X.email) footerEmail.textContent = X.email;
+      if(X.address) footerAddress.textContent = X.address;
+      if(X.hours) footerHours.textContent = X.hours;
+      const tTitle = X['hero_title_' + currentLang];
+      const tSub = X['hero_sub_' + currentLang];
+      const tBanner = X['banner_' + currentLang];
+      if(tTitle) heroTitle.textContent = tTitle;
+      if(tSub) heroSub.textContent = tSub;
+      if(tBanner){ topBanner.textContent = tBanner; topBanner.classList.add('show'); }
+      else { topBanner.classList.remove('show'); }
     }
 
     const {data:srvs, error:srvErr} = await sb.from('services').select('*').eq('is_active',true).order('sort_order');
