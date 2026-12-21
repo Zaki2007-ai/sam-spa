@@ -32,7 +32,7 @@
   .top-banner.show{display:block}
   .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(253,251,247,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,169,110,.15)}
   .nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 28px}
-  .logo{font-family:'Cormorant Garamond',serif;font-size:28px;background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:4px;font-weight:600;display:inline-flex;align-items:center;gap:10px}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:28px;background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:4px;font-weight:600;display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
   .logo.custom-color{background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:currentColor}
   .logo img{height:36px;width:auto;object-fit:contain;border-radius:6px}
   .logo span{display:block;font-size:10px;letter-spacing:6px;color:var(--muted);-webkit-text-fill-color:var(--muted);margin-top:-4px;font-family:'Montserrat',sans-serif}
@@ -46,6 +46,10 @@
     .nav-links{position:fixed;top:70px;left:0;right:0;background:var(--ivory);flex-direction:column;padding:30px;gap:20px;transform:translateY(-120%);transition:transform .4s ease}
     .nav-links.open{transform:translateY(0)}
     .burger{display:block}
+  }
+  @media(max-width:600px){
+    .logo{font-size:22px;letter-spacing:2px}
+    .logo span{letter-spacing:3px;font-size:9px}
   }
   .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 28px 60px;background:linear-gradient(135deg,#FDF2F0 0%,#F8E4E1 50%,#F4D3D6 100%)}
   .hero-grid{position:relative;z-index:2;max-width:1280px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
@@ -67,7 +71,7 @@
   .divider{width:60px;height:2px;margin:16px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
   .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
   .service-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-  .service-img{aspect-ratio:4/3;overflow:hidden;margin:12px 0 16px;border-radius:14px}
+  .service-img{aspect-ratio:4/3;overflow:hidden;margin:12px 0 16px;border-radius:14px;background:#FAF6F0}
   .service-img img{width:100%;height:100%;object-fit:cover}
   .service-body{padding:24px;display:flex;flex-direction:column;flex:1}
   .service-body h3{font-size:24px;margin-bottom:4px}
@@ -249,8 +253,10 @@ const FALLBACK_SERVICES = [
 ];
 const MONTHS = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
 let currentLang = 'fr', waNumber = '212661077667', servicesData = FALLBACK_SERVICES;
+let promosData = [];
+let bookingMode = 'service';
 let bookedSlots = [];
-const booking = {service:null, date:null, time:null};
+const booking = {service:0, promo:null, date:null, time:null};
 const now = new Date(); let calYear = now.getFullYear(), calMonth = now.getMonth();
 
 const FALLBACK_CFG = {
@@ -272,6 +278,29 @@ function adjustHex(hex, amount){
   return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
 }
 
+function mergeWithFallbackServices(dbItems){
+  const norm = s => (s || '').trim().toLowerCase();
+  const map = new Map();
+  FALLBACK_SERVICES.forEach((item, idx) => {
+    map.set(norm(item.n), { ...item, _order: idx + 1 });
+  });
+  (dbItems || []).forEach(r => {
+    const name = currentLang==='ar'?(r.name_ar||r.name_fr):currentLang==='en'?(r.name_en||r.name_fr):r.name_fr;
+    const key = norm(r.name_fr || name);
+    const existing = map.get(key);
+    const isCils = /extensions de cils|cils|رموش/i.test(key);
+    const order = isCils ? 9999 : (Number(r.sort_order) || existing?._order || 50);
+    map.set(key, {
+      n: name || existing?.n || 'Service',
+      d: (currentLang==='ar'?(r.desc_ar||r.desc_fr):currentLang==='en'?(r.desc_en||r.desc_fr):r.desc_fr) || existing?.d || '',
+      p: r.price_label || existing?.p || '',
+      img: r.image_url || existing?.img || FALLBACK_SERVICES[0].img,
+      _order: order
+    });
+  });
+  return Array.from(map.values()).sort((a, b) => a._order - b._order);
+}
+
 function renderServices(){
   document.getElementById('servicesGrid').innerHTML = servicesData.map(s=>`
     <div class="service-card"><div class="service-body"><h3>${s.n}</h3><div class="service-img"><img src="${s.img}" alt="${s.n}" loading="lazy"></div><p>${s.d||''}</p><div class="service-meta">${s.p||''}</div></div></div>
@@ -280,34 +309,67 @@ function renderServices(){
 }
 
 function renderServiceChips(){
-  document.getElementById('serviceChips').innerHTML = servicesData.map((s,i)=>`
-    <div class="chip ${booking.service===i?'selected':''}" onclick="booking.service=${i};renderServiceChips()"><strong>${s.n}</strong><small>${s.p||''}</small></div>
+  const baseChips = servicesData.map((s,i)=>`
+    <div class="chip ${bookingMode==='service' && booking.service===i?'selected':''}"
+         onclick="bookingMode='service';booking.service=${i};booking.promo=null;renderServiceChips()">
+      <strong>${s.n}</strong>
+      <small>${s.p||''}</small>
+    </div>
   `).join('');
+
+  const promoToggle = promosData.length ? `
+    <div class="chip ${bookingMode==='promo'?'selected':''}"
+         style="grid-column:1/-1;border-style:dashed"
+         onclick="bookingMode='promo';if(booking.promo===null)booking.promo=0;renderServiceChips()">
+      <strong>🎁 Promotions / Packs</strong>
+      <small>${promosData.length} offre(s) disponible(s)</small>
+    </div>
+  ` : '';
+
+  const promoList = (bookingMode==='promo' && promosData.length) ? `
+    <div class="chip-grid" style="grid-column:1/-1;margin-top:4px">
+      ${promosData.map((p,pi)=>`
+        <div class="chip ${booking.promo===pi?'selected':''}"
+             onclick="booking.promo=${pi};renderServiceChips()">
+          <strong>${p.title}</strong>
+          <small>${[p.discount,p.time].filter(Boolean).join(' • ')}</small>
+        </div>
+      `).join('')}
+    </div>
+  ` : '';
+
+  document.getElementById('serviceChips').innerHTML = baseChips + promoToggle + promoList;
 }
 
-function bookPromo(label, meta, img){
-  const idx = servicesData.findIndex(s => s.n === label);
-  if(idx === -1){
-    servicesData.push({ n: label, p: meta || 'Promo', d: '', img: img || FALLBACK_SERVICES[0].img });
-    booking.service = servicesData.length - 1;
-  } else {
-    booking.service = idx;
+function getSelectedItem(){
+  if(bookingMode === 'promo' && booking.promo !== null && promosData[booking.promo]){
+    const p = promosData[booking.promo];
+    return { n: `[Promo] ${p.title}`, p: p.discount || 'Promo', time: p.time || '' };
   }
+  return servicesData[booking.service] || null;
+}
+
+function bookPromo(label, meta, img, pi){
+  bookingMode = 'promo';
+  booking.promo = typeof pi === 'number' ? pi : 0;
   renderServiceChips();
   document.getElementById('booking').scrollIntoView({ behavior:'smooth' });
   nextStep(2);
 }
 
 function nextStep(n){
-  if(n===2 && booking.service===null) return alert('Choisissez un soin');
+  const chosen = getSelectedItem();
+  if(n===2 && !chosen) return alert('Choisissez un soin ou une promotion');
   if(n===3 && !booking.date) return alert('Choisissez une date');
   if(n===4 && !booking.time) return alert('Choisissez une heure');
   document.querySelectorAll('.form-step').forEach(s=>s.classList.toggle('active', Number(s.dataset.step)===n));
   if(n===2) renderCalendar();
   if(n===3){ document.getElementById('selectedDateLabel').textContent = booking.date; renderTimeSlots(); }
   if(n===4){
-    const s = servicesData[booking.service];
-    document.getElementById('summaryCard').innerHTML = `<div class="summary-row"><span>Service</span><strong>${s.n}</strong></div><div class="summary-row"><span>Date</span><strong>${booking.date}</strong></div><div class="summary-row"><span>Heure</span><strong>${booking.time}</strong></div>`;
+    document.getElementById('summaryCard').innerHTML = `
+      <div class="summary-row"><span>Service / Pack</span><strong>${chosen.n}</strong></div>
+      <div class="summary-row"><span>Date</span><strong>${booking.date}</strong></div>
+      <div class="summary-row"><span>Heure</span><strong>${booking.time}</strong></div>`;
   }
 }
 
@@ -354,7 +416,8 @@ async function renderTimeSlots(){
 async function confirmBooking(){
   const name = inpName.value.trim(), phone = inpPhone.value.trim();
   if(!name||!phone) return alert('Nom et téléphone requis');
-  const s = servicesData[booking.service];
+  const s = getSelectedItem();
+  if(!s) return alert('Choisissez un soin ou une promotion');
   if(sb){
     try{
       await loadBookedSlots(booking.date);
@@ -444,39 +507,40 @@ async function loadSupabase(){
     }
 
     const {data:srvs, error:srvErr} = await sb.from('services').select('*').eq('is_active',true).order('sort_order');
-    if(!srvErr && srvs && srvs.length){
-      servicesData = srvs.map(r=>({
-        n: currentLang==='ar'?(r.name_ar||r.name_fr):currentLang==='en'?(r.name_en||r.name_fr):r.name_fr,
-        d: currentLang==='ar'?(r.desc_ar||r.desc_fr):currentLang==='en'?(r.desc_en||r.desc_fr):r.desc_fr,
-        p: r.price_label||'',
-        img: r.image_url||FALLBACK_SERVICES[0].img
-      }));
+    if(!srvErr){
+      servicesData = mergeWithFallbackServices(srvs);
     }
     renderServices();
 
     const {data:promos, error:promoErr} = await sb.from('promotions').select('*').eq('is_active',true).order('created_at',{ascending:false});
     if(!promoErr){
-      promosGrid.innerHTML = (promos||[]).map(p=>{
-        const title = currentLang==='ar'?(p.title_ar||p.title_fr):p.title_fr;
-        const label = `[Promo] ${title}${p.discount_text ? ' ('+p.discount_text+')' : ''}`;
-        const meta = [p.discount_text, p.time_label].filter(Boolean).join(' • ');
+      promosData = (promos||[]).map(p=>({
+        title: currentLang==='ar'?(p.title_ar||p.title_fr):p.title_fr,
+        discount: p.discount_text || '',
+        time: p.time_label || '',
+        img: p.image_url || ''
+      }));
+      promosGrid.innerHTML = promosData.map((p,pi)=>{
+        const label = `[Promo] ${p.title}${p.discount ? ' ('+p.discount+')' : ''}`;
+        const meta = [p.discount, p.time].filter(Boolean).join(' • ');
         const safeLabel = label.replace(/'/g, "\\'");
         const safeMeta = meta.replace(/'/g, "\\'");
-        const safeImg = (p.image_url || FALLBACK_SERVICES[0].img).replace(/'/g, "\\'");
+        const safeImg = (p.img || FALLBACK_SERVICES[0].img).replace(/'/g, "\\'");
         return `
           <div class="service-card">
             <div class="service-body">
-              <h3>${title}</h3>
-              ${p.image_url?`<div class="service-img"><img src="${p.image_url}" loading="lazy"></div>`:''}
-              <p>${p.discount_text||''}</p>
-              ${p.time_label?`<div class="promo-meta">🕒 ${p.time_label}</div>`:''}
+              <h3>${p.title}</h3>
+              ${p.img?`<div class="service-img"><img src="${p.img}" loading="lazy"></div>`:''}
+              <p>${p.discount||''}</p>
+              ${p.time?`<div class="promo-meta">🕒 ${p.time}</div>`:''}
               <div class="service-meta" style="justify-content:space-between;align-items:center">
-                <span>${p.discount_text||''}</span>
-                <button type="button" class="btn btn-primary" style="padding:10px 20px;font-size:11px" onclick="bookPromo('${safeLabel}','${safeMeta}','${safeImg}')">Réserver</button>
+                <span>${p.discount||''}</span>
+                <button type="button" class="btn btn-primary" style="padding:10px 20px;font-size:11px" onclick="bookPromo('${safeLabel}','${safeMeta}','${safeImg}',${pi})">Réserver</button>
               </div>
             </div>
           </div>`;
       }).join('');
+      renderServiceChips();
     }
   } catch (e) {
     console.warn('Supabase sync issue:', e);
