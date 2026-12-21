@@ -12,7 +12,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 20px;box-shadow:var(--shadow);margin-bottom:16px}
 .brand-title{font-size:20px;font-weight:800;letter-spacing:1.5px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
-.card-head{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .card-head h2,.card-head h3{font-size:17px;font-weight:700}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
@@ -81,15 +81,16 @@ button.small{padding:7px 12px;font-size:12px;border-radius:10px}
   <div id="loginBox" class="card">
     <div class="card-head"><h2 data-i="loginT"></h2></div>
     <label data-i="email"></label>
-    <input id="email" type="email" autocomplete="username" placeholder="admin@example.com" />
+    <input id="email" type="email" autocomplete="username" placeholder="admin@example.com" dir="ltr" />
     <label data-i="pass"></label>
-    <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" />
+    <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" dir="ltr" />
     <div style="margin-top:16px"><button id="loginBtn" type="button" onclick="login()" data-i="login"></button></div>
   </div>
 
   <div id="panel" class="hidden">
     <div class="tabs">
-      <button type="button" class="tab-btn active" data-tab="colors" onclick="switchTab('colors')" data-i="tc"></button>
+      <button type="button" class="tab-btn active" data-tab="bookings" onclick="switchTab('bookings')" data-i="tb"></button>
+      <button type="button" class="tab-btn" data-tab="colors" onclick="switchTab('colors')" data-i="tc"></button>
       <button type="button" class="tab-btn" data-tab="hero" onclick="switchTab('hero')" data-i="th"></button>
       <button type="button" class="tab-btn" data-tab="info" onclick="switchTab('info')" data-i="ti"></button>
       <button type="button" class="tab-btn" data-tab="services" onclick="switchTab('services')" data-i="ts"></button>
@@ -97,7 +98,15 @@ button.small{padding:7px 12px;font-size:12px;border-radius:10px}
       <button type="button" class="tab-btn" data-tab="media" onclick="switchTab('media')" data-i="tm"></button>
     </div>
 
-    <div class="card tab-panel" data-panel="colors">
+    <div class="card tab-panel" data-panel="bookings">
+      <div class="card-head">
+        <h3 data-i="tb"></h3>
+        <button type="button" class="ghost small" onclick="loadBookings()" data-i="refresh"></button>
+      </div>
+      <div id="bookingsList"></div>
+    </div>
+
+    <div class="card tab-panel hidden" data-panel="colors">
       <div class="card-head"><h3 data-i="tc"></h3></div>
       <div class="preview-box" id="livePreviewBox">
         <div><div class="preview-logo" id="previewLogo">SAM SPA</div><div class="muted" data-i="prevHint"></div></div>
@@ -136,7 +145,7 @@ button.small{padding:7px 12px;font-size:12px;border-radius:10px}
         <div><label data-i="simg"></label><input id="s_file" type="file" accept="image/*" /></div>
       </div>
       <label data-i="url"></label>
-      <div class="row"><input id="s_img" placeholder="https://..." style="flex:1" /><button type="button" class="ghost small" onclick="pick(u=>s_img.value=u)" data-i="fromG"></button></div>
+      <div class="row"><input id="s_img" placeholder="https://..." dir="ltr" style="flex:1" /><button type="button" class="ghost small" onclick="pick(u=>s_img.value=u)" data-i="fromG"></button></div>
       <div class="row" style="margin-top:14px">
         <button type="button" onclick="saveService()" data-i="saveS"></button>
         <button type="button" class="ghost" onclick="resetS()" data-i="clear"></button>
@@ -155,7 +164,7 @@ button.small{padding:7px 12px;font-size:12px;border-radius:10px}
       <div class="grid3">
         <div><label data-i="disc2"></label><input id="p_desc" placeholder="-20%" /></div>
         <div><label data-i="pimg"></label><input id="p_file" type="file" accept="image/*" /></div>
-        <div><label data-i="url"></label><div class="row"><input id="p_url" placeholder="https://..." style="flex:1" /><button type="button" class="ghost small" onclick="pick(u=>p_url.value=u)" data-i="fromG"></button></div></div>
+        <div><label data-i="url"></label><div class="row"><input id="p_url" placeholder="https://..." dir="ltr" style="flex:1" /><button type="button" class="ghost small" onclick="pick(u=>p_url.value=u)" data-i="fromG"></button></div></div>
       </div>
       <div class="row">
         <button type="button" onclick="savePromo()" data-i="saveP"></button>
@@ -210,7 +219,7 @@ resetConfirm:["بغيتي ترجع الألوان، اللوغو، الخلفي�
 resetDone:["تم إرجاع الإعدادات","Paramètres réinitialisés","Settings reset"],
 loginT:["تسجيل الدخول","Connexion administrateur","Admin sign in"],email:["البريد الإلكتروني","Adresse e-mail","Email"],
 pass:["كلمة المرور","Mot de passe","Password"],login:["دخول","Se connecter","Sign in"],
-tc:["الألوان","Couleurs","Colors"],th:["Hero والعناوين","Hero & titres","Hero & titles"],
+tb:["الحجوزات","Réservations","Bookings"],tc:["الألوان","Couleurs","Colors"],th:["Hero والعناوين","Hero & titres","Hero & titles"],
 ti:["التواصل والمعلومات","Contact & infos","Contact & info"],ts:["الخدمات","Services","Services"],
 tp:["العروض","Promotions","Promotions"],tm:["معرض الصور","Galerie photos","Photo gallery"],
 prevHint:["معاينة فورية","Aperçu en direct","Live preview"],sample:["زر تجريبي","Bouton test","Sample button"],heroPrev:["معاينة Hero","Aperçu Hero","Hero preview"],
@@ -231,11 +240,14 @@ ds:["الوصف","Description","Description"],price:["الثمن أو المدة
 simg:["صورة الخدمة","Image du service","Service image"],url:["أو رابط الصورة","Ou lien de l'image","Or image URL"],
 saveS:["حفظ الخدمة","Enregistrer le service","Save service"],clear:["تفريغ","Vider","Clear"],
 addP:["إضافة أو تعديل عرض","Ajouter ou modifier une promo","Add or edit promotion"],ttl:["العنوان","Titre","Title"],
-disc2:["التخفيض أو التفاصيل","Réduction / Détails","Discount / Details"],pimg:["صورة العرض","Image promo","Promo image"],
-saveP:["حفظ العرض","Enregistrer la promo","Save promotion"],
+disc2:["التخفيض أو التفاصيل","Réduction / Détails","Discount / Details"],pimg:["صورة العرض","Image promo","Promo image"],saveP:["حفظ العرض","Enregistrer la promo","Save promotion"],
 mediaT:["معرض الصور","Galerie photos","Photo gallery"],addPhoto:["إضافة صورة","Ajouter une photo","Add photo"],refresh:["تحديث","Actualiser","Refresh"],
 edit:["تعديل","Modifier","Edit"],del:["حذف","Supprimer","Delete"],copy:["نسخ الرابط","Copier le lien","Copy link"],
 useHero:["تعيين كـ Hero","Définir Hero","Set as Hero"],on:["إخفاء","Masquer","Hide"],off:["إظهار","Afficher","Show"],
+lockSlot:["تأكيد (قفل الوقت)","Confirmer (bloquer)","Confirm (lock)"],
+unlockSlot:["إلغاء (فتح الوقت)","Annuler (libérer)","Cancel (unlock)"],
+noBookings:["لا توجد حجوزات بعد","Aucune réservation pour le moment","No bookings yet"],
+statusLabel:["الحالة","Statut","Status"],
 saved:["تم الحفظ","Enregistré","Saved"],deleted:["تم الحذف","Supprimé","Deleted"],uploaded:["تمت إضافة الصورة","Photo ajoutée","Photo uploaded"],
 copied:["تم نسخ الرابط","Lien copié","Link copied"],empty:["لا توجد صور بعد","Aucune photo","No photos yet"],
 needName:["يرجى إدخال الاسم أو العنوان (FR)","Veuillez saisir le nom/titre (FR)","Please enter the name/title (FR)"],
@@ -248,7 +260,6 @@ let L = 0;
 const t = k => (D[k] && D[k][L]) || k;
 
 // ---------- Fields (each one saves ALONE) ----------
-// x:1 => stored inside the "extra" JSON column. s => language suffix.
 const F = [
  {k:"logo_color",t:"color",g:"colors",d:"#C9A96E"},
  {k:"primary_color",t:"color",g:"colors",d:"#C9A96E"},
@@ -272,9 +283,10 @@ const F = [
 function fieldHtml(f){
   const id = "f_" + f.k;
   const lab = `<label data-i="l_${f.b||f.k}" ${f.s?`data-s=" (${f.s.toUpperCase()})"`:""}></label>`;
+  const isLtr = f.k === "hero_bg" || f.t === "img" || ["whatsapp","phone","email","maps","instagram","facebook","tiktok"].includes(f.k);
   let inp;
   if (f.t === "select") inp = `<select id="${id}">${f.o.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select>`;
-  else inp = `<input id="${id}" type="${f.t==="color"?"color":"text"}" value="${esc(f.d||"")}" oninput="prev()" ${f.s==="ar"?'dir="rtl"':""}>`;
+  else inp = `<input id="${id}" type="${f.t==="color"?"color":"text"}" value="${esc(f.d||"")}" oninput="prev()" ${f.s==="ar"?'dir="rtl"':isLtr?'dir="ltr"':""}>`;
   const img = f.t === "img" ? `<input id="${id}_file" type="file" accept="image/*"><button type="button" class="ghost small" onclick="pick(u=>{$('${id}').value=u;prev()})" data-i="fromG"></button>` : "";
   return `<div class="fld">${lab}${inp}${img}<button type="button" class="small" onclick="saveField('${f.k}')" data-i="save"></button></div>`;
 }
@@ -290,13 +302,13 @@ function setLang(lang){
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
   document.querySelectorAll("[data-i]").forEach(el => el.textContent = t(el.dataset.i) + (el.dataset.s || ""));
-  renderServices(); renderPromos();
-  if (!$("panel").classList.contains("hidden") && !$("tab_media_loaded")) {}
+  renderBookings(); renderServices(); renderPromos();
 }
 function switchTab(tab){
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.dataset.panel !== tab));
   if (tab === "media") loadMedia();
+  if (tab === "bookings") loadBookings();
 }
 function show(msg, isErr){
   const b = $("statusBox");
@@ -369,7 +381,39 @@ async function checkSession(){
   resetAllBtn.classList.remove("hidden");
   loginBox.classList.add("hidden");
   panel.classList.remove("hidden");
-  await Promise.all([loadSettings(), loadServices(), loadPromos()]);
+  await Promise.all([loadBookings(), loadSettings(), loadServices(), loadPromos()]);
+}
+
+// ---------- Bookings ----------
+let cB = [];
+async function loadBookings(){
+  const { data, error } = await sb.from("bookings").select("*").order("created_at", { ascending: false });
+  if (error) return err(error);
+  cB = data || [];
+  renderBookings();
+}
+function renderBookings(){
+  $("bookingsList").innerHTML = cB.map(b => `
+    <div class="list-item ${b.status === 'cancelled' ? 'off' : ''}">
+      <div class="meta">
+        <strong>${esc(b.client_name)} (${esc(b.client_phone)})</strong>
+        <div class="muted">${esc(b.service_name)} — ${esc(b.booking_date)} | <b>${esc(b.booking_time)}</b></div>
+        ${b.notes ? `<div class="muted">${esc(b.notes)}</div>` : ''}
+        <div class="muted">${t("statusLabel")}: <b style="color:${b.status==='confirmed'?'var(--ok)':b.status==='cancelled'?'var(--danger)':'var(--gold-dark)'}">${esc(b.status)}</b></div>
+      </div>
+      <div class="row">
+        ${b.status !== 'confirmed' ? `<button type="button" class="small" onclick="setBookingStatus('${b.id}','confirmed')">${t("lockSlot")}</button>` : ''}
+        ${b.status !== 'cancelled' ? `<button type="button" class="ghost small" onclick="setBookingStatus('${b.id}','cancelled')">${t("unlockSlot")}</button>` : ''}
+        <button type="button" class="danger small" onclick="delRow('bookings','${b.id}')">${t("del")}</button>
+      </div>
+    </div>
+  `).join("") || `<div class="muted">${t("noBookings")}</div>`;
+}
+async function setBookingStatus(id, status){
+  const { error } = await sb.from("bookings").update({ status }).eq("id", id);
+  if (error) return err(error);
+  await loadBookings();
+  show(t("saved"));
 }
 
 // ---------- Settings: one field = one save ----------
@@ -520,7 +564,9 @@ async function delRow(table, id){
   if (!confirm(t("delConfirm"))) return;
   const { error } = await sb.from(table).delete().eq("id", id);
   if (error) return err(error);
-  table === "services" ? loadServices() : loadPromos();
+  if (table === "services") loadServices();
+  else if (table === "promotions") loadPromos();
+  else if (table === "bookings") loadBookings();
   show(t("deleted"));
 }
 
