@@ -57,7 +57,8 @@
   .hero-text h1{font-size:clamp(42px,6vw,78px);line-height:1.05;margin-bottom:24px}
   .hero-text p{font-size:16px;color:var(--muted);max-width:480px;margin-bottom:36px}
   .hero-cta{display:flex;gap:16px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:50px;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:600;cursor:pointer;border:none}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:50px;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:600;cursor:pointer;border:none;transition:opacity .2s ease}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
   .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff}
   .btn-whatsapp{background:#25D366;color:#fff}
   .hero-img{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(180,120,120,.25);aspect-ratio:4/5}
@@ -78,6 +79,27 @@
   .service-body p{font-size:14px;color:var(--muted);margin-bottom:12px}
   .promo-meta{font-size:12px;color:var(--muted);margin-bottom:14px}
   .service-meta{display:flex;justify-content:flex-end;padding-top:12px;border-top:1px solid var(--beige);font-size:12px;color:var(--gold-dark);font-weight:600;margin-top:auto}
+
+  /* Skeleton loading */
+  .skel-card{background:#fff;border-radius:20px;padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+  .skel{background:linear-gradient(90deg,#F3ECE3 25%,#FAF7F2 50%,#F3ECE3 75%);background-size:200% 100%;animation:skelShimmer 1.25s infinite;border-radius:10px}
+  .skel-title{height:26px;width:55%}
+  .skel-img{aspect-ratio:4/3;border-radius:14px}
+  .skel-line{height:14px;width:90%}
+  .skel-line.short{width:45%}
+  @keyframes skelShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+  /* Live feedback */
+  .live-bar{
+    margin-bottom:16px;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:600;
+    border:1px solid var(--beige);background:var(--ivory);color:var(--muted);display:none;
+  }
+  .live-bar.show{display:block}
+  .live-bar.ok{border-color:#86EFAC;color:#166534;background:#F0FDF4}
+  .live-bar.err{border-color:#FCA5A5;color:#B42318;background:#FEF2F2}
+  .live-bar.wait{border-color:var(--gold-light);color:var(--gold-dark);background:#FFF9EE}
+  .slot-badge{font-size:11px;font-weight:600;color:var(--gold-dark);margin-inline-start:8px}
+
   .booking{background:linear-gradient(180deg,var(--beige) 0%,var(--ivory) 100%)}
   .booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;background:#fff;border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
   @media(max-width:900px){.booking-grid{grid-template-columns:1fr}}
@@ -182,6 +204,7 @@
         <p id="bookingHours">Confirmation rapide via WhatsApp et créneaux du mardi au dimanche (10h30 - 20h30).</p>
       </div>
       <div class="booking-form">
+        <div id="liveStatus" class="live-bar" role="status"></div>
         <div class="form-step active" data-step="1">
           <h3>1. Choisissez votre soin</h3>
           <div class="chip-grid" id="serviceChips"></div>
@@ -201,7 +224,7 @@
           </div>
         </div>
         <div class="form-step" data-step="3">
-          <h3>3. Choisissez l'heure (<span id="selectedDateLabel"></span>)</h3>
+          <h3>3. Choisissez l'heure (<span id="selectedDateLabel"></span>)<span id="slotLiveBadge" class="slot-badge"></span></h3>
           <div class="time-grid" id="timeGrid"></div>
           <div class="step-actions">
             <button class="btn btn-ghost" onclick="nextStep(2)">← Retour</button>
@@ -267,6 +290,26 @@ const cfg = Object.assign({}, FALLBACK_CFG, window.SAMSPA_CONFIG || {});
 const sb = (window.supabase && cfg.SUPABASE_URL)
   ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY)
   : null;
+
+function setLiveStatus(msg, type){
+  const el = document.getElementById('liveStatus');
+  if(!el) return;
+  if(!msg){ el.className = 'live-bar'; el.textContent = ''; return; }
+  el.textContent = msg;
+  el.className = 'live-bar show ' + (type || 'wait');
+}
+
+function renderSkeletons(count = 3){
+  const card = `
+    <div class="skel-card" aria-hidden="true">
+      <div class="skel skel-title"></div>
+      <div class="skel skel-img"></div>
+      <div class="skel skel-line"></div>
+      <div class="skel skel-line short"></div>
+    </div>`;
+  document.getElementById('servicesGrid').innerHTML = Array(count).fill(card).join('');
+  document.getElementById('promosGrid').innerHTML = Array(2).fill(card).join('');
+}
 
 function adjustHex(hex, amount){
   const clean = (hex || '').replace('#', '');
@@ -353,15 +396,17 @@ function bookPromo(label, meta, img, pi){
   bookingMode = 'promo';
   booking.promo = typeof pi === 'number' ? pi : 0;
   renderServiceChips();
+  setLiveStatus('Promotion sélectionnée — choisissez une date.', 'ok');
   document.getElementById('booking').scrollIntoView({ behavior:'smooth' });
   nextStep(2);
 }
 
 function nextStep(n){
   const chosen = getSelectedItem();
-  if(n===2 && !chosen) return alert('Choisissez un soin ou une promotion');
-  if(n===3 && !booking.date) return alert('Choisissez une date');
-  if(n===4 && !booking.time) return alert('Choisissez une heure');
+  if(n===2 && !chosen) return setLiveStatus('Choisissez un soin ou une promotion.', 'err');
+  if(n===3 && !booking.date) return setLiveStatus('Choisissez une date.', 'err');
+  if(n===4 && !booking.time) return setLiveStatus('Choisissez une heure.', 'err');
+  setLiveStatus('', '');
   document.querySelectorAll('.form-step').forEach(s=>s.classList.toggle('active', Number(s.dataset.step)===n));
   if(n===2) renderCalendar();
   if(n===3){ document.getElementById('selectedDateLabel').textContent = booking.date; renderTimeSlots(); }
@@ -402,8 +447,12 @@ async function loadBookedSlots(dateStr){
 }
 
 async function renderTimeSlots(){
+  const badge = document.getElementById('slotLiveBadge');
+  if(badge) badge.textContent = '• Vérification...';
   await loadBookedSlots(booking.date);
   const slots = ['10:30','11:30','12:30','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
+  const freeCount = slots.filter(t => !bookedSlots.includes(t)).length;
+  if(badge) badge.textContent = `• ${freeCount} créneau(x) libre(s)`;
   document.getElementById('timeGrid').innerHTML = slots.map(t=>{
     const isTaken = bookedSlots.includes(t);
     if(isTaken){
@@ -415,15 +464,18 @@ async function renderTimeSlots(){
 
 async function confirmBooking(){
   const name = inpName.value.trim(), phone = inpPhone.value.trim();
-  if(!name||!phone) return alert('Nom et téléphone requis');
+  if(!name||!phone) return setLiveStatus('Nom et téléphone requis.', 'err');
   const s = getSelectedItem();
-  if(!s) return alert('Choisissez un soin ou une promotion');
+  if(!s) return setLiveStatus('Choisissez un soin ou une promotion.', 'err');
+  confirmBtn.disabled = true;
+  setLiveStatus('Enregistrement et vérification du créneau...', 'wait');
   if(sb){
     try{
       await loadBookedSlots(booking.date);
       if(bookedSlots.includes(booking.time)){
         renderTimeSlots();
-        return alert('هاد الوقت راه يالاه تحجز! اختار ساعة أخرى.');
+        confirmBtn.disabled = false;
+        return setLiveStatus('هاد الوقت راه يالاه تحجز! اختار ساعة أخرى.', 'err');
       }
       const { error } = await sb.from('bookings').insert({
         service_name: s.n,
@@ -436,17 +488,21 @@ async function confirmBooking(){
       });
       if(error){
         renderTimeSlots();
-        return alert('هاد الوقت راه يالاه تحجز! اختار ساعة أخرى.');
+        confirmBtn.disabled = false;
+        return setLiveStatus('هاد الوقت راه يالاه تحجز! اختار ساعة أخرى.', 'err');
       }
     }catch(e){
       console.warn('Booking insert issue:', e);
-      return alert('وقع خطأ أثناء تسجيل الحجز، عاود جرّب.');
+      confirmBtn.disabled = false;
+      return setLiveStatus('وقع خطأ أثناء تسجيل الحجز، عاود جرّب.', 'err');
     }
   }
+  setLiveStatus('Réservation enregistrée — ouverture de WhatsApp...', 'ok');
   const msg = `✨ *SAM SPA* ✨\nNom: ${name}\nTel: ${phone}\nService: ${s.n}\nDate: ${booking.date}\nHeure: ${booking.time}\nNotes: ${inpNotes.value.trim()}`;
   const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
   waDirectBtn.href = url;
   nextStep(5);
+  confirmBtn.disabled = false;
   window.open(url,'_blank');
 }
 
@@ -465,7 +521,7 @@ function applyLogo(logoImg, siteName){
 }
 
 async function loadSupabase(){
-  if(!sb) return;
+  if(!sb){ renderServices(); return; }
   try {
     const {data:set, error:setErr} = await sb.from('site_settings').select('*').eq('id',1).maybeSingle();
     if(!setErr && set){
@@ -541,13 +597,17 @@ async function loadSupabase(){
           </div>`;
       }).join('');
       renderServiceChips();
+    } else {
+      promosGrid.innerHTML = '';
     }
   } catch (e) {
     console.warn('Supabase sync issue:', e);
+    renderServices();
+    promosGrid.innerHTML = '';
   }
 }
 
-renderServices();
+renderSkeletons(3);
 loadSupabase();
 </script>
 </body>
