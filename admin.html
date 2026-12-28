@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SAM SPA — Studio Admin Pro</title>
 <link rel="manifest" href="./manifest-admin.json" />
-<meta name="theme-color" content="#1E1B18" />
+<meta name="theme-color" content="#FAF8F5" />
 <link rel="apple-touch-icon" href="./icon-admin.png" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -24,9 +24,24 @@
   --line:#E6DFD5;
   --danger:#B42318;
   --ok:#166534;
+  --sel-bg:#FDFBF7;
+  --modal-backdrop:rgba(30,27,24,.6);
   --radius-lg:14px;
   --radius-md:10px;
   --radius-sm:8px;
+}
+:root[data-theme="dark"]{
+  --bg:#12100E;
+  --surface:#1C1916;
+  --ink:#F4EFE9;
+  --muted:#A79E95;
+  --accent:#B8914E;
+  --accent-ink:#14110E;
+  --line:#2E2924;
+  --danger:#E05246;
+  --ok:#4ADE80;
+  --sel-bg:#241F19;
+  --modal-backdrop:rgba(0,0,0,.72);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
@@ -36,6 +51,7 @@ body{
   min-height:100vh;
   padding:16px;
   line-height:1.65;
+  transition:background-color .2s ease,color .2s ease;
 }
 .ico{
   width:16px;
@@ -67,6 +83,11 @@ body{
   font-size:12px;border:none;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:6px;
 }
 .lang-btn.active{background:var(--ink);color:var(--surface)}
+.theme-toggle{
+  background:var(--bg);color:var(--ink);border:1px solid var(--line);
+  padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;
+}
+.theme-toggle[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .status{
   position:sticky;top:12px;z-index:70;padding:14px 18px;border-radius:var(--radius-md);
   font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--surface);
@@ -120,7 +141,7 @@ button{
   padding:10px 16px;border:1px solid transparent;border-radius:var(--radius-sm);
   background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer;font-size:13px;
   font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  transition:opacity .15s ease,transform .1s ease;
+  transition:opacity .15s ease,transform .1s ease,background-color .2s ease;
 }
 button:disabled{opacity:.55;cursor:not-allowed}
 button.ghost{background:var(--bg);color:var(--ink);border-color:var(--line)}
@@ -146,7 +167,7 @@ button.small{padding:7px 12px;font-size:12px}
 .sel-check{
   width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;
 }
-.list-item.selected{border-color:var(--accent);background:#FDFBF7}
+.list-item.selected{border-color:var(--accent);background:var(--sel-bg)}
 
 /* 03 — Live feedback */
 .fld.saving{border-color:var(--accent)}
@@ -205,7 +226,7 @@ button.small{padding:7px 12px;font-size:12px}
   border-radius:50%;animation:spin .8s linear infinite;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
-.modal{position:fixed;inset:0;background:rgba(30,27,24,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:80}
+.modal{position:fixed;inset:0;background:var(--modal-backdrop);display:flex;align-items:center;justify-content:center;padding:16px;z-index:80}
 .modal>div{background:var(--surface);border-radius:var(--radius-lg);padding:20px;max-width:820px;width:100%;max-height:86vh;overflow:auto;border:1px solid var(--line)}
 .pick .media-card{cursor:pointer}
 .pick .media-card:hover{border-color:var(--accent)}
@@ -229,6 +250,8 @@ button.small{padding:7px 12px;font-size:12px}
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m18 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></symbol>
 </svg>
 
 <div class="app">
@@ -241,6 +264,10 @@ button.small{padding:7px 12px;font-size:12px}
       </div>
     </div>
     <div class="row">
+      <button id="themeBtn" type="button" class="theme-toggle" aria-pressed="false" onclick="toggleTheme()">
+        <svg class="ico" id="themeIcon"><use href="#i-moon"/></svg>
+        <span id="themeLabel">Dark</span>
+      </button>
       <div class="lang-bar">
         <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
         <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
@@ -485,7 +512,7 @@ lockSlot:["تأكيد الحجز","Confirmer","Confirm"],unlockSlot:["إلغاء
 loading:["جاري التحميل...","Chargement...","Loading..."],
 loadErr:["تعذر تحميل البيانات من الخادم","Erreur de chargement","Failed to load data"],
 noBookings:["لا توجد حجوزات حالياً","Aucune réservation","No bookings yet"],
-saved:["تم الحفظ","Enregistré","Saved"],saving:["جاري الحفظ...","Enregistrement...","Saving..."],
+saved:["تم الحفظ","Enregistré","Saved"],saving:["جاري التحفظ...","Enregistrement...","Saving..."],
 uploading:["جاري رفع الصورة...","Téléversement...","Uploading..."],
 deleted:["تم الحذف","Supprimé","Deleted"],uploaded:["تمت إضافة الصورة","Photo ajoutée","Photo uploaded"],
 copied:["تم نسخ الرابط","Lien copié","Link copied"],empty:["لا توجد صور بعد","Aucune photo","No photos yet"],
@@ -493,10 +520,31 @@ needName:["يرجى إدخال الاسم أو العنوان (FR)","Veuillez sa
 needFile:["يرجى اختيار صورة","Veuillez choisir une image","Please choose an image"],
 needLogin:["أدخل البريد وكلمة المرور","Saisissez e-mail et mot de passe","Enter email and password"],
 selectedLbl:["محدد","sélectionné(s)","selected"],
+themeDark:["داكن","Sombre","Dark"],themeLight:["فاتح","Clair","Light"],
 sqlHint:["شغّل هذا الأمر مرة واحدة في Supabase SQL Editor ثم أعد المحاولة:\n","Exécutez ce SQL une fois dans Supabase (SQL Editor) puis réessayez :\n","Run this SQL once in Supabase (SQL Editor), then save again:\n"]
 };
 let L = 0;
 const t = k => (D[k] && D[k][L]) || k;
+
+/* 01 — Theme switching */
+const THEME_KEY = "samspa_admin_theme";
+function applyTheme(mode){
+  const isDark = mode === "dark";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  const btn = $("themeBtn");
+  if (btn) btn.setAttribute("aria-pressed", String(isDark));
+  const icon = $("themeIcon");
+  if (icon) icon.innerHTML = `<use href="#${isDark ? "i-sun" : "i-moon"}"/>`;
+  const lbl = $("themeLabel");
+  if (lbl) lbl.textContent = isDark ? t("themeLight") : t("themeDark");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", isDark ? "#12100E" : "#FAF8F5");
+}
+function toggleTheme(){
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+  applyTheme(next);
+}
 
 const F = [
  {k:"logo_color",t:"color",g:"colors",d:"#9A773C"},
@@ -590,6 +638,7 @@ function setLang(lang){
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
   document.querySelectorAll("[data-i]").forEach(el => el.textContent = t(el.dataset.i) + (el.dataset.s || ""));
+  applyTheme(document.documentElement.dataset.theme || "light");
   renderBookings(); renderServices(); renderPromos();
 }
 function switchTab(tab){
@@ -949,7 +998,9 @@ function copyUrl(u){ navigator.clipboard && navigator.clipboard.writeText(u); sh
 async function useAsHero(u){ show(t("saving"), "wait"); try { await patch({ hero_image: u }); $("f_hero_image").value=u; $("f_hero_image_prev").src=u; prev(); show(t("saved")); } catch (e) { err(e); } }
 async function delFile(path){ show(t("saving"), "wait"); const { error } = await sb.storage.from(bucket).remove([path]); if (error) return err(error); await loadMedia(); show(t("deleted")); }
 
-buildFields(); bindHoldButtons(document); setLang("ar"); prev(); checkSession();
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem(THEME_KEY) || "light"; } catch (_) {}
+buildFields(); bindHoldButtons(document); applyTheme(savedTheme); setLang("ar"); prev(); checkSession();
 </script>
 </body>
 </html>
