@@ -72,6 +72,10 @@ body{
 .brand-mark{
   width:42px;height:42px;border-radius:var(--radius-sm);
   background:var(--ink);color:var(--surface);display:grid;place-items:center;font-weight:800;font-size:17px;
+  overflow:hidden;padding:0;flex-shrink:0;
+}
+.brand-mark img{
+  width:100%;height:100%;object-fit:cover;display:block;
 }
 .brand-title{font-size:22px;font-weight:800;line-height:1.25}
 .muted{color:var(--muted);font-size:13px}
@@ -257,7 +261,9 @@ button.small{padding:7px 12px;font-size:12px}
 <div class="app">
   <div class="topbar">
     <div class="brand">
-      <div class="brand-mark">S</div>
+      <div class="brand-mark">
+        <img src="./icon-admin.png" alt="SAM SPA" onerror="this.remove();this.parentElement.textContent='S';" />
+      </div>
       <div>
         <h1 class="brand-title" data-i="title"></h1>
         <div class="muted" id="userLabel" data-i="disc"></div>
