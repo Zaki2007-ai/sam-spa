@@ -56,18 +56,11 @@ body{
   transition:background-color .2s ease,color .2s ease;
 }
 .ico{
-  width:16px;
-  height:16px;
-  stroke:currentColor;
-  fill:none;
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  flex-shrink:0;
+  width:16px;height:16px;stroke:currentColor;fill:none;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;
 }
 .app{max-width:1240px;margin:0 auto;display:grid;gap:24px}
 
-/* Topbar */
 .topbar{
   display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 24px;
@@ -84,11 +77,7 @@ body{
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .hidden{display:none!important}
 
-/* Controls & Consistency */
-.lang-bar{
-  display:flex;gap:4px;background:var(--surface-2);padding:4px;
-  border-radius:var(--radius-sm);border:1px solid var(--line);
-}
+.lang-bar{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:var(--radius-sm);border:1px solid var(--line)}
 .lang-btn{
   background:transparent;color:var(--muted);min-height:32px;padding:4px 12px;
   border-radius:6px;font-size:12px;border:none;cursor:pointer;font-weight:700;
@@ -101,7 +90,6 @@ body{
 }
 .theme-toggle[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 
-/* Status */
 .status{
   position:sticky;top:16px;z-index:70;padding:16px;border-radius:var(--radius-md);
   font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--surface);
@@ -111,7 +99,6 @@ body{
 .status.err{border-color:var(--danger);color:var(--danger)}
 .status.wait{border-color:var(--accent);color:var(--accent)}
 
-/* Layout (8-point grid) */
 .layout{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
 @media(min-width:960px){.layout{grid-template-columns:248px 1fr}}
 .sidebar{
@@ -133,14 +120,13 @@ body{
 }
 .nav-btn.active .badge{background:transparent;color:var(--surface);border-color:rgba(255,255,255,.35)}
 
-/* Stats */
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:24px}
 @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px}
 .stat-val{font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-.5px}
 .stat-lbl{font-size:12px;color:var(--muted);font-weight:700;margin-top:8px}
 
-/* Monthly Bookings Statistics */
+/* Monthly SVG Chart Box */
 .stats-box{
   border:1px solid var(--line);border-radius:var(--radius-md);padding:16px;
   background:var(--bg);margin-bottom:16px;display:grid;gap:16px;
@@ -151,20 +137,17 @@ body{
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px}
 .kpi-val{font-size:18px;font-weight:800;line-height:1.25}
 .kpi-lbl{font-size:11px;color:var(--muted);font-weight:700;margin-top:4px}
-.day-bars{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:6px;align-items:end;
-  min-height:118px;padding-top:12px;border-top:1px solid var(--line);
+.chart-wrap{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:12px;overflow-x:auto;
 }
-.day-col{display:flex;flex-direction:column;align-items:center;gap:4px}
-.day-bar-wrap{
-  width:100%;height:74px;background:var(--surface-2);border:1px solid var(--line);
-  border-radius:6px;display:flex;align-items:flex-end;overflow:hidden;
-}
-.day-bar{width:100%;background:var(--accent);min-height:0;transition:height .2s ease}
-.day-num{font-size:10px;font-weight:700;color:var(--muted)}
-.day-cnt{font-size:10px;font-weight:800;color:var(--ink)}
+.chart-svg{width:100%;min-width:620px;height:185px;display:block}
+.chart-bar{fill:var(--accent);transition:opacity .15s ease;cursor:pointer}
+.chart-bar:hover{opacity:.8}
+.chart-axis{stroke:var(--line);stroke-width:1}
+.chart-lbl{fill:var(--muted);font-size:10px;font-weight:700;text-anchor:middle;font-family:inherit}
+.chart-val{fill:var(--ink);font-size:10px;font-weight:800;text-anchor:middle;font-family:inherit}
 
-/* Filter Bar */
 .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .filter-btn{
   background:var(--surface-2);color:var(--ink);border:1px solid var(--line);
@@ -172,7 +155,6 @@ body{
 }
 .filter-btn.active{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 
-/* Cards & Hierarchy */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px}
 @media(min-width:760px){.card{padding:32px}}
 .card-head{
@@ -193,18 +175,17 @@ textarea{min-height:80px}
 input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 input[type=color]{padding:4px;height:44px;cursor:pointer}
 
-button{
+button,.action-link{
   min-height:40px;padding:8px 16px;border:1px solid transparent;border-radius:var(--radius-sm);
   background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer;font-size:13px;
   font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  transition:opacity .15s ease,transform .1s ease,background-color .2s ease;
+  text-decoration:none;transition:opacity .15s ease,transform .1s ease,background-color .2s ease;
 }
 button:disabled{opacity:.55;cursor:not-allowed}
-button.ghost{background:var(--surface-2);color:var(--ink);border-color:var(--line)}
+button.ghost,.action-link.ghost{background:var(--surface-2);color:var(--ink);border-color:var(--line)}
 button.danger{background:var(--danger);color:#FFFFFF}
-button.small{min-height:36px;padding:6px 12px;font-size:12px}
+button.small,.action-link.small{min-height:36px;padding:6px 12px;font-size:12px}
 
-/* Hold to confirm */
 .hold-btn{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
 .hold-btn::before{
   content:"";position:absolute;inset:0;width:calc(var(--hold,0) * 100%);
@@ -212,7 +193,6 @@ button.small{min-height:36px;padding:6px 12px;font-size:12px}
 }
 .hold-btn.holding{transform:scale(.98)}
 
-/* Selection & Bulk Bar */
 .bulk-bar{
   display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
   background:var(--surface-2);border:1px solid var(--accent);border-radius:var(--radius-md);
@@ -221,7 +201,6 @@ button.small{min-height:36px;padding:6px 12px;font-size:12px}
 .sel-check{width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
 .list-item.selected{border-color:var(--accent);background:var(--sel-bg)}
 
-/* Field States */
 .fld.saving{border-color:var(--accent)}
 .fld-live{font-size:12px;font-weight:700;color:var(--muted);min-height:16px}
 .fld-live.ok{color:var(--ok)}
@@ -389,7 +368,9 @@ button.small{min-height:36px;padding:6px 12px;font-size:12px}
               <div class="kpi"><div class="kpi-val" id="mPeak">-</div><div class="kpi-lbl" data-i="mPeakLbl"></div></div>
               <div class="kpi"><div class="kpi-val" id="mAvg">0</div><div class="kpi-lbl" data-i="mAvgLbl"></div></div>
             </div>
-            <div class="day-bars" id="dayBars"></div>
+            <div class="chart-wrap">
+              <svg id="dayChart" class="chart-svg" viewBox="0 0 930 185" role="img" aria-label="Monthly bookings chart"></svg>
+            </div>
           </div>
 
           <div class="filter-bar" id="bookingFilters">
@@ -593,6 +574,7 @@ mediaT:["معرض الصور","Galerie photos","Photo gallery"],addPhoto:["رف�
 edit:["تعديل","Modifier","Edit"],del:["حذف","Supprimer","Delete"],holdDel:["استمر للحذف","Maintenir pour supprimer","Hold to delete"],
 copy:["نسخ الرابط","Copier","Copy"],useHero:["تعيين كـ Hero","Définir Hero","Set Hero"],on:["إخفاء","Masquer","Hide"],off:["إظهار","Afficher","Show"],
 lockSlot:["تأكيد الحجز","Confirmer","Confirm"],unlockSlot:["إلغاء الحجز","Annuler","Cancel"],
+callBtn:["اتصال","Appeler","Call"],waBtn:["واتساب","WhatsApp","WhatsApp"],
 loading:["جاري التحميل...","Chargement...","Loading..."],
 loadErr:["تعذر تحميل البيانات من الخادم","Erreur de chargement","Failed to load data"],
 noBookings:["لا توجد حجوزات حالياً","Aucune réservation","No bookings yet"],
@@ -605,20 +587,18 @@ needFile:["يرجى اختيار صورة","Veuillez choisir une image","Please 
 needLogin:["أدخل البريد وكلمة المرور","Saisissez e-mail et mot de passe","Enter email and password"],
 selectedLbl:["محدد","sélectionné(s)","selected"],
 themeDark:["داكن","Sombre","Dark"],themeLight:["فاتح","Clair","Light"],
-monthStats:["إحصائيات الشهر (عدد الحجوزات يومياً)","Stats du mois (réservations / jour)","Monthly stats (bookings / day)"],
+monthStats:["مبيان الحجوزات اليومي في الشهر","Graphique mensuel des réservations","Monthly bookings chart"],
 mTotalLbl:["مجموع الشهر","Total du mois","Month total"],
 mPeakLbl:["أعلى يوم","Jour de pointe","Peak day"],
 mAvgLbl:["المعدل اليومي","Moyenne / jour","Daily avg"],
-fAll:["الكل","Tous","All"],
-fConfirmed:["مؤكدة","Confirmées","Confirmed"],
-fPending:["معلقة","En attente","Pending"],
-fCancelled:["ملغاة","Annulées","Cancelled"],
+fAll:["الكل","Tous","All"],fConfirmed:["مؤكدة","Confirmées","Confirmed"],
+fPending:["معلقة","En attente","Pending"],fCancelled:["ملغاة","Annulées","Cancelled"],
+confirmCallAsk:["واش تواصلتي مع الكليان فـ {phone} وتأكدي معاه الموعد؟","Avez-vous appelé {phone} et confirmé le rendez-vous ?","Did you call {phone} and confirm the booking?"],
 sqlHint:["شغّل هذا الأمر مرة واحدة في Supabase SQL Editor ثم أعد المحاولة:\n","Exécutez ce SQL une fois dans Supabase (SQL Editor) puis réessayez :\n","Run this SQL once in Supabase (SQL Editor), then save again:\n"]
 };
 let L = 0;
 const t = k => (D[k] && D[k][L]) || k;
 
-/* Theme switching */
 const THEME_KEY = "samspa_admin_theme";
 function applyTheme(mode){
   const isDark = mode === "dark";
@@ -677,480 +657,234 @@ function fieldHtml(f){
     </div>` : "";
   return `<div class="fld" id="fld_${f.k}">${lab}${inp}${img}<div class="row"><button id="btn_${f.k}" type="button" class="small" onclick="saveField('${f.k}')"><svg class="ico"><use href="#i-check"/></svg><span data-i="save"></span></button><span class="fld-live" id="live_${f.k}"></span></div></div>`;
 }
-
-function buildPalette(){
-  $("paletteBar").innerHTML = PALETTES.map((p,i) => `
-    <button type="button" class="swatch" onclick="applyPalette(${i})"><i style="background:${p.color}"></i>${p.name}</button>
-  `).join("");
-}
-function applyPalette(i){
-  const p = PALETTES[i]; if (!p) return;
-  $("f_primary_color").value = p.color;
-  $("f_logo_color").value = p.color;
-  $("f_hero_bg").value = p.bg;
-  prev();
-}
-function bindFileLabel(inputId, labelId, prevId){
-  const f = $(inputId)?.files?.[0];
-  if (!f) return;
-  if ($(labelId)) $(labelId).textContent = f.name;
-  if (prevId && $(prevId)) $(prevId).src = URL.createObjectURL(f);
-}
+function buildPalette(){ $("paletteBar").innerHTML = PALETTES.map((p,i)=>`<button type="button" class="swatch" onclick="applyPalette(${i})"><i style="background:${p.color}"></i>${p.name}</button>`).join(""); }
+function applyPalette(i){ const p=PALETTES[i]; if(!p)return; $("f_primary_color").value=p.color; $("f_logo_color").value=p.color; $("f_hero_bg").value=p.bg; prev(); }
+function bindFileLabel(inputId,labelId,prevId){ const f=$(inputId)?.files?.[0]; if(!f)return; if($(labelId))$(labelId).textContent=f.name; if(prevId&&$(prevId))$(prevId).src=URL.createObjectURL(f); }
 function initDropzones(){
-  document.querySelectorAll(".dropzone").forEach(dz => {
-    const inputId = dz.dataset.drop;
-    ["dragenter","dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("drag"); }));
-    ["dragleave","drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("drag"); }));
-    dz.addEventListener("drop", e => {
-      const files = e.dataTransfer?.files;
-      if (!files || !files.length) return;
-      const inp = $(inputId); if (!inp) return;
-      const dt = new DataTransfer(); dt.items.add(files[0]); inp.files = dt.files;
-      inp.dispatchEvent(new Event("change"));
-    });
+  document.querySelectorAll(".dropzone").forEach(dz=>{
+    const inputId=dz.dataset.drop;
+    ["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("drag");}));
+    ["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("drag");}));
+    dz.addEventListener("drop",e=>{const files=e.dataTransfer?.files;if(!files||!files.length)return;const inp=$(inputId);if(!inp)return;const dt=new DataTransfer();dt.items.add(files[0]);inp.files=dt.files;inp.dispatchEvent(new Event("change"));});
   });
 }
-function buildFields(){
-  ["colors","hero","info"].forEach(g => $("g_"+g).innerHTML = F.filter(f=>f.g===g).map(fieldHtml).join(""));
-  $("media_folder").innerHTML = FOLDERS.map(f=>`<option>${f}</option>`).join("");
-  buildPalette(); initDropzones();
-}
+function buildFields(){ ["colors","hero","info"].forEach(g=>$("g_"+g).innerHTML=F.filter(f=>f.g===g).map(fieldHtml).join("")); $("media_folder").innerHTML=FOLDERS.map(f=>`<option>${f}</option>`).join(""); buildPalette(); initDropzones(); }
 function updateStats(){
-  $("stBookings").textContent = cB.length;
-  $("stConfirmed").textContent = cB.filter(b => b.status === "confirmed").length;
-  $("stServices").textContent = cS.length;
-  $("stPromos").textContent = cP.length;
-  $("bCount").textContent = cB.length;
-  $("sCount").textContent = cS.length;
-  $("pCount").textContent = cP.length;
+  $("stBookings").textContent=cB.length;
+  $("stConfirmed").textContent=cB.filter(b=>b.status==="confirmed").length;
+  $("stServices").textContent=cS.length;
+  $("stPromos").textContent=cP.length;
+  $("bCount").textContent=cB.length; $("sCount").textContent=cS.length; $("pCount").textContent=cP.length;
 }
 function setLang(lang){
-  L = {ar:0,fr:1,en:2}[lang];
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
-  document.querySelectorAll("[data-i]").forEach(el => el.textContent = t(el.dataset.i) + (el.dataset.s || ""));
-  applyTheme(document.documentElement.dataset.theme || "light");
+  L={ar:0,fr:1,en:2}[lang];
+  document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+  document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i)+(el.dataset.s||""));
+  applyTheme(document.documentElement.dataset.theme||"light");
   renderMonthlyStats(); renderBookings(); renderServices(); renderPromos();
 }
 function switchTab(tab){
-  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.dataset.panel !== tab));
-  if (tab === "media") loadMedia();
-  if (tab === "bookings") loadBookings();
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  document.querySelectorAll(".tab-panel").forEach(p=>p.classList.toggle("hidden",p.dataset.panel!==tab));
+  if(tab==="media")loadMedia();
+  if(tab==="bookings")loadBookings();
 }
-function show(msg, type){
-  const b = $("statusBox");
-  const isErr = type === true || type === "err";
-  const isWait = type === "wait";
-  const icon = isErr ? "i-x" : isWait ? "i-refresh" : "i-check";
-  b.innerHTML = `<svg class="ico"><use href="#${icon}"/></svg><span>${esc(msg)}</span>`;
-  b.className = "status " + (isErr ? "err" : isWait ? "wait" : "ok");
-  if (!isErr && !isWait) setTimeout(() => { if (b.textContent.includes(msg)) b.classList.add("hidden"); }, 3500);
+function show(msg,type){
+  const b=$("statusBox"), isErr=type===true||type==="err", isWait=type==="wait";
+  const icon=isErr?"i-x":isWait?"i-refresh":"i-check";
+  b.innerHTML=`<svg class="ico"><use href="#${icon}"/></svg><span>${esc(msg)}</span>`;
+  b.className="status "+(isErr?"err":isWait?"wait":"ok");
+  if(!isErr&&!isWait)setTimeout(()=>{if(b.textContent.includes(msg))b.classList.add("hidden");},3500);
 }
-function setLive(id, msg, cls){
-  const el = $(id); if (!el) return;
-  el.textContent = msg || "";
-  el.className = "fld-live" + (cls ? " " + cls : "");
-}
-function err(e){
-  const m = (e && e.message) || String(e);
-  show(/column|schema/i.test(m) ? t("sqlHint") + SQL : m, "err");
-}
+function setLive(id,msg,cls){ const el=$(id);if(!el)return; el.textContent=msg||""; el.className="fld-live"+(cls?" "+cls:""); }
+function err(e){ const m=(e&&e.message)||String(e); show(/column|schema/i.test(m)?t("sqlHint")+SQL:m,"err"); }
 function prev(){
-  const g = k => ($("f_"+k) || {}).value || "";
-  $("previewLogo").style.color = g("logo_color");
-  $("previewBtn").style.background = g("primary_color");
-  $("livePreviewBox").style.background = g("hero_bg") || SOLID_BG;
-  const h = g("hero_image").trim();
-  $("heroPreviewImg").src = h;
-  $("heroPreviewBox").classList.toggle("hidden", !h);
+  const g=k=>($("f_"+k)||{}).value||"";
+  $("previewLogo").style.color=g("logo_color"); $("previewBtn").style.background=g("primary_color");
+  $("livePreviewBox").style.background=g("hero_bg")||SOLID_BG;
+  const h=g("hero_image").trim(); $("heroPreviewImg").src=h; $("heroPreviewBox").classList.toggle("hidden",!h);
 }
 
-/* Hold to confirm helper */
 function bindHoldButtons(root){
-  (root || document).querySelectorAll(".hold-btn").forEach(btn => {
-    if (btn.dataset.holdBound) return;
-    btn.dataset.holdBound = "1";
-    const duration = Number(btn.dataset.holdMs) || 800;
-    let raf = null, start = 0, fired = false;
-    const stop = () => {
-      cancelAnimationFrame(raf);
-      btn.classList.remove("holding");
-      btn.style.setProperty("--hold", "0");
+  (root||document).querySelectorAll(".hold-btn").forEach(btn=>{
+    if(btn.dataset.holdBound)return; btn.dataset.holdBound="1";
+    const duration=Number(btn.dataset.holdMs)||800; let raf=null,start=0,fired=false;
+    const stop=()=>{cancelAnimationFrame(raf);btn.classList.remove("holding");btn.style.setProperty("--hold","0");};
+    const tick=now=>{
+      const p=Math.min(1,(now-start)/duration); btn.style.setProperty("--hold",p.toFixed(3));
+      if(p>=1){fired=true;stop();const a=btn.dataset.hold;if(a==="row")delRow(btn.dataset.table,btn.dataset.id);else if(a==="file")delFile(btn.dataset.path);else if(a==="bulkDeleteBookings")bulkDeleteBookings();return;}
+      raf=requestAnimationFrame(tick);
     };
-    const tick = now => {
-      const p = Math.min(1, (now - start) / duration);
-      btn.style.setProperty("--hold", p.toFixed(3));
-      if (p >= 1) {
-        fired = true; stop();
-        const action = btn.dataset.hold;
-        if (action === "row") delRow(btn.dataset.table, btn.dataset.id);
-        else if (action === "file") delFile(btn.dataset.path);
-        else if (action === "bulkDeleteBookings") bulkDeleteBookings();
-        return;
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    btn.addEventListener("pointerdown", e => {
-      if (btn.disabled) return;
-      e.preventDefault();
-      fired = false; start = performance.now();
-      btn.classList.add("holding");
-      raf = requestAnimationFrame(tick);
-    });
-    ["pointerup","pointerleave","pointercancel"].forEach(ev => btn.addEventListener(ev, stop));
-    btn.addEventListener("click", e => { if (!fired) e.preventDefault(); });
+    btn.addEventListener("pointerdown",e=>{if(btn.disabled)return;e.preventDefault();fired=false;start=performance.now();btn.classList.add("holding");raf=requestAnimationFrame(tick);});
+    ["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev,stop));
+    btn.addEventListener("click",e=>{if(!fired)e.preventDefault();});
   });
 }
 
-async function upImg(file, folder){
-  if (!file) return null;
-  const path = `${folder}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"-")}`;
-  const { error } = await sb.storage.from(bucket).upload(path, file, { upsert: true });
-  if (error) throw error;
+async function upImg(file,folder){
+  if(!file)return null;
+  const path=`${folder}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"-")}`;
+  const {error}=await sb.storage.from(bucket).upload(path,file,{upsert:true}); if(error)throw error;
   return sb.storage.from(bucket).getPublicUrl(path).data.publicUrl;
 }
 async function listMedia(){
-  const items = [];
-  for (const folder of FOLDERS) {
-    const { data, error } = await sb.storage.from(bucket).list(folder, { limit: 100 });
-    if (error) continue;
-    (data || []).filter(f => f.name && !f.name.startsWith(".")).forEach(f => {
-      const path = `${folder}/${f.name}`;
-      items.push({ path, url: sb.storage.from(bucket).getPublicUrl(path).data.publicUrl });
-    });
+  const items=[];
+  for(const folder of FOLDERS){
+    const {data,error}=await sb.storage.from(bucket).list(folder,{limit:100}); if(error)continue;
+    (data||[]).filter(f=>f.name&&!f.name.startsWith(".")).forEach(f=>{const path=`${folder}/${f.name}`;items.push({path,url:sb.storage.from(bucket).getPublicUrl(path).data.publicUrl});});
   }
   return items;
 }
-let pickCb = null, pickItems = [];
+let pickCb=null,pickItems=[];
 async function pick(cb){
-  pickCb = cb; $("modal").classList.remove("hidden");
-  $("modalGrid").innerHTML = `<div class="state-box" style="grid-column:1/-1"><div class="spinner"></div><span>${esc(t("loading"))}</span></div>`;
-  try {
-    pickItems = await listMedia();
-    $("modalGrid").innerHTML = pickItems.map((i,n) => `<div class="media-card" onclick="pickDone(${n})"><img src="${esc(i.url)}" alt="" loading="lazy"><div class="media-name">${esc(i.path)}</div></div>`).join("") || `<div class="state-box" style="grid-column:1/-1"><span>${esc(t("empty"))}</span></div>`;
-  } catch (e) {
-    $("modalGrid").innerHTML = `<div class="state-box err" style="grid-column:1/-1"><span>${esc(t("loadErr"))}</span></div>`;
-  }
+  pickCb=cb;$("modal").classList.remove("hidden");
+  $("modalGrid").innerHTML=`<div class="state-box" style="grid-column:1/-1"><div class="spinner"></div><span>${esc(t("loading"))}</span></div>`;
+  try{pickItems=await listMedia();$("modalGrid").innerHTML=pickItems.map((i,n)=>`<div class="media-card" onclick="pickDone(${n})"><img src="${esc(i.url)}" alt="" loading="lazy"><div class="media-name">${esc(i.path)}</div></div>`).join("")||`<div class="state-box" style="grid-column:1/-1"><span>${esc(t("empty"))}</span></div>`;}
+  catch(e){$("modalGrid").innerHTML=`<div class="state-box err" style="grid-column:1/-1"><span>${esc(t("loadErr"))}</span></div>`;}
 }
-function pickDone(n){ if (pickCb) pickCb(pickItems[n].url); closeModal(); }
-function closeModal(){ $("modal").classList.add("hidden"); pickCb = null; }
-async function login(){
-  const em = email.value.trim(), pw = password.value;
-  if (!em || !pw) return show(t("needLogin"), "err");
-  loginBtn.disabled = true;
-  try { const { error } = await sb.auth.signInWithPassword({ email: em, password: pw }); if (error) return show(error.message, "err"); await checkSession(); }
-  finally { loginBtn.disabled = false; }
-}
-async function logout(){ await sb.auth.signOut(); location.reload(); }
+function pickDone(n){if(pickCb)pickCb(pickItems[n].url);closeModal();}
+function closeModal(){$("modal").classList.add("hidden");pickCb=null;}
+async function login(){const em=email.value.trim(),pw=password.value;if(!em||!pw)return show(t("needLogin"),"err");loginBtn.disabled=true;try{const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)return show(error.message,"err");await checkSession();}finally{loginBtn.disabled=false;}}
+async function logout(){await sb.auth.signOut();location.reload();}
 async function checkSession(){
-  const { data: { session } } = await sb.auth.getSession();
-  if (!session) return;
-  userLabel.textContent = session.user.email;
-  logoutBtn.classList.remove("hidden"); resetAllBtn.classList.remove("hidden");
-  loginBox.classList.add("hidden"); panel.classList.remove("hidden");
-  await Promise.all([loadBookings(), loadSettings(), loadServices(), loadPromos()]);
+  const{data:{session}}=await sb.auth.getSession();if(!session)return;
+  userLabel.textContent=session.user.email;logoutBtn.classList.remove("hidden");resetAllBtn.classList.remove("hidden");
+  loginBox.classList.add("hidden");panel.classList.remove("hidden");
+  await Promise.all([loadBookings(),loadSettings(),loadServices(),loadPromos()]);
 }
 
-/* Bookings + Monthly Stats + Filter + Selection stacking */
-let cB = [];
-let bookingFilter = "all";
-let selectedBookings = new Set();
-
+/* Bookings + SVG Monthly Chart + Call Gate + Filter */
+let cB=[], bookingFilter="all", selectedBookings=new Set();
 function initStatsMonth(){
-  const inp = $("statsMonth");
-  if (!inp || inp.value) return;
-  const now = new Date();
-  inp.value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
+  const inp=$("statsMonth"); if(!inp||inp.value)return;
+  const now=new Date(); inp.value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
 }
 function renderMonthlyStats(){
   initStatsMonth();
-  const ym = $("statsMonth")?.value || "";
-  if (!ym || !$("dayBars")) return;
-  const [y, m] = ym.split("-").map(Number);
-  const daysInMonth = new Date(y, m, 0).getDate();
-  const counts = Array(daysInMonth).fill(0);
-
-  cB.forEach(b => {
-    if (b.status === "cancelled") return;
-    const d = String(b.booking_date || b.created_at || "").slice(0, 10);
-    if (!d.startsWith(ym + "-")) return;
-    const day = Number(d.slice(8, 10));
-    if (day >= 1 && day <= daysInMonth) counts[day - 1]++;
+  const ym=$("statsMonth")?.value||""; const svg=$("dayChart");
+  if(!ym||!svg)return;
+  const [y,m]=ym.split("-").map(Number);
+  const daysInMonth=new Date(y,m,0).getDate();
+  const counts=Array(daysInMonth).fill(0);
+  cB.forEach(b=>{
+    if(b.status==="cancelled")return;
+    const d=String(b.booking_date||b.created_at||"").slice(0,10);
+    if(!d.startsWith(ym+"-"))return;
+    const day=Number(d.slice(8,10));
+    if(day>=1&&day<=daysInMonth)counts[day-1]++;
   });
+  const total=counts.reduce((a,b)=>a+b,0);
+  const maxVal=Math.max(0,...counts);
+  const peakDay=maxVal?(counts.indexOf(maxVal)+1):null;
+  $("mTotal").textContent=total;
+  $("mPeak").textContent=peakDay?`${ym}-${String(peakDay).padStart(2,"0")} (${maxVal})`:"-";
+  $("mAvg").textContent=(total/daysInMonth).toFixed(1);
 
-  const total = counts.reduce((a, b) => a + b, 0);
-  const maxVal = Math.max(0, ...counts);
-  const peakDay = maxVal ? (counts.indexOf(maxVal) + 1) : null;
-  const avg = (total / daysInMonth).toFixed(1);
-
-  $("mTotal").textContent = total;
-  $("mPeak").textContent = peakDay ? `${ym}-${String(peakDay).padStart(2,"0")} (${maxVal})` : "-";
-  $("mAvg").textContent = avg;
-
-  $("dayBars").innerHTML = counts.map((cnt, idx) => {
-    const pct = maxVal ? Math.round((cnt / maxVal) * 100) : 0;
-    const dayNum = idx + 1;
-    return `<div class="day-col" title="${ym}-${String(dayNum).padStart(2,"0")}: ${cnt}">
-      <span class="day-cnt">${cnt || ""}</span>
-      <div class="day-bar-wrap"><div class="day-bar" style="height:${pct}%"></div></div>
-      <span class="day-num">${dayNum}</span>
-    </div>`;
-  }).join("");
-}
-function setBookingFilter(filter){
-  bookingFilter = filter;
-  document.querySelectorAll("#bookingFilters .filter-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.filter === filter);
+  const w=930, padL=18, padR=18, topY=24, baseY=156, maxH=116;
+  const step=(w-padL-padR)/daysInMonth;
+  const barW=Math.max(10,step-6);
+  const parts=[`<line x1="${padL}" y1="${baseY}" x2="${w-padR}" y2="${baseY}" class="chart-axis"/>`];
+  counts.forEach((cnt,idx)=>{
+    const x=padL+idx*step+(step-barW)/2;
+    const h=maxVal?Math.round((cnt/maxVal)*maxH):0;
+    const yBar=baseY-h;
+    const dayNum=idx+1;
+    parts.push(`<title>${ym}-${String(dayNum).padStart(2,"0")}: ${cnt}</title>`);
+    if(cnt>0)parts.push(`<rect x="${x.toFixed(1)}" y="${yBar}" width="${barW.toFixed(1)}" height="${h}" rx="3" class="chart-bar"/>`);
+    if(cnt>0)parts.push(`<text x="${(x+barW/2).toFixed(1)}" y="${Math.max(14,yBar-4)}" class="chart-val">${cnt}</text>`);
+    parts.push(`<text x="${(x+barW/2).toFixed(1)}" y="${baseY+16}" class="chart-lbl">${dayNum}</text>`);
   });
-  renderBookings();
+  svg.setAttribute("viewBox",`0 0 ${w} 185`);
+  svg.innerHTML=parts.join("");
 }
-function getFilteredBookings(){
-  if (bookingFilter === "all") return cB;
-  if (bookingFilter === "pending") return cB.filter(b => b.status !== "confirmed" && b.status !== "cancelled");
-  return cB.filter(b => b.status === bookingFilter);
-}
-function syncBulkBar(){
-  const list = getFilteredBookings();
-  const bar = $("bulkBookingsBar");
-  const count = selectedBookings.size;
-  bar.classList.toggle("hidden", count === 0);
-  $("selectedBookingsCount").textContent = count;
-  const allBox = $("selectAllBookings");
-  if (allBox) allBox.checked = list.length > 0 && list.every(b => selectedBookings.has(String(b.id)));
-}
-function toggleSelectBooking(id, checked){
-  const key = String(id);
-  if (checked) selectedBookings.add(key); else selectedBookings.delete(key);
-  syncBulkBar();
-  renderBookings();
-}
-function toggleSelectAllBookings(checked){
-  const list = getFilteredBookings();
-  if (checked) list.forEach(b => selectedBookings.add(String(b.id)));
-  else list.forEach(b => selectedBookings.delete(String(b.id)));
-  syncBulkBar();
-  renderBookings();
-}
-async function bulkBookingStatus(status){
-  const ids = [...selectedBookings]; if (!ids.length) return;
-  show(t("saving"), "wait");
-  const { error } = await sb.from("bookings").update({ status }).in("id", ids);
-  if (error) return err(error);
-  selectedBookings.clear();
-  await loadBookings(); show(t("saved"));
-}
-async function bulkDeleteBookings(){
-  const ids = [...selectedBookings]; if (!ids.length) return;
-  show(t("saving"), "wait");
-  const { error } = await sb.from("bookings").delete().in("id", ids);
-  if (error) return err(error);
-  selectedBookings.clear();
-  await loadBookings(); show(t("deleted"));
-}
+function setBookingFilter(f){bookingFilter=f;document.querySelectorAll("#bookingFilters .filter-btn").forEach(b=>b.classList.toggle("active",b.dataset.filter===f));renderBookings();}
+function getFilteredBookings(){if(bookingFilter==="all")return cB;if(bookingFilter==="pending")return cB.filter(b=>b.status!=="confirmed"&&b.status!=="cancelled");return cB.filter(b=>b.status===bookingFilter);}
+function syncBulkBar(){const list=getFilteredBookings(),bar=$("bulkBookingsBar"),count=selectedBookings.size;bar.classList.toggle("hidden",count===0);$("selectedBookingsCount").textContent=count;const allBox=$("selectAllBookings");if(allBox)allBox.checked=list.length>0&&list.every(b=>selectedBookings.has(String(b.id)));}
+function toggleSelectBooking(id,ch){const k=String(id);ch?selectedBookings.add(k):selectedBookings.delete(k);syncBulkBar();renderBookings();}
+function toggleSelectAllBookings(ch){const list=getFilteredBookings();if(ch)list.forEach(b=>selectedBookings.add(String(b.id)));else list.forEach(b=>selectedBookings.delete(String(b.id)));syncBulkBar();renderBookings();}
+async function bulkBookingStatus(status){const ids=[...selectedBookings];if(!ids.length)return;show(t("saving"),"wait");const{error}=await sb.from("bookings").update({status}).in("id",ids);if(error)return err(error);selectedBookings.clear();await loadBookings();show(t("saved"));}
+async function bulkDeleteBookings(){const ids=[...selectedBookings];if(!ids.length)return;show(t("saving"),"wait");const{error}=await sb.from("bookings").delete().in("id",ids);if(error)return err(error);selectedBookings.clear();await loadBookings();show(t("deleted"));}
 async function loadBookings(){
-  $("bookingsList").innerHTML = `<div class="state-box"><div class="spinner"></div><span>${esc(t("loading"))}</span></div>`;
-  const { data, error } = await sb.from("bookings").select("*").order("created_at", { ascending: false });
-  if (error) {
-    $("bookingsList").innerHTML = `<div class="state-box err"><span>${esc(t("loadErr"))}</span><button type="button" class="ghost small" onclick="loadBookings()">${esc(t("refresh"))}</button></div>`;
-    return err(error);
-  }
-  cB = data || [];
-  const validIds = new Set(cB.map(b => String(b.id)));
-  selectedBookings = new Set([...selectedBookings].filter(id => validIds.has(id)));
-  syncBulkBar();
-  renderMonthlyStats(); renderBookings(); updateStats();
+  $("bookingsList").innerHTML=`<div class="state-box"><div class="spinner"></div><span>${esc(t("loading"))}</span></div>`;
+  const{data,error}=await sb.from("bookings").select("*").order("created_at",{ascending:false});
+  if(error){$("bookingsList").innerHTML=`<div class="state-box err"><span>${esc(t("loadErr"))}</span><button type="button" class="ghost small" onclick="loadBookings()">${esc(t("refresh"))}</button></div>`;return err(error);}
+  cB=data||[];
+  const valid=new Set(cB.map(b=>String(b.id)));
+  selectedBookings=new Set([...selectedBookings].filter(id=>valid.has(id)));
+  syncBulkBar(); renderMonthlyStats(); renderBookings(); updateStats();
 }
 function renderBookings(){
-  const list = getFilteredBookings();
-  $("bookingsList").innerHTML = list.map(b => {
-    const cls = b.status === "confirmed" ? "ok" : b.status === "cancelled" ? "err" : "wait";
-    const isSel = selectedBookings.has(String(b.id));
+  const list=getFilteredBookings();
+  $("bookingsList").innerHTML=list.map(b=>{
+    const cls=b.status==="confirmed"?"ok":b.status==="cancelled"?"err":"wait";
+    const isSel=selectedBookings.has(String(b.id));
+    const phoneClean=String(b.client_phone||"").replace(/[^0-9+]/g,"");
+    const waDigits=phoneClean.replace(/^\+/,"");
     return `<div class="list-item ${b.status==='cancelled'?'off':''} ${isSel?'selected':''}">
       <input type="checkbox" class="sel-check" ${isSel?'checked':''} onchange="toggleSelectBooking('${b.id}',this.checked)" />
-      <div class="meta"><strong>${esc(b.client_name)} (${esc(b.client_phone)})</strong>
-      <div class="muted">${esc(b.service_name)} — ${esc(b.booking_date)} | <b>${esc(b.booking_time)}</b></div>
-      ${b.notes?`<div class="muted">${esc(b.notes)}</div>`:''}
-      <span class="pill ${cls}">${esc(b.status)}</span></div>
+      <div class="meta">
+        <strong>${esc(b.client_name)}</strong>
+        <div class="muted"><a href="tel:${esc(phoneClean)}" dir="ltr"><b>${esc(b.client_phone)}</b></a></div>
+        <div class="muted">${esc(b.service_name)} — ${esc(b.booking_date)} | <b>${esc(b.booking_time)}</b></div>
+        ${b.notes?`<div class="muted">${esc(b.notes)}</div>`:''}
+        <span class="pill ${cls}">${esc(b.status)}</span>
+      </div>
       <div class="row">
-        ${b.status!=='confirmed'?`<button type="button" class="small" onclick="setBookingStatus('${b.id}','confirmed')">${t("lockSlot")}</button>`:''}
-        ${b.status!=='cancelled'?`<button type="button" class="ghost small" onclick="setBookingStatus('${b.id}','cancelled')">${t("unlockSlot")}</button>`:''}
+        ${phoneClean?`<a class="action-link ghost small" href="tel:${esc(phoneClean)}">${t("callBtn")}</a>`:""}
+        ${waDigits?`<a class="action-link ghost small" target="_blank" rel="noopener" href="https://wa.me/${esc(waDigits)}">${t("waBtn")}</a>`:""}
+        ${b.status!=='confirmed'?`<button type="button" class="small" onclick="confirmAfterCall('${b.id}','${esc(b.client_phone)}')">${t("lockSlot")}</button>`:""}
+        ${b.status!=='cancelled'?`<button type="button" class="ghost small" onclick="setBookingStatus('${b.id}','cancelled')">${t("unlockSlot")}</button>`:""}
         <button type="button" class="danger small hold-btn" data-hold="row" data-table="bookings" data-id="${b.id}"><svg class="ico"><use href="#i-trash"/></svg>${t("holdDel")}</button>
       </div></div>`;
-  }).join("") || `<div class="state-box"><span>${esc(t("noBookings"))}</span></div>`;
+  }).join("")||`<div class="state-box"><span>${esc(t("noBookings"))}</span></div>`;
   bindHoldButtons($("bookingsList"));
 }
-async function setBookingStatus(id, status){
-  show(t("saving"), "wait");
-  const { error } = await sb.from("bookings").update({ status }).eq("id", id);
-  if (error) return err(error);
-  await loadBookings(); show(t("saved"));
+async function confirmAfterCall(id,phone){
+  const msg=t("confirmCallAsk").replace("{phone}",phone||"");
+  if(!confirm(msg))return;
+  await setBookingStatus(id,"confirmed");
 }
+async function setBookingStatus(id,status){show(t("saving"),"wait");const{error}=await sb.from("bookings").update({status}).eq("id",id);if(error)return err(error);await loadBookings();show(t("saved"));}
 
-async function patch(p){ const { error } = await sb.from("site_settings").upsert({ id: 1, ...p }); if (error) throw error; }
-async function getExtra(){ const { data } = await sb.from("site_settings").select("extra").eq("id", 1).maybeSingle(); return (data && data.extra) || {}; }
-async function loadSettings(){
-  const { data } = await sb.from("site_settings").select("*").eq("id", 1).maybeSingle();
-  const S = data || {}, X = S.extra || {};
-  F.forEach(f => {
-    const v = f.x ? X[f.k] : S[f.k];
-    if (v != null && v !== "") {
-      $("f_"+f.k).value = v;
-      if (f.t === "img" && $("f_"+f.k+"_prev")) $("f_"+f.k+"_prev").src = v;
-    }
-  });
-  prev();
-}
+async function patch(p){const{error}=await sb.from("site_settings").upsert({id:1,...p});if(error)throw error;}
+async function getExtra(){const{data}=await sb.from("site_settings").select("extra").eq("id",1).maybeSingle();return(data&&data.extra)||{};}
+async function loadSettings(){const{data}=await sb.from("site_settings").select("*").eq("id",1).maybeSingle();const S=data||{},X=S.extra||{};F.forEach(f=>{const v=f.x?X[f.k]:S[f.k];if(v!=null&&v!==""){$("f_"+f.k).value=v;if(f.t==="img"&&$("f_"+f.k+"_prev"))$("f_"+f.k+"_prev").src=v;}});prev();}
 async function saveField(k){
-  const f = F.find(x => x.k === k), el = $("f_"+k), btn = $("btn_"+k), fld = $("fld_"+k);
-  if (btn) btn.disabled = true;
-  if (fld) fld.classList.add("saving");
-  setLive("live_"+k, f.t === "img" && $("f_"+k+"_file").files[0] ? t("uploading") : t("saving"), "wait");
-  try {
-    if (f.t === "img") {
-      const u = await upImg($("f_"+k+"_file").files[0], f.f || "uploads");
-      if (u) { el.value = u; $("f_"+k+"_file").value = ""; $("f_"+k+"_name").textContent = t("dropText"); $("f_"+k+"_prev").src = u; }
-    }
-    const v = el.value.trim();
-    if (f.x) { const X = await getExtra(); await patch({ extra: { ...X, [k]: v } }); }
-    else await patch({ [k]: v || null });
-    prev(); setLive("live_"+k, t("saved"), "ok"); show(t("saved"));
-  } catch (e) { setLive("live_"+k, e.message || String(e), "err"); err(e); }
-  finally { if (btn) btn.disabled = false; if (fld) fld.classList.remove("saving"); }
+  const f=F.find(x=>x.k===k),el=$("f_"+k),btn=$("btn_"+k),fld=$("fld_"+k);if(btn)btn.disabled=true;if(fld)fld.classList.add("saving");
+  setLive("live_"+k,f.t==="img"&&$("f_"+k+"_file").files[0]?t("uploading"):t("saving"),"wait");
+  try{if(f.t==="img"){const u=await upImg($("f_"+k+"_file").files[0],f.f||"uploads");if(u){el.value=u;$("f_"+k+"_file").value="";$("f_"+k+"_name").textContent=t("dropText");$("f_"+k+"_prev").src=u;}}const v=el.value.trim();if(f.x){const X=await getExtra();await patch({extra:{...X,[k]:v}});}else await patch({[k]:v||null});prev();setLive("live_"+k,t("saved"),"ok");show(t("saved"));}
+  catch(e){setLive("live_"+k,e.message||String(e),"err");err(e);}finally{if(btn)btn.disabled=false;if(fld)fld.classList.remove("saving");}
 }
-async function resetAll(){
-  if (!confirm(t("resetConfirm"))) return;
-  show(t("saving"), "wait");
-  try {
-    await patch({ primary_color:"#9A773C", logo_color:"#9A773C", hero_bg:SOLID_BG, hero_image:"https://i.ibb.co/35pL730t/IMG-20260731-WA0061.jpg" });
-    try { const X = await getExtra(); ["text_color","bg_color","font","logo_image"].forEach(k => delete X[k]); await patch({ extra: X }); } catch (_) {}
-    await loadSettings(); show(t("resetDone"));
-  } catch (e) { err(e); }
-}
+async function resetAll(){if(!confirm(t("resetConfirm")))return;show(t("saving"),"wait");try{await patch({primary_color:"#9A773C",logo_color:"#9A773C",hero_bg:SOLID_BG,hero_image:"https://i.ibb.co/35pL730t/IMG-20260731-WA0061.jpg"});try{const X=await getExtra();["text_color","bg_color","font","logo_image"].forEach(k=>delete X[k]);await patch({extra:X});}catch(_){}await loadSettings();show(t("resetDone"));}catch(e){err(e);}}
 
-let cS = [];
-function resetS(){ s_id.value=""; ["s_fr","s_en","s_ar","s_d_fr","s_d_en","s_d_ar","s_price","s_img"].forEach(i=>$(i).value=""); s_order.value=10; s_file.value=""; s_file_name.textContent=t("dropText"); s_prev.src=""; setLive("s_live",""); }
-async function saveService(){
-  saveServiceBtn.disabled = true;
-  setLive("s_live", s_file.files[0] ? t("uploading") : t("saving"), "wait");
-  try {
-    const n = s_fr.value.trim(); if (!n) { setLive("s_live", t("needName"), "err"); return show(t("needName"), "err"); }
-    const old = cS.find(x => String(x.id) === String(s_id.value));
-    const u = await upImg(s_file.files[0], "services");
-    const p = {
-      name_fr:n, name_en:s_en.value.trim()||old?.name_en||n, name_ar:s_ar.value.trim()||old?.name_ar||n,
-      desc_fr:s_d_fr.value.trim(), desc_en:s_d_en.value.trim(), desc_ar:s_d_ar.value.trim(),
-      price_label:s_price.value.trim(), sort_order:Number(s_order.value)||0,
-      image_url:u || s_img.value.trim() || old?.image_url || ""
-    };
-    const r = s_id.value ? await sb.from("services").update(p).eq("id", s_id.value) : await sb.from("services").insert({ ...p, is_active:true });
-    if (r.error) throw r.error;
-    resetS(); await loadServices(); setLive("s_live", t("saved"), "ok"); show(t("saved"));
-  } catch (e) { setLive("s_live", e.message || String(e), "err"); err(e); }
-  finally { saveServiceBtn.disabled = false; }
-}
-function renderServices(){
-  $("servicesList").innerHTML = cS.map((s,i) => {
-    const n = [s.name_ar, s.name_fr, s.name_en][L] || s.name_fr;
-    const off = s.is_active === false;
-    return `<div class="list-item ${off?"off":""}">
-      ${s.image_url?`<img src="${esc(s.image_url)}" alt="">`:""}
-      <div class="meta"><strong>${esc(n)}</strong><div class="muted">${esc(s.price_label||"-")} — #${s.sort_order}</div></div>
-      <div class="row">
-        <button type="button" class="ghost small" onclick="editService(${i})"><svg class="ico"><use href="#i-edit"/></svg>${t("edit")}</button>
-        <button type="button" class="ghost small" onclick="toggle('services','${s.id}',${off})">${off?t("off"):t("on")}</button>
-        <button type="button" class="danger small hold-btn" data-hold="row" data-table="services" data-id="${s.id}"><svg class="ico"><use href="#i-trash"/></svg>${t("holdDel")}</button>
-      </div></div>`;
-  }).join("");
-  bindHoldButtons($("servicesList"));
-}
-async function loadServices(){ const { data, error } = await sb.from("services").select("*").order("sort_order"); if (error) return err(error); cS = data || []; renderServices(); updateStats(); }
-function editService(i){
-  const s = cS[i]; if (!s) return;
-  s_id.value=s.id; s_fr.value=s.name_fr||""; s_en.value=s.name_en||""; s_ar.value=s.name_ar||"";
-  s_d_fr.value=s.desc_fr||""; s_d_en.value=s.desc_en||""; s_d_ar.value=s.desc_ar||"";
-  s_price.value=s.price_label||""; s_order.value=s.sort_order||0; s_img.value=s.image_url||""; s_prev.src=s.image_url||"";
-  switchTab("services"); window.scrollTo({ top:0, behavior:"smooth" });
-}
+let cS=[];
+function resetS(){s_id.value="";["s_fr","s_en","s_ar","s_d_fr","s_d_en","s_d_ar","s_price","s_img"].forEach(i=>$(i).value="");s_order.value=10;s_file.value="";s_file_name.textContent=t("dropText");s_prev.src="";setLive("s_live","");}
+async function saveService(){saveServiceBtn.disabled=true;setLive("s_live",s_file.files[0]?t("uploading"):t("saving"),"wait");try{const n=s_fr.value.trim();if(!n){setLive("s_live",t("needName"),"err");return show(t("needName"),"err");}const old=cS.find(x=>String(x.id)===String(s_id.value));const u=await upImg(s_file.files[0],"services");const p={name_fr:n,name_en:s_en.value.trim()||old?.name_en||n,name_ar:s_ar.value.trim()||old?.name_ar||n,desc_fr:s_d_fr.value.trim(),desc_en:s_d_en.value.trim(),desc_ar:s_d_ar.value.trim(),price_label:s_price.value.trim(),sort_order:Number(s_order.value)||0,image_url:u||s_img.value.trim()||old?.image_url||""};const r=s_id.value?await sb.from("services").update(p).eq("id",s_id.value):await sb.from("services").insert({...p,is_active:true});if(r.error)throw r.error;resetS();await loadServices();setLive("s_live",t("saved"),"ok");show(t("saved"));}catch(e){setLive("s_live",e.message||String(e),"err");err(e);}finally{saveServiceBtn.disabled=false;}}
+function renderServices(){$("servicesList").innerHTML=cS.map((s,i)=>{const n=[s.name_ar,s.name_fr,s.name_en][L]||s.name_fr;const off=s.is_active===false;return `<div class="list-item ${off?"off":""}">${s.image_url?`<img src="${esc(s.image_url)}" alt="">`:""}<div class="meta"><strong>${esc(n)}</strong><div class="muted">${esc(s.price_label||"-")} — #${s.sort_order}</div></div><div class="row"><button type="button" class="ghost small" onclick="editService(${i})"><svg class="ico"><use href="#i-edit"/></svg>${t("edit")}</button><button type="button" class="ghost small" onclick="toggle('services','${s.id}',${off})">${off?t("off"):t("on")}</button><button type="button" class="danger small hold-btn" data-hold="row" data-table="services" data-id="${s.id}"><svg class="ico"><use href="#i-trash"/></svg>${t("holdDel")}</button></div></div>`;}).join("");bindHoldButtons($("servicesList"));}
+async function loadServices(){const{data,error}=await sb.from("services").select("*").order("sort_order");if(error)return err(error);cS=data||[];renderServices();updateStats();}
+function editService(i){const s=cS[i];if(!s)return;s_id.value=s.id;s_fr.value=s.name_fr||"";s_en.value=s.name_en||"";s_ar.value=s.name_ar||"";s_d_fr.value=s.desc_fr||"";s_d_en.value=s.desc_en||"";s_d_ar.value=s.desc_ar||"";s_price.value=s.price_label||"";s_order.value=s.sort_order||0;s_img.value=s.image_url||"";s_prev.src=s.image_url||"";switchTab("services");window.scrollTo({top:0,behavior:"smooth"});}
 
-let cP = [];
-function resetP(){ p_id.value=""; ["p_fr","p_en","p_ar","p_desc","p_time","p_url"].forEach(i=>$(i).value=""); p_file.value=""; p_file_name.textContent=t("dropText"); p_prev.src=""; setLive("p_live",""); }
-async function savePromo(){
-  savePromoBtn.disabled = true;
-  setLive("p_live", p_file.files[0] ? t("uploading") : t("saving"), "wait");
-  try {
-    const n = p_fr.value.trim(); if (!n) { setLive("p_live", t("needName"), "err"); return show(t("needName"), "err"); }
-    const old = cP.find(x => String(x.id) === String(p_id.value));
-    const u = await upImg(p_file.files[0], "promos");
-    const p = {
-      title_fr:n, title_en:p_en.value.trim()||old?.title_en||n, title_ar:p_ar.value.trim()||old?.title_ar||n,
-      discount_text:p_desc.value.trim(), time_label:p_time.value.trim(),
-      image_url:u || p_url.value.trim() || old?.image_url || ""
-    };
-    const r = p_id.value ? await sb.from("promotions").update(p).eq("id", p_id.value) : await sb.from("promotions").insert({ ...p, is_active:true });
-    if (r.error) throw r.error;
-    resetP(); await loadPromos(); setLive("p_live", t("saved"), "ok"); show(t("saved"));
-  } catch (e) { setLive("p_live", e.message || String(e), "err"); err(e); }
-  finally { savePromoBtn.disabled = false; }
-}
-function renderPromos(){
-  $("promosList").innerHTML = cP.map((p,i) => {
-    const n = [p.title_ar, p.title_fr, p.title_en][L] || p.title_fr;
-    const off = p.is_active === false;
-    return `<div class="list-item ${off?"off":""}">
-      ${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:""}
-      <div class="meta"><strong>${esc(n)}</strong><div class="muted">${esc(p.discount_text||"")} ${p.time_label?`— ${esc(p.time_label)}`:""}</div></div>
-      <div class="row">
-        <button type="button" class="ghost small" onclick="editPromo(${i})"><svg class="ico"><use href="#i-edit"/></svg>${t("edit")}</button>
-        <button type="button" class="ghost small" onclick="toggle('promotions','${p.id}',${off})">${off?t("off"):t("on")}</button>
-        <button type="button" class="danger small hold-btn" data-hold="row" data-table="promotions" data-id="${p.id}"><svg class="ico"><use href="#i-trash"/></svg>${t("holdDel")}</button>
-      </div></div>`;
-  }).join("");
-  bindHoldButtons($("promosList"));
-}
-async function loadPromos(){ const { data, error } = await sb.from("promotions").select("*").order("created_at", { ascending:false }); if (error) return err(error); cP = data || []; renderPromos(); updateStats(); }
-function editPromo(i){
-  const p = cP[i]; if (!p) return;
-  p_id.value=p.id; p_fr.value=p.title_fr||""; p_en.value=p.title_en||""; p_ar.value=p.title_ar||"";
-  p_desc.value=p.discount_text||""; p_time.value=p.time_label||""; p_url.value=p.image_url||""; p_prev.src=p.image_url||"";
-  switchTab("promos"); window.scrollTo({ top:0, behavior:"smooth" });
-}
-async function toggle(table, id, active){ show(t("saving"), "wait"); const { error } = await sb.from(table).update({ is_active: active }).eq("id", id); if (error) return err(error); table==="services"?loadServices():loadPromos(); show(t("saved")); }
-async function delRow(table, id){ show(t("saving"), "wait"); const { error } = await sb.from(table).delete().eq("id", id); if (error) return err(error); if(table==="services")loadServices(); else if(table==="promotions")loadPromos(); else loadBookings(); show(t("deleted")); }
-async function uploadToGallery(){
-  const file = media_file.files[0]; if (!file) { setLive("media_live", t("needFile"), "err"); return show(t("needFile"), "err"); }
-  uploadMediaBtn.disabled = true;
-  setLive("media_live", t("uploading"), "wait");
-  try { await upImg(file, media_folder.value || "uploads"); media_file.value=""; media_file_name.textContent=t("dropText"); await loadMedia(); setLive("media_live", t("uploaded"), "ok"); show(t("uploaded")); }
-  catch (e) { setLive("media_live", e.message || String(e), "err"); err(e); }
-  finally { uploadMediaBtn.disabled = false; }
-}
+let cP=[];
+function resetP(){p_id.value="";["p_fr","p_en","p_ar","p_desc","p_time","p_url"].forEach(i=>$(i).value="");p_file.value="";p_file_name.textContent=t("dropText");p_prev.src="";setLive("p_live","");}
+async function savePromo(){savePromoBtn.disabled=true;setLive("p_live",p_file.files[0]?t("uploading"):t("saving"),"wait");try{const n=p_fr.value.trim();if(!n){setLive("p_live",t("needName"),"err");return show(t("needName"),"err");}const old=cP.find(x=>String(x.id)===String(p_id.value));const u=await upImg(p_file.files[0],"promos");const p={title_fr:n,title_en:p_en.value.trim()||old?.title_en||n,title_ar:p_ar.value.trim()||old?.title_ar||n,discount_text:p_desc.value.trim(),time_label:p_time.value.trim(),image_url:u||p_url.value.trim()||old?.image_url||""};const r=p_id.value?await sb.from("promotions").update(p).eq("id",p_id.value):await sb.from("promotions").insert({...p,is_active:true});if(r.error)throw r.error;resetP();await loadPromos();setLive("p_live",t("saved"),"ok");show(t("saved"));}catch(e){setLive("p_live",e.message||String(e),"err");err(e);}finally{savePromoBtn.disabled=false;}}
+function renderPromos(){$("promosList").innerHTML=cP.map((p,i)=>{const n=[p.title_ar,p.title_fr,p.title_en][L]||p.title_fr;const off=p.is_active===false;return `<div class="list-item ${off?"off":""}">${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:""}<div class="meta"><strong>${esc(n)}</strong><div class="muted">${esc(p.discount_text||"")} ${p.time_label?`— ${esc(p.time_label)}`:""}</div></div><div class="row"><button type="button" class="ghost small" onclick="editPromo(${i})"><svg class="ico"><use href="#i-edit"/></svg>${t("edit")}</button><button type="button" class="ghost small" onclick="toggle('promotions','${p.id}',${off})">${off?t("off"):t("on")}</button><button type="button" class="danger small hold-btn" data-hold="row" data-table="promotions" data-id="${p.id}"><svg class="ico"><use href="#i-trash"/></svg>${t("holdDel")}</button></div></div>`;}).join("");bindHoldButtons($("promosList"));}
+async function loadPromos(){const{data,error}=await sb.from("promotions").select("*").order("created_at",{ascending:false});if(error)return err(error);cP=data||[];renderPromos();updateStats();}
+function editPromo(i){const p=cP[i];if(!p)return;p_id.value=p.id;p_fr.value=p.title_fr||"";p_en.value=p.title_en||"";p_ar.value=p.title_ar||"";p_desc.value=p.discount_text||"";p_time.value=p.time_label||"";p_url.value=p.image_url||"";p_prev.src=p.image_url||"";switchTab("promos");window.scrollTo({top:0,behavior:"smooth"});}
+async function toggle(table,id,active){show(t("saving"),"wait");const{error}=await sb.from(table).update({is_active:active}).eq("id",id);if(error)return err(error);table==="services"?loadServices():loadPromos();show(t("saved"));}
+async function delRow(table,id){show(t("saving"),"wait");const{error}=await sb.from(table).delete().eq("id",id);if(error)return err(error);if(table==="services")loadServices();else if(table==="promotions")loadPromos();else loadBookings();show(t("deleted"));}
+async function uploadToGallery(){const file=media_file.files[0];if(!file){setLive("media_live",t("needFile"),"err");return show(t("needFile"),"err");}uploadMediaBtn.disabled=true;setLive("media_live",t("uploading"),"wait");try{await upImg(file,media_folder.value||"uploads");media_file.value="";media_file_name.textContent=t("dropText");await loadMedia();setLive("media_live",t("uploaded"),"ok");show(t("uploaded"));}catch(e){setLive("media_live",e.message||String(e),"err");err(e);}finally{uploadMediaBtn.disabled=false;}}
 async function loadMedia(){
-  $("mediaGallery").innerHTML = `<div class="state-box" style="grid-column:1/-1"><div class="spinner"></div><span>${esc(t("loading"))}</span></div>`;
-  try {
-    const items = await listMedia();
-    $("mediaGallery").innerHTML = items.map(i => `
-      <div class="media-card">
-        <img src="${esc(i.url)}" alt="" loading="lazy" />
-        <div class="media-name">${esc(i.path)}</div>
-        <div class="row">
-          <button type="button" class="ghost small" onclick="copyUrl('${esc(i.url)}')"><svg class="ico"><use href="#i-copy"/></svg>${t("copy")}</button>
-          <button type="button" class="ghost small" onclick="useAsHero('${esc(i.url)}')">${t("useHero")}</button>
-          <button type="button" class="danger small hold-btn" data-hold="file" data-path="${esc(i.path)}"><svg class="ico"><use href="#i-trash"/></svg>${t("holdDel")}</button>
-        </div>
-      </div>`).join("") || `<div class="state-box" style="grid-column:1/-1"><span>${esc(t("empty"))}</span></div>`;
-    bindHoldButtons($("mediaGallery"));
-  } catch (e) {
-    $("mediaGallery").innerHTML = `<div class="state-box err" style="grid-column:1/-1"><span>${esc(t("loadErr"))}</span></div>`;
-  }
+  $("mediaGallery").innerHTML=`<div class="state-box" style="grid-column:1/-1"><div class="spinner"></div><span>${esc(t("loading"))}</span></div>`;
+  try{const items=await listMedia();$("mediaGallery").innerHTML=items.map(i=>`<div class="media-card"><img src="${esc(i.url)}" alt="" loading="lazy" /><div class="media-name">${esc(i.path)}</div><div class="row"><button type="button" class="ghost small" onclick="copyUrl('${esc(i.url)}')"><svg class="ico"><use href="#i-copy"/></svg>${t("copy")}</button><button type="button" class="ghost small" onclick="useAsHero('${esc(i.url)}')">${t("useHero")}</button><button type="button" class="danger small hold-btn" data-hold="file" data-path="${esc(i.path)}"><svg class="ico"><use href="#i-trash"/></svg>${t("holdDel")}</button></div></div>`).join("")||`<div class="state-box" style="grid-column:1/-1"><span>${esc(t("empty"))}</span></div>`;bindHoldButtons($("mediaGallery"));}
+  catch(e){$("mediaGallery").innerHTML=`<div class="state-box err" style="grid-column:1/-1"><span>${esc(t("loadErr"))}</span></div>`;}
 }
-function copyUrl(u){ navigator.clipboard && navigator.clipboard.writeText(u); show(t("copied")); }
-async function useAsHero(u){ show(t("saving"), "wait"); try { await patch({ hero_image: u }); $("f_hero_image").value=u; $("f_hero_image_prev").src=u; prev(); show(t("saved")); } catch (e) { err(e); } }
-async function delFile(path){ show(t("saving"), "wait"); const { error } = await sb.storage.from(bucket).remove([path]); if (error) return err(error); await loadMedia(); show(t("deleted")); }
+function copyUrl(u){navigator.clipboard&&navigator.clipboard.writeText(u);show(t("copied"));}
+async function useAsHero(u){show(t("saving"),"wait");try{await patch({hero_image:u});$("f_hero_image").value=u;$("f_hero_image_prev").src=u;prev();show(t("saved"));}catch(e){err(e);}}
+async function delFile(path){show(t("saving"),"wait");const{error}=await sb.storage.from(bucket).remove([path]);if(error)return err(error);await loadMedia();show(t("deleted"));}
 
-let savedTheme = "light";
-try { savedTheme = localStorage.getItem(THEME_KEY) || "light"; } catch (_) {}
+let savedTheme="light";
+try{savedTheme=localStorage.getItem(THEME_KEY)||"light";}catch(_){}
 buildFields(); bindHoldButtons(document); applyTheme(savedTheme); initStatsMonth(); setLang("ar"); prev(); checkSession();
 </script>
 </body>
