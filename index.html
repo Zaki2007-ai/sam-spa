@@ -147,7 +147,7 @@
     <div class="nav-links" id="navLinks">
       <a href="#home" data-i18n="navHome">Accueil</a>
       <a href="#services" data-i18n="navServices">Services</a>
-      <a href="#promotions" data-i18n="navPromos">Promotions</a>
+      <a href="#promotions" id="navPromosLink" style="display:none" data-i18n="navPromos">Promotions</a>
       <a href="#booking" data-i18n="navBooking">Réservation</a>
       <div class="lang-switch">
         <button type="button" class="lang-btn active" data-lang="fr">FR</button>
@@ -187,7 +187,7 @@
   </div>
 </section>
 
-<section id="promotions" style="background:var(--ivory-2)">
+<section id="promotions" style="display:none;background:var(--ivory-2)">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow" data-i18n="promoEyebrow">Promotions</span>
@@ -468,6 +468,16 @@ function renderServices(){
 }
 
 function renderPromos(){
+  const sec = document.getElementById('promotions');
+  const navLink = document.getElementById('navPromosLink');
+  if(!promosData.length){
+    if(sec) sec.style.display = 'none';
+    if(navLink) navLink.style.display = 'none';
+    promosGrid.innerHTML = '';
+    return;
+  }
+  if(sec) sec.style.display = '';
+  if(navLink) navLink.style.display = '';
   promosGrid.innerHTML = promosData.map((p,pi)=>{
     const label = `[Promo] ${p.title}${p.discount ? ' ('+p.discount+')' : ''}`;
     const meta = [p.discount, p.time].filter(Boolean).join(' • ');
