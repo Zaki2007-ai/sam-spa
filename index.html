@@ -145,32 +145,32 @@
   <div class="nav-inner">
     <div class="logo" id="navLogo">SAM SPA<span>Luxe & Bien-être</span></div>
     <div class="nav-links" id="navLinks">
-      <a href="#home">Accueil</a>
-      <a href="#services">Services</a>
-      <a href="#promotions">Promotions</a>
-      <a href="#booking">Réservation</a>
+      <a href="#home" data-i18n="navHome">Accueil</a>
+      <a href="#services" data-i18n="navServices">Services</a>
+      <a href="#promotions" data-i18n="navPromos">Promotions</a>
+      <a href="#booking" data-i18n="navBooking">Réservation</a>
       <div class="lang-switch">
-        <button class="lang-btn active" data-lang="fr">FR</button>
-        <button class="lang-btn" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="ar">AR</button>
+        <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ar">AR</button>
       </div>
     </div>
-    <button class="burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+    <button type="button" class="burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
   </div>
 </nav>
 
 <section class="hero" id="home">
   <div class="hero-grid">
     <div class="hero-text">
-      <h1 id="heroTitle">Un instant de <em>douceur</em> qui vous ressemble</h1>
-      <p id="heroSub">Bienvenue chez SAM SPA, votre havre de paix dédié à la beauté, au bien-être et à l'élégance féminine.</p>
+      <h1 id="heroTitle" data-i18n-html="heroTitle">Un instant de <em>douceur</em> qui vous ressemble</h1>
+      <p id="heroSub" data-i18n="heroSub">Bienvenue chez SAM SPA, votre havre de paix dédié à la beauté, au bien-être et à l'élégance féminine.</p>
       <div class="hero-cta">
-        <a href="#booking" class="btn btn-primary">Réserver maintenant</a>
+        <a href="#booking" class="btn btn-primary" data-i18n="bookNow">Réserver maintenant</a>
         <a id="heroWaBtn" href="https://wa.me/212661077667" target="_blank" class="btn btn-whatsapp">WhatsApp</a>
       </div>
     </div>
     <div class="hero-img">
-      <div class="hero-badge">✨ Spa Premium</div>
+      <div class="hero-badge" data-i18n="heroBadge">✨ Spa Premium</div>
       <img id="heroImg" src="https://i.ibb.co/35pL730t/IMG-20260731-WA0061.jpg" alt="SAM SPA Premium" />
     </div>
   </div>
@@ -179,8 +179,8 @@
 <section id="services">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Nos Prestations</span>
-      <h2>Des soins <em>d'exception</em></h2>
+      <span class="eyebrow" data-i18n="srvEyebrow">Nos Prestations</span>
+      <h2 data-i18n-html="srvTitle">Des soins <em>d'exception</em></h2>
       <div class="divider"></div>
     </div>
     <div class="services-grid" id="servicesGrid"></div>
@@ -190,8 +190,8 @@
 <section id="promotions" style="background:var(--ivory-2)">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Promotions</span>
-      <h2>Offres <em>spéciales</em></h2>
+      <span class="eyebrow" data-i18n="promoEyebrow">Promotions</span>
+      <h2 data-i18n-html="promoTitle">Offres <em>spéciales</em></h2>
       <div class="divider"></div>
     </div>
     <div class="services-grid" id="promosGrid"></div>
@@ -201,58 +201,58 @@
 <section class="booking" id="booking">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Réservation en ligne</span>
-      <h2>Réservez votre <em>moment</em></h2>
+      <span class="eyebrow" data-i18n="bookEyebrow">Réservation en ligne</span>
+      <h2 data-i18n-html="bookTitle">Réservez votre <em>moment</em></h2>
       <div class="divider"></div>
     </div>
     <div class="booking-grid">
       <div class="booking-info">
-        <h2>Votre <em>bien-être</em> commence ici</h2>
-        <p id="bookingHours">Confirmation rapide via WhatsApp et créneaux du mardi au dimanche (10h30 - 20h30).</p>
+        <h2 data-i18n-html="bookInfoTitle">Votre <em>bien-être</em> commence ici</h2>
+        <p id="bookingHours" data-i18n="bookHours">Confirmation rapide via WhatsApp et créneaux du mardi au dimanche (10h30 - 20h30).</p>
       </div>
       <div class="booking-form">
         <div id="liveStatus" class="live-bar" role="status"></div>
         <div class="form-step active" data-step="1">
-          <h3>1. Choisissez votre soin</h3>
+          <h3 data-i18n="step1">1. Choisissez votre soin</h3>
           <div class="chip-grid" id="serviceChips"></div>
-          <div class="step-actions"><div></div><button class="btn btn-primary" onclick="nextStep(2)">Suivant →</button></div>
+          <div class="step-actions"><div></div><button type="button" class="btn btn-primary" onclick="nextStep(2)" data-i18n="next">Suivant →</button></div>
         </div>
         <div class="form-step" data-step="2">
-          <h3>2. Choisissez la date</h3>
+          <h3 data-i18n="step2">2. Choisissez la date</h3>
           <div class="cal-head">
-            <button class="btn btn-ghost" style="padding:8px 14px;border-radius:10px" onclick="changeMonth(-1)">‹</button>
+            <button type="button" class="btn btn-ghost" style="padding:8px 14px;border-radius:10px" onclick="changeMonth(-1)">‹</button>
             <strong id="calMonthYear"></strong>
-            <button class="btn btn-ghost" style="padding:8px 14px;border-radius:10px" onclick="changeMonth(1)">›</button>
+            <button type="button" class="btn btn-ghost" style="padding:8px 14px;border-radius:10px" onclick="changeMonth(1)">›</button>
           </div>
           <div class="cal-grid" id="calGrid"></div>
           <div class="step-actions">
-            <button class="btn btn-ghost" onclick="nextStep(1)">← Retour</button>
-            <button class="btn btn-primary" onclick="nextStep(3)">Suivant →</button>
+            <button type="button" class="btn btn-ghost" onclick="nextStep(1)" data-i18n="back">← Retour</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep(3)" data-i18n="next">Suivant →</button>
           </div>
         </div>
         <div class="form-step" data-step="3">
-          <h3>3. Choisissez l'heure (<span id="selectedDateLabel"></span>)<span id="slotLiveBadge" class="slot-badge"></span></h3>
+          <h3><span data-i18n="step3">3. Choisissez l'heure</span> (<span id="selectedDateLabel"></span>)<span id="slotLiveBadge" class="slot-badge"></span></h3>
           <div class="time-grid" id="timeGrid"></div>
           <div class="step-actions">
-            <button class="btn btn-ghost" onclick="nextStep(2)">← Retour</button>
-            <button class="btn btn-primary" onclick="nextStep(4)">Suivant →</button>
+            <button type="button" class="btn btn-ghost" onclick="nextStep(2)" data-i18n="back">← Retour</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep(4)" data-i18n="next">Suivant →</button>
           </div>
         </div>
         <div class="form-step" data-step="4">
-          <h3>4. Vos informations</h3>
+          <h3 data-i18n="step4">4. Vos informations</h3>
           <div class="summary-card" id="summaryCard"></div>
-          <div class="input-group"><label>Nom complet</label><input id="inpName" required /></div>
-          <div class="input-group"><label>Téléphone</label><input id="inpPhone" type="tel" required /></div>
-          <div class="input-group"><label>Notes</label><textarea id="inpNotes" rows="2"></textarea></div>
+          <div class="input-group"><label data-i18n="lblName">Nom complet</label><input id="inpName" required /></div>
+          <div class="input-group"><label data-i18n="lblPhone">Téléphone</label><input id="inpPhone" type="tel" required /></div>
+          <div class="input-group"><label data-i18n="lblNotes">Notes</label><textarea id="inpNotes" rows="2"></textarea></div>
           <div class="step-actions">
-            <button class="btn btn-ghost" onclick="nextStep(3)">← Retour</button>
-            <button class="btn btn-whatsapp" id="confirmBtn" onclick="confirmBooking()">Confirmer WhatsApp</button>
+            <button type="button" class="btn btn-ghost" onclick="nextStep(3)" data-i18n="back">← Retour</button>
+            <button type="button" class="btn btn-whatsapp" id="confirmBtn" onclick="confirmBooking()" data-i18n="confirmWa">Confirmer WhatsApp</button>
           </div>
         </div>
         <div class="form-step" data-step="5">
-          <h3>Réservation prête !</h3>
-          <p style="margin:12px 0">Si WhatsApp ne s'ouvre pas, cliquez ci-dessous :</p>
-          <a id="waDirectBtn" href="#" target="_blank" class="btn btn-whatsapp">Ouvrir WhatsApp</a>
+          <h3 data-i18n="step5Title">Réservation prête !</h3>
+          <p style="margin:12px 0" data-i18n="step5Sub">Si WhatsApp ne s'ouvre pas, cliquez ci-dessous :</p>
+          <a id="waDirectBtn" href="#" target="_blank" class="btn btn-whatsapp" data-i18n="openWa">Ouvrir WhatsApp</a>
         </div>
       </div>
     </div>
@@ -262,9 +262,9 @@
 <footer>
   <div class="footer-grid">
     <div><div class="logo" id="footerLogo">SAM SPA</div><p id="footerAddress">123 Avenue Mohammed V</p></div>
-    <div><strong>Navigation</strong><br><a href="#home">Accueil</a><br><a href="#services">Services</a></div>
-    <div><strong>Contact</strong><br><span id="footerPhone">+212 6 61077667</span><br><span id="footerEmail">o.bakhabbaj@gmail.com</span></div>
-    <div><strong>Horaires</strong><br><span id="footerHours">Mar - Dim: 10h30 - 20h30</span><br>Lun: Fermé</div>
+    <div><strong data-i18n="ftNav">Navigation</strong><br><a href="#home" data-i18n="navHome">Accueil</a><br><a href="#services" data-i18n="navServices">Services</a></div>
+    <div><strong data-i18n="ftContact">Contact</strong><br><span id="footerPhone">+212 6 61077667</span><br><span id="footerEmail">o.bakhabbaj@gmail.com</span></div>
+    <div><strong data-i18n="ftHours">Horaires</strong><br><span id="footerHours">Mar - Dim: 10h30 - 20h30</span><br><span data-i18n="ftClosed">Lun: Fermé</span></div>
   </div>
   <div class="footer-bottom">© 2026 SAM SPA</div>
 </footer>
@@ -272,6 +272,85 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>
 <script>
+const I18N = {
+  fr: {
+    navHome:"Accueil", navServices:"Services", navPromos:"Promotions", navBooking:"Réservation",
+    heroTitle:"Un instant de <em>douceur</em> qui vous ressemble",
+    heroSub:"Bienvenue chez SAM SPA, votre havre de paix dédié à la beauté, au bien-être et à l'élégance féminine.",
+    bookNow:"Réserver maintenant", heroBadge:"✨ Spa Premium",
+    srvEyebrow:"Nos Prestations", srvTitle:"Des soins <em>d'exception</em>",
+    promoEyebrow:"Promotions", promoTitle:"Offres <em>spéciales</em>", promoBtn:"Réserver",
+    promoChipTitle:"🎁 Promotions / Packs", promoChipSub:"{n} offre(s) disponible(s)",
+    bookEyebrow:"Réservation en ligne", bookTitle:"Réservez votre <em>moment</em>",
+    bookInfoTitle:"Votre <em>bien-être</em> commence ici",
+    bookHours:"Confirmation rapide via WhatsApp et créneaux du mardi au dimanche (10h30 - 20h30).",
+    step1:"1. Choisissez votre soin", step2:"2. Choisissez la date", step3:"3. Choisissez l'heure", step4:"4. Vos informations",
+    next:"Suivant →", back:"← Retour",
+    lblName:"Nom complet", lblPhone:"Téléphone", lblNotes:"Notes",
+    confirmWa:"Confirmer WhatsApp", step5Title:"Réservation prête !",
+    step5Sub:"Si WhatsApp ne s'ouvre pas, cliquez ci-dessous :", openWa:"Ouvrir WhatsApp",
+    sumService:"Service / Pack", sumDate:"Date", sumTime:"Heure",
+    needService:"Choisissez un soin ou une promotion.", needDate:"Choisissez une date.", needTime:"Choisissez une heure.",
+    needContact:"Nom et téléphone requis.", promoSelected:"Promotion sélectionnée — choisissez une date.",
+    checkingSlot:"Enregistrement et vérification du créneau...", slotTaken:"هاد الوقت راه يالاه تحجز! اختار ساعة أخرى.",
+    bookingErr:"وقع خطأ أثناء تسجيل الحجز، عاود جرّب.", bookingOk:"Réservation enregistrée — ouverture de WhatsApp...",
+    freeSlots:"• {n} libre(s)", taken:"Réservé",
+    ftNav:"Navigation", ftContact:"Contact", ftHours:"Horaires", ftClosed:"Lun: Fermé"
+  },
+  en: {
+    navHome:"Home", navServices:"Services", navPromos:"Promotions", navBooking:"Booking",
+    heroTitle:"A moment of <em>grace</em> made for you",
+    heroSub:"Welcome to SAM SPA, your sanctuary dedicated to beauty, wellness, and feminine elegance.",
+    bookNow:"Book now", heroBadge:"✨ Luxury Spa",
+    srvEyebrow:"Our Treatments", srvTitle:"Signature <em>care</em>",
+    promoEyebrow:"Promotions", promoTitle:"Special <em>offers</em>", promoBtn:"Book",
+    promoChipTitle:"🎁 Promotions / Packs", promoChipSub:"{n} offer(s) available",
+    bookEyebrow:"Online Booking", bookTitle:"Book your <em>visit</em>",
+    bookInfoTitle:"Your <em>wellness</em> starts here",
+    bookHours:"Quick WhatsApp confirmation with slots Tuesday to Sunday (10:30 - 20:30).",
+    step1:"1. Choose your treatment", step2:"2. Choose a date", step3:"3. Choose a time", step4:"4. Your details",
+    next:"Next →", back:"← Back",
+    lblName:"Full name", lblPhone:"Phone", lblNotes:"Notes",
+    confirmWa:"Confirm on WhatsApp", step5Title:"Booking ready!",
+    step5Sub:"If WhatsApp does not open automatically, tap below:", openWa:"Open WhatsApp",
+    sumService:"Service / Pack", sumDate:"Date", sumTime:"Time",
+    needService:"Please choose a treatment or promotion.", needDate:"Please choose a date.", needTime:"Please choose a time.",
+    needContact:"Name and phone are required.", promoSelected:"Promotion selected — pick a date.",
+    checkingSlot:"Checking availability and saving...", slotTaken:"This slot was just booked! Pick another time.",
+    bookingErr:"Error saving booking, please try again.", bookingOk:"Booking saved — opening WhatsApp...",
+    freeSlots:"• {n} free", taken:"Booked",
+    ftNav:"Navigation", ftContact:"Contact", ftHours:"Hours", ftClosed:"Mon: Closed"
+  },
+  ar: {
+    navHome:"الرئيسية", navServices:"الخدمات", navPromos:"العروض", navBooking:"الحجز",
+    heroTitle:"لحظة <em>صفاء</em> تليق بك",
+    heroSub:"مرحباً بك في SAM SPA، وجهتك للجمال والاسترخاء والعناية النسائية.",
+    bookNow:"احجزي الآن", heroBadge:"✨ سبا فاخر",
+    srvEyebrow:"خدماتنا", srvTitle:"عناية <em>استثنائية</em>",
+    promoEyebrow:"العروض", promoTitle:"عروض <em>خاصة</em>", promoBtn:"احجزي",
+    promoChipTitle:"🎁 عروض / باقات", promoChipSub:"{n} عرض متوفر",
+    bookEyebrow:"الحجز الإلكتروني", bookTitle:"احجزي <em>موعدك</em>",
+    bookInfoTitle:"رحلة <em>الراحة</em> تبدأ هنا",
+    bookHours:"تأكيد سريع عبر واتساب والمواعيد من الثلاثاء إلى الأحد (10:30 - 20:30).",
+    step1:"1. اختاري الخدمة", step2:"2. اختاري التاريخ", step3:"3. اختاري الساعة", step4:"4. معلوماتك",
+    next:"التالي ←", back:"رجوع →",
+    lblName:"الاسم الكامل", lblPhone:"رقم الهاتف", lblNotes:"ملاحظات",
+    confirmWa:"تأكيد عبر واتساب", step5Title:"الحجز جاهز!",
+    step5Sub:"إذا لم يُفتح واتساب تلقائياً، اضغطي هنا:", openWa:"فتح واتساب",
+    sumService:"الخدمة / الباقة", sumDate:"التاريخ", sumTime:"الساعة",
+    needService:"اختاري خدمة أو عرضاً أولاً.", needDate:"اختاري التاريخ أولاً.", needTime:"اختاري الساعة أولاً.",
+    needContact:"الاسم ورقم الهاتف مطلوبان.", promoSelected:"تم اختيار العرض — اختاري التاريخ.",
+    checkingSlot:"جاري التحقق من التوفر وتسجيل الحجز...", slotTaken:"هاد الوقت راه يالاه تحجز! اختار ساعة أخرى.",
+    bookingErr:"وقع خطأ أثناء تسجيل الحجز، عاود جرّب.", bookingOk:"تم تسجيل الحجز — جاري فتح واتساب...",
+    freeSlots:"• {n} متاح", taken:"محجوز",
+    ftNav:"التنقل", ftContact:"التواصل", ftHours:"أوقات العمل", ftClosed:"الإثنين: مغلق"
+  }
+};
+const MONTHS_I18N = {
+  fr:["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"],
+  en:["January","February","March","April","May","June","July","August","September","October","November","December"],
+  ar:["يناير","فبراير","مارس","أبريل","ماي","يونيو","يوليوز","غشت","شتنبر","أكتوبر","نونبر","دجنبر"]
+};
 const FALLBACK_SERVICES = [
   {n:"Hammam",p:"",d:"Gommage, savon noir et enveloppement",img:"https://i.ibb.co/PGYHy5Hk/IMG-20260731-WA0010.jpg"},
   {n:"Massage",p:"",d:"Massage relaxant aux huiles chaudes",img:"https://i.ibb.co/dsGyWshx/IMG-20260731-WA0008.jpg"},
@@ -281,13 +360,16 @@ const FALLBACK_SERVICES = [
   {n:"Soins esthétiques",p:"",d:"Soins du visage personnalisés",img:"https://i.ibb.co/Ym5MkJg/IMG-20260731-WA0026.jpg"},
   {n:"Extensions de cils",p:"",d:"Pose de cils et volume russe",img:"https://i.ibb.co/397bp06n/IMG-20260731-WA0044.jpg"}
 ];
-const MONTHS = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
 let currentLang = 'fr', waNumber = '212661077667', servicesData = FALLBACK_SERVICES;
-let promosData = [];
+let rawServices = [], rawPromos = [], promosData = [];
+let cachedSettings = null;
 let bookingMode = 'service';
 let bookedSlots = [];
 const booking = {service:0, promo:null, date:null, time:null};
 const now = new Date(); let calYear = now.getFullYear(), calMonth = now.getMonth();
+
+const tr = k => (I18N[currentLang] && I18N[currentLang][k]) || I18N.fr[k] || k;
+const months = () => MONTHS_I18N[currentLang] || MONTHS_I18N.fr;
 
 const FALLBACK_CFG = {
   SUPABASE_URL: "https://expkbkbddknhwxdgpnak.supabase.co",
@@ -307,13 +389,7 @@ function setLiveStatus(msg, type){
 }
 
 function renderSkeletons(count = 3){
-  const card = `
-    <div class="skel-card" aria-hidden="true">
-      <div class="skel skel-title"></div>
-      <div class="skel skel-img"></div>
-      <div class="skel skel-line"></div>
-      <div class="skel skel-line short"></div>
-    </div>`;
+  const card = `<div class="skel-card" aria-hidden="true"><div class="skel skel-title"></div><div class="skel skel-img"></div><div class="skel skel-line"></div><div class="skel skel-line short"></div></div>`;
   document.getElementById('servicesGrid').innerHTML = Array(count).fill(card).join('');
   document.getElementById('promosGrid').innerHTML = Array(2).fill(card).join('');
 }
@@ -331,9 +407,7 @@ function adjustHex(hex, amount){
 function mergeWithFallbackServices(dbItems){
   const norm = s => (s || '').trim().toLowerCase();
   const map = new Map();
-  FALLBACK_SERVICES.forEach((item, idx) => {
-    map.set(norm(item.n), { ...item, _order: idx + 1 });
-  });
+  FALLBACK_SERVICES.forEach((item, idx) => map.set(norm(item.n), { ...item, _order: idx + 1 }));
   (dbItems || []).forEach(r => {
     const name = currentLang==='ar'?(r.name_ar||r.name_fr):currentLang==='en'?(r.name_en||r.name_fr):r.name_fr;
     const key = norm(r.name_fr || name);
@@ -351,11 +425,69 @@ function mergeWithFallbackServices(dbItems){
   return Array.from(map.values()).sort((a, b) => a._order - b._order);
 }
 
+function applyTranslations(){
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tr(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = tr(el.dataset.i18nHtml); });
+
+  if(cachedSettings){
+    const X = cachedSettings.extra || {};
+    const tTitle = X['hero_title_' + currentLang];
+    const tSub = X['hero_sub_' + currentLang];
+    const tBanner = X['banner_' + currentLang];
+    if(tTitle) heroTitle.textContent = tTitle;
+    if(tSub) heroSub.textContent = tSub;
+    if(tBanner){ topBanner.textContent = tBanner; topBanner.classList.add('show'); }
+    else { topBanner.classList.remove('show'); }
+  }
+
+  servicesData = mergeWithFallbackServices(rawServices);
+  renderServices();
+
+  promosData = (rawPromos || []).map(p => ({
+    title: currentLang==='ar'?(p.title_ar||p.title_fr):currentLang==='en'?(p.title_en||p.title_fr):p.title_fr,
+    discount: p.discount_text || '',
+    time: p.time_label || '',
+    img: p.image_url || ''
+  }));
+  renderPromos();
+  renderServiceChips();
+
+  const activeStep = document.querySelector('.form-step.active');
+  const stepNum = activeStep ? Number(activeStep.dataset.step) : 1;
+  if(stepNum === 2) renderCalendar();
+  if(stepNum === 3 && booking.date) renderTimeSlots();
+  if(stepNum === 4) renderSummary();
+}
+
 function renderServices(){
   document.getElementById('servicesGrid').innerHTML = servicesData.map(s=>`
     <div class="service-card"><div class="service-body"><h3>${s.n}</h3><div class="service-img"><img src="${s.img}" alt="${s.n}" loading="lazy"></div><p>${s.d||''}</p><div class="service-meta">${s.p||''}</div></div></div>
   `).join('');
-  renderServiceChips();
+}
+
+function renderPromos(){
+  promosGrid.innerHTML = promosData.map((p,pi)=>{
+    const label = `[Promo] ${p.title}${p.discount ? ' ('+p.discount+')' : ''}`;
+    const meta = [p.discount, p.time].filter(Boolean).join(' • ');
+    const safeLabel = label.replace(/'/g, "\\'");
+    const safeMeta = meta.replace(/'/g, "\\'");
+    const safeImg = (p.img || FALLBACK_SERVICES[0].img).replace(/'/g, "\\'");
+    return `
+      <div class="service-card">
+        <div class="service-body">
+          <h3>${p.title}</h3>
+          ${p.img?`<div class="service-img"><img src="${p.img}" loading="lazy"></div>`:''}
+          <p>${p.discount||''}</p>
+          ${p.time?`<div class="promo-meta">🕒 ${p.time}</div>`:''}
+          <div class="service-meta" style="justify-content:space-between;align-items:center">
+            <span>${p.discount||''}</span>
+            <button type="button" class="btn btn-primary" style="padding:10px 20px;font-size:11px" onclick="bookPromo('${safeLabel}','${safeMeta}','${safeImg}',${pi})">${tr('promoBtn')}</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
 }
 
 function renderServiceChips(){
@@ -371,8 +503,8 @@ function renderServiceChips(){
     <div class="chip ${bookingMode==='promo'?'selected':''}"
          style="grid-column:1/-1;border-style:dashed"
          onclick="bookingMode='promo';if(booking.promo===null)booking.promo=0;renderServiceChips()">
-      <strong>🎁 Promotions / Packs</strong>
-      <small>${promosData.length} offre(s) disponible(s)</small>
+      <strong>${tr('promoChipTitle')}</strong>
+      <small>${tr('promoChipSub').replace('{n}', promosData.length)}</small>
     </div>
   ` : '';
 
@@ -403,36 +535,42 @@ function bookPromo(label, meta, img, pi){
   bookingMode = 'promo';
   booking.promo = typeof pi === 'number' ? pi : 0;
   renderServiceChips();
-  setLiveStatus('Promotion sélectionnée — choisissez une date.', 'ok');
+  setLiveStatus(tr('promoSelected'), 'ok');
   document.getElementById('booking').scrollIntoView({ behavior:'smooth' });
   nextStep(2);
 }
 
+function renderSummary(){
+  const chosen = getSelectedItem();
+  if(!chosen) return;
+  document.getElementById('summaryCard').innerHTML = `
+    <div class="summary-row"><span>${tr('sumService')}</span><strong>${chosen.n}</strong></div>
+    <div class="summary-row"><span>${tr('sumDate')}</span><strong>${booking.date || ''}</strong></div>
+    <div class="summary-row"><span>${tr('sumTime')}</span><strong>${booking.time || ''}</strong></div>`;
+}
+
 function nextStep(n){
   const chosen = getSelectedItem();
-  if(n===2 && !chosen) return setLiveStatus('Choisissez un soin ou une promotion.', 'err');
-  if(n===3 && !booking.date) return setLiveStatus('Choisissez une date.', 'err');
-  if(n===4 && !booking.time) return setLiveStatus('Choisissez une heure.', 'err');
+  if(n===2 && !chosen) return setLiveStatus(tr('needService'), 'err');
+  if(n===3 && !booking.date) return setLiveStatus(tr('needDate'), 'err');
+  if(n===4 && !booking.time) return setLiveStatus(tr('needTime'), 'err');
   setLiveStatus('', '');
   document.querySelectorAll('.form-step').forEach(s=>s.classList.toggle('active', Number(s.dataset.step)===n));
   if(n===2) renderCalendar();
   if(n===3){ document.getElementById('selectedDateLabel').textContent = booking.date; renderTimeSlots(); }
-  if(n===4){
-    document.getElementById('summaryCard').innerHTML = `
-      <div class="summary-row"><span>Service / Pack</span><strong>${chosen.n}</strong></div>
-      <div class="summary-row"><span>Date</span><strong>${booking.date}</strong></div>
-      <div class="summary-row"><span>Heure</span><strong>${booking.time}</strong></div>`;
-  }
+  if(n===4) renderSummary();
 }
 
 function changeMonth(d){ calMonth+=d; if(calMonth>11){calMonth=0;calYear++} if(calMonth<0){calMonth=11;calYear--} renderCalendar(); }
 function renderCalendar(){
-  document.getElementById('calMonthYear').textContent = `${MONTHS[calMonth]} ${calYear}`;
+  const mList = months();
+  document.getElementById('calMonthYear').textContent = `${mList[calMonth]} ${calYear}`;
   const first = new Date(calYear,calMonth,1).getDay(), total = new Date(calYear,calMonth+1,0).getDate();
   let html = Array(first).fill('<div class="cal-day past"></div>').join('');
   for(let d=1;d<=total;d++){
-    const ds = `${d} ${MONTHS[calMonth]} ${calYear}`;
-    html += `<div class="cal-day ${booking.date===ds?'selected':''}" onclick="booking.date='${ds}';booking.time=null;renderCalendar()">${d}</div>`;
+    const ds = `${d} ${mList[calMonth]} ${calYear}`;
+    const isSel = booking.date === ds || booking.date === `${d} ${MONTHS_I18N.fr[calMonth]} ${calYear}`;
+    html += `<div class="cal-day ${isSel?'selected':''}" onclick="booking.date='${ds}';booking.time=null;renderCalendar()">${d}</div>`;
   }
   document.getElementById('calGrid').innerHTML = html;
 }
@@ -441,22 +579,10 @@ async function loadBookedSlots(dateStr){
   bookedSlots = [];
   if(!sb || !dateStr) return [];
   try{
-    const {data} = await sb
-      .from('bookings')
-      .select('booking_time')
-      .eq('booking_date', dateStr)
-      .in('status', ['confirmed','pending']);
+    const {data} = await sb.from('bookings').select('booking_time').eq('booking_date', dateStr).in('status', ['confirmed','pending']);
     if(data) bookedSlots = data.map(r => r.booking_time);
-  }catch(e){
-    console.warn('Bookings slot check issue:', e);
-  }
+  }catch(e){ console.warn('Bookings slot check issue:', e); }
   return bookedSlots;
-}
-
-function takenLabel(){
-  if(currentLang === 'ar') return 'محجوز';
-  if(currentLang === 'en') return 'Booked';
-  return 'Réservé';
 }
 
 async function renderTimeSlots(){
@@ -465,52 +591,42 @@ async function renderTimeSlots(){
   await loadBookedSlots(booking.date);
   const slots = ['10:30','11:30','12:30','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
   const freeCount = slots.filter(t => !bookedSlots.includes(t)).length;
-  if(badge) badge.textContent = `• ${freeCount} libre(s)`;
+  if(badge) badge.textContent = tr('freeSlots').replace('{n}', freeCount);
   document.getElementById('timeGrid').innerHTML = slots.map(t=>{
     const isTaken = bookedSlots.includes(t);
-    if(isTaken){
-      return `<div class="time-slot taken">${t} (${takenLabel()})</div>`;
-    }
+    if(isTaken) return `<div class="time-slot taken">${t} (${tr('taken')})</div>`;
     return `<div class="time-slot ${booking.time===t?'selected':''}" onclick="booking.time='${t}';renderTimeSlots()">${t}</div>`;
   }).join('');
 }
 
 async function confirmBooking(){
   const name = inpName.value.trim(), phone = inpPhone.value.trim();
-  if(!name||!phone) return setLiveStatus('Nom et téléphone requis.', 'err');
+  if(!name||!phone) return setLiveStatus(tr('needContact'), 'err');
   const s = getSelectedItem();
-  if(!s) return setLiveStatus('Choisissez un soin ou une promotion.', 'err');
+  if(!s) return setLiveStatus(tr('needService'), 'err');
   confirmBtn.disabled = true;
-  setLiveStatus('Enregistrement et vérification du créneau...', 'wait');
+  setLiveStatus(tr('checkingSlot'), 'wait');
   if(sb){
     try{
       await loadBookedSlots(booking.date);
       if(bookedSlots.includes(booking.time)){
-        renderTimeSlots();
-        confirmBtn.disabled = false;
-        return setLiveStatus('هاد الوقت راه يالاه تحجز! اختار ساعة أخرى.', 'err');
+        renderTimeSlots(); confirmBtn.disabled = false;
+        return setLiveStatus(tr('slotTaken'), 'err');
       }
       const { error } = await sb.from('bookings').insert({
-        service_name: s.n,
-        booking_date: booking.date,
-        booking_time: booking.time,
-        client_name: name,
-        client_phone: phone,
-        notes: inpNotes.value.trim(),
-        status: 'pending'
+        service_name: s.n, booking_date: booking.date, booking_time: booking.time,
+        client_name: name, client_phone: phone, notes: inpNotes.value.trim(), status: 'pending'
       });
       if(error){
-        renderTimeSlots();
-        confirmBtn.disabled = false;
-        return setLiveStatus('هاد الوقت راه يالاه تحجز! اختار ساعة أخرى.', 'err');
+        renderTimeSlots(); confirmBtn.disabled = false;
+        return setLiveStatus(tr('slotTaken'), 'err');
       }
     }catch(e){
-      console.warn('Booking insert issue:', e);
-      confirmBtn.disabled = false;
-      return setLiveStatus('وقع خطأ أثناء تسجيل الحجز، عاود جرّب.', 'err');
+      console.warn('Booking insert issue:', e); confirmBtn.disabled = false;
+      return setLiveStatus(tr('bookingErr'), 'err');
     }
   }
-  setLiveStatus('Réservation enregistrée — ouverture de WhatsApp...', 'ok');
+  setLiveStatus(tr('bookingOk'), 'ok');
   const msg = `✨ *SAM SPA* ✨\nNom: ${name}\nTel: ${phone}\nService: ${s.n}\nDate: ${booking.date}\nHeure: ${booking.time}\nNotes: ${inpNotes.value.trim()}`;
   const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
   waDirectBtn.href = url;
@@ -521,9 +637,8 @@ async function confirmBooking(){
 
 document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>{
   currentLang = b.dataset.lang;
-  document.documentElement.dir = currentLang==='ar'?'rtl':'ltr';
   document.querySelectorAll('.lang-btn').forEach(x=>x.classList.toggle('active',x===b));
-  loadSupabase();
+  applyTranslations();
 }));
 
 function applyLogo(logoImg, siteName){
@@ -534,10 +649,11 @@ function applyLogo(logoImg, siteName){
 }
 
 async function loadSupabase(){
-  if(!sb){ renderServices(); return; }
+  if(!sb){ applyTranslations(); return; }
   try {
     const {data:set, error:setErr} = await sb.from('site_settings').select('*').eq('id',1).maybeSingle();
     if(!setErr && set){
+      cachedSettings = set;
       const X = set.extra || {};
       if(set.hero_image) heroImg.src = set.hero_image;
       if(set.hero_bg) document.getElementById('home').style.background = set.hero_bg;
@@ -546,15 +662,11 @@ async function loadSupabase(){
       if(X.font) document.body.style.fontFamily = X.font;
       if(X.logo_image || X.site_name) applyLogo(X.logo_image, X.site_name);
       if(set.logo_color && set.logo_color.toUpperCase() !== '#C9A96E'){
-        navLogo.classList.add('custom-color');
-        navLogo.style.color = set.logo_color;
-        footerLogo.classList.add('custom-color');
-        footerLogo.style.color = set.logo_color;
+        navLogo.classList.add('custom-color'); navLogo.style.color = set.logo_color;
+        footerLogo.classList.add('custom-color'); footerLogo.style.color = set.logo_color;
       } else {
-        navLogo.classList.remove('custom-color');
-        navLogo.style.color = '';
-        footerLogo.classList.remove('custom-color');
-        footerLogo.style.color = '';
+        navLogo.classList.remove('custom-color'); navLogo.style.color = '';
+        footerLogo.classList.remove('custom-color'); footerLogo.style.color = '';
       }
       if(set.primary_color){
         document.documentElement.style.setProperty('--gold', set.primary_color);
@@ -566,61 +678,23 @@ async function loadSupabase(){
       if(X.email) footerEmail.textContent = X.email;
       if(X.address) footerAddress.textContent = X.address;
       if(X.hours) footerHours.textContent = X.hours;
-      const tTitle = X['hero_title_' + currentLang];
-      const tSub = X['hero_sub_' + currentLang];
-      const tBanner = X['banner_' + currentLang];
-      if(tTitle) heroTitle.textContent = tTitle;
-      if(tSub) heroSub.textContent = tSub;
-      if(tBanner){ topBanner.textContent = tBanner; topBanner.classList.add('show'); }
-      else { topBanner.classList.remove('show'); }
     }
 
     const {data:srvs, error:srvErr} = await sb.from('services').select('*').eq('is_active',true).order('sort_order');
-    if(!srvErr){
-      servicesData = mergeWithFallbackServices(srvs);
-    }
-    renderServices();
+    if(!srvErr) rawServices = srvs || [];
 
     const {data:promos, error:promoErr} = await sb.from('promotions').select('*').eq('is_active',true).order('created_at',{ascending:false});
-    if(!promoErr){
-      promosData = (promos||[]).map(p=>({
-        title: currentLang==='ar'?(p.title_ar||p.title_fr):p.title_fr,
-        discount: p.discount_text || '',
-        time: p.time_label || '',
-        img: p.image_url || ''
-      }));
-      promosGrid.innerHTML = promosData.map((p,pi)=>{
-        const label = `[Promo] ${p.title}${p.discount ? ' ('+p.discount+')' : ''}`;
-        const meta = [p.discount, p.time].filter(Boolean).join(' • ');
-        const safeLabel = label.replace(/'/g, "\\'");
-        const safeMeta = meta.replace(/'/g, "\\'");
-        const safeImg = (p.img || FALLBACK_SERVICES[0].img).replace(/'/g, "\\'");
-        return `
-          <div class="service-card">
-            <div class="service-body">
-              <h3>${p.title}</h3>
-              ${p.img?`<div class="service-img"><img src="${p.img}" loading="lazy"></div>`:''}
-              <p>${p.discount||''}</p>
-              ${p.time?`<div class="promo-meta">🕒 ${p.time}</div>`:''}
-              <div class="service-meta" style="justify-content:space-between;align-items:center">
-                <span>${p.discount||''}</span>
-                <button type="button" class="btn btn-primary" style="padding:10px 20px;font-size:11px" onclick="bookPromo('${safeLabel}','${safeMeta}','${safeImg}',${pi})">Réserver</button>
-              </div>
-            </div>
-          </div>`;
-      }).join('');
-      renderServiceChips();
-    } else {
-      promosGrid.innerHTML = '';
-    }
+    if(!promoErr) rawPromos = promos || [];
+
+    applyTranslations();
   } catch (e) {
     console.warn('Supabase sync issue:', e);
-    renderServices();
-    promosGrid.innerHTML = '';
+    applyTranslations();
   }
 }
 
 renderSkeletons(3);
+applyTranslations();
 loadSupabase();
 </script>
 </body>
